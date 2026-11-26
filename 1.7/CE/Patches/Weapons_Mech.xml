@@ -87,7 +87,7 @@
 		</statBases>
 		<Properties>
 			<recoilAmount>0.55</recoilAmount>
-			<verbClass>EmbergardenCE.Verb_ArcSprayCE</verbClass>
+			<verbClass>EmbergardenCE.Verb_ArcSprayProjectileCE </verbClass>
 			<hasStandardCommand>true</hasStandardCommand>
 			<defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
 			<warmupTime>4.3</warmupTime>
