@@ -23,7 +23,7 @@
 		<label>exoskeleton gun</label>
 		<description>TODO</description>
 		<graphicData>
-			<texPath>Things/Pawn/Mech/EXOgun</texPath>
+			<texPath>Things/Pawn/Mech/EXOGun</texPath>
 			<drawSize>2</drawSize>
 		</graphicData>
 		<weaponTags>
