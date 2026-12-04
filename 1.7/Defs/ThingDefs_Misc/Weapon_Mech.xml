@@ -23,7 +23,7 @@
 		<label>exoskeleton gun</label>
 		<description>TODO</description>
 		<graphicData>
-			<texPath>Things/Pawn/Mech/EXOGun</texPath>
+			<texPath>Things/Pawn/Mech/EXOgun</texPath>
 			<drawSize>2</drawSize>
 		</graphicData>
 		<weaponTags>
@@ -34,7 +34,7 @@
 			<AccuracyShort>0.6</AccuracyShort>
 			<AccuracyMedium>0.3</AccuracyMedium>
 			<AccuracyLong>0.2</AccuracyLong>
-			<RangedWeapon_Cooldown>3.2</RangedWeapon_Cooldown>
+			<RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
 		</statBases>
 		<verbs>
 			<li>
@@ -42,9 +42,9 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>Bullet_AutocannonTurret</defaultProjectile>
 				<warmupTime>0</warmupTime>
-				<range>28.9</range>
-				<ticksBetweenBurstShots>15</ticksBetweenBurstShots>
-				<burstShotCount>2</burstShotCount>
+				<range>31.9</range>
+				<ticksBetweenBurstShots>9</ticksBetweenBurstShots>
+				<burstShotCount>3</burstShotCount>
 				<soundCast>Shot_Autocannon</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
@@ -230,13 +230,13 @@
 			<AccuracyShort>0.25</AccuracyShort>
 			<AccuracyMedium>0.25</AccuracyMedium>
 			<AccuracyLong>0.18</AccuracyLong>
-			<RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown>
+			<RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
 		</statBases>
 		<verbs>
 			<li>
 				<verbClass>Embergarden.Verb_ArcSprayProjectile</verbClass>
-				<sprayWidth>6</sprayWidth>
-				<sprayArching>4</sprayArching>
+				<sprayWidth>3</sprayWidth>
+				<sprayArching>3</sprayArching>
 				<sprayThicknessCells>3</sprayThicknessCells>
 				<sprayNumExtraCells>30</sprayNumExtraCells>
 				<!-- 要大於或等於發射次數 -->
@@ -244,7 +244,7 @@
 
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>Bullet_AutocannonTurret</defaultProjectile>
-				<warmupTime>2.5</warmupTime>
+				<warmupTime>0.9</warmupTime>
 				<minRange>8</minRange>
 				<range>33.9</range>
 				<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
