@@ -248,7 +248,7 @@
 				<minRange>8</minRange>
 				<range>33.9</range>
 				<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
-				<burstShotCount>30</burstShotCount>
+				<burstShotCount>40</burstShotCount>
 				<soundCast>Shot_Autocannon</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
