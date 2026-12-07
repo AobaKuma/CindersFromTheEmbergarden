@@ -66,8 +66,10 @@ namespace Embergarden
                 Thing weapon = ThingMaker.MakeThing(Props.defaultWeapon);
                 pawn.equipment.AddEquipment((ThingWithComps)weapon);
             }
-            if (respawningAfterLoad) cachedVehicldesPawns.Remove((Pawn)parent);
-            cachedVehicldesPawns.Add((Pawn)parent, this);
+            // Pawn equality is by thingID, so a stale entry from a previous load of the same save
+            // can collide; Remove first so the key reference is also replaced with the live pawn.
+            cachedVehicldesPawns.Remove(pawn);
+            cachedVehicldesPawns[pawn] = this;
         }
 
         public override void PostDeSpawn(Map map, DestroyMode destroyMode = DestroyMode.Vanish)

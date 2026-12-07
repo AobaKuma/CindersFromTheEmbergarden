@@ -9,6 +9,8 @@ namespace Embergarden
     {
         public GameComponent_ResurrectAdaptor(Game game)
         {
+            // Runs when a Game is constructed (new game or load), before any map spawns things.
+            CompVehicleWeapon.cachedVehicldesPawns.Clear();
         }
 
         public List<HediffComp_LimitedResurrect> hediffs = [];

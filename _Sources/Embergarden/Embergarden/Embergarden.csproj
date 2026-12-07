@@ -1,123 +1,57 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    同一份原始碼同時建置兩個遊戲版本（與 Fortified-Framework 相同做法）：
+      net48    → RimWorld 1.6（.NET Framework / Unity / Harmony 2）→ 1.6/Assemblies
+      net10.0  → RimWorld 1.7（.NET 10 / Waylith / Harmony 3）    → 1.7/Assemblies，並定義 RW_1_7
+    1.7 沒有參考組件套件，直接參考遊戲本體的 DLL；預設假設本模組位於 <RimWorld>/Mods/<模組>/，
+    遊戲裝在別處時以 -p:RimWorldDir=<遊戲目錄>\ 覆寫。
+  -->
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{724D54C8-03A1-4BE3-AABB-0F7B5170BE49}</ProjectGuid>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
     <RootNamespace>Embergarden</RootNamespace>
     <AssemblyName>Embergarden</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <Deterministic>true</Deterministic>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>false</DebugSymbols>
-    <DebugType>none</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>..\..\..\1.7\Assemblies\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <PlatformTarget>x64</PlatformTarget>
-    <GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup>
     <LangVersion>preview</LangVersion>
-    <PublicizerClearCacheOnClean>true</PublicizerClearCacheOnClean>
-    <!-- <PublicizeAll>true</PublicizeAll> -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- 上一行會讓兩個目標共用 obj\<設定>\，平行建置時互搶 Embergarden.dll；中間檔依目標分開 -->
+    <IntermediateOutputPath>$(BaseIntermediateOutputPath)$(Configuration)\$(TargetFramework)\</IntermediateOutputPath>
+    <DebugType>none</DebugType>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\..\</RimWorldDir>
+    <Harmony17Path Condition="'$(Harmony17Path)' == ''">$(RimWorldDir)..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</Harmony17Path>
   </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\..\1.6\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\..\1.7\Assemblies\</OutputPath>
+    <DefineConstants>$(DefineConstants);RW_1_7</DefineConstants>
+    <!-- 遊戲只載入 Assemblies 內的 .dll，不需要 deps.json -->
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Krafs.Publicizer">
-      <Version>2.3.2</Version>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-    <PackageReference Include="Krafs.Rimworld.Ref">
-      <Version>1.6.4871</Version>
-    </PackageReference>
-    <PackageReference Include="Lib.Harmony">
-      <Version>3.0.0-rc.8</Version>
-      <ExcludeAssets>runtime</ExcludeAssets>
-      <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <!-- <Publicize Include="Assembly-CSharp:RimWorld.ListerHaulables.Check" /> -->
+    <Compile Remove="bin\**;obj\**" />
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Ability_Transform.cs" />
-    <Compile Include="ArcSprayPathUtility.cs" />
-    <Compile Include="CompSwitch.cs" />
-    <Compile Include="CompTentacleSpreader.cs" />
-    <Compile Include="Building_TrapExplosive_Rechargeable.cs" />
-    <Compile Include="Building_TrapTentacle.cs" />
-    <Compile Include="Cider_DefOf.cs" />
-    <Compile Include="CompAbilityEffect_BodySizeCap.cs" />
-    <Compile Include="CompAbilityEffect_ScorchWound.cs" />
-    <Compile Include="CompAbilityEffect_SpawnWithFaction.cs" />
-    <Compile Include="CompAddHediff.cs" />
-    <Compile Include="CompProperties_Transformable.cs" />
-    <Compile Include="CompSecondaryVerb.cs" />
-    <Compile Include="CompUseableTargetable.cs" />
-    <Compile Include="CompUseEffect_ActivateHediffs.cs" />
-    <Compile Include="CompUseEffect_ActivateMech.cs" />
-    <Compile Include="CompUseEffect_CallBossgroupNoMechanitor.cs" />
-    <Compile Include="CompUseEffect_RandomAbilityGain.cs" />
-    <Compile Include="Comp_TurretTransformable.cs" />
-    <Compile Include="ConeExplosionUtility.cs" />
-    <Compile Include="MeleeConeAOE\DefModExtension_MeleeConeAOE.cs" />
-    <Compile Include="MeleeConeAOE\MeleeConeAOEGeometry.cs" />
-    <Compile Include="MeleeConeAOE\MeleeConeAOEUtility.cs" />
-    <Compile Include="ConeExplosion\Projectile_ConeExplosive.cs" />
-    <Compile Include="D.cs" />
-    <Compile Include="GameComponent_ResurrectAdaptor.cs" />
-    <Compile Include="Gene_AddHediff.cs" />
-    <Compile Include="Gizmo_AttachmentShieldStatus.cs" />
-    <Compile Include="HarmonyPatch\FuckMechanitorPatch.cs" />
-    <Compile Include="HarmonyPatch\HarmonyEntry.cs" />
-    <Compile Include="HarmonyPatch\Patch_DrawVehicleTurret.cs" />
-    <Compile Include="HarmonyPatch\PawnGeneratorPatch.cs" />
-    <Compile Include="HarmonyPatch\IncidentWorker_RaidPatch.cs" />
-    <Compile Include="HarmonyPatch\PawnGizmoPatch.cs" />
-    <Compile Include="HarmonyPatch\Pawn_DraftController_Postfix.cs" />
-    <Compile Include="HediffComp_CustomRegeneration.cs" />
-    <Compile Include="HediffComp_Crush.cs" />
-    <Compile Include="HediffComp_LimitedResurrect.cs" />
-    <Compile Include="HediffComp_NewHediffAfterDisappear.cs" />
-    <Compile Include="HediffComp_ProtectiveShield.cs" />
-    <Compile Include="HediffComp_StopMusicIfDowned.cs" />
-    <Compile Include="Hediff_DownedAction.cs" />
-    <Compile Include="Hediff_DynamicCap.cs" />
-    <Compile Include="JobGiver_FleeAllPawnsUnfucked.cs" />
-    <Compile Include="HediffComp_EexclusiveHediff.cs" />
-    <Compile Include="PatchOperationAddSafe.cs" />
-    <Compile Include="PatchOperationConditionalSettings.cs" />
-    <Compile Include="Projectile_CompExplosive.cs" />
-    <Compile Include="Projectile_ConeExplosion.cs" />
-    <Compile Include="Projectile_Tentacle.cs" />
-    <Compile Include="QuestNode_Root_BossgroupFactionExposed.cs" />
-    <Compile Include="Setting.cs" />
-    <Compile Include="ThingClass_AltGraphic.cs" />
-    <Compile Include="ThinkNode_ConditionalEnemyInRange.cs" />
-    <Compile Include="MultiTurrets\CompMultipleTurretGun.cs" />
-    <Compile Include="MultiTurrets\CompPropertiesMultipleTurretGun.cs" />
-    <Compile Include="MultiTurrets\CompVehicleWeapon.cs" />
-    <Compile Include="MultiTurrets\PawnRenderNodeWorker_SubTurretGun.cs" />
-    <Compile Include="MultiTurrets\PawnRenderNode_SubTurretGun.cs" />
-    <Compile Include="MultiTurrets\TurretGizmos.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ThoughtWorker_OtherHasTrait.cs" />
-    <Compile Include="Verb_ArcSprayProjectile.cs" />
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4871" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime" />
   </ItemGroup>
-  <ItemGroup />
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <!-- Harmony 模組 1.7 資料夾內的 0Harmony.dll（3.0） -->
+    <Reference Include="0Harmony" HintPath="$(Harmony17Path)" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(RimWorldDir)Assembly-CSharp.dll" Private="false" />
+    <!-- 1.7 的 UnityEngine.* 型別全部由 UnityStubs 提供 -->
+    <Reference Include="UnityStubs" HintPath="$(RimWorldDir)UnityStubs.dll" Private="false" />
+    <Reference Include="Waylith" HintPath="$(RimWorldDir)Waylith.dll" Private="false" />
+  </ItemGroup>
+
 </Project>

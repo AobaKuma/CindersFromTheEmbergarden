@@ -16,7 +16,7 @@ namespace Embergarden
         static HarmonyEntry()
         {
             Harmony entry = new Harmony("AOBA.Embergarden");
-            entry.PatchAll();
+            entry.PatchAll(typeof(HarmonyEntry).Assembly);
         }
     }
 }
