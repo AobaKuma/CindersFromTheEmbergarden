@@ -128,4 +128,10 @@
 		<label>macaroon</label>
 		<texPath>Things/Pawn/Humanlike/Hairs/Hair_Macaroon</texPath>
 	</HairDef>
+	
+	<HairDef ParentName="BaseCinderHair">
+		<defName>Cinder_HairY</defName>
+		<label>witch bread </label>
+		<texPath>Things/Pawn/Humanlike/Hairs/Hair_WitchBread</texPath>
+	</HairDef>
 </Defs>
