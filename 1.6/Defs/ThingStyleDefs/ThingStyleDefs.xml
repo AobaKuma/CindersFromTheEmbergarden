@@ -357,6 +357,16 @@
 	<useWornGraphicMask>true</useWornGraphicMask>
   </ThingStyleDef>
   
+  <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
+    <defName>CinderStyle_BrokenMaskA</defName>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/BrokenMask/BrokenMaskAIcon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+	<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BrokenMask/BrokenMaskA</wornGraphicPath>
+	<useWornGraphicMask>true</useWornGraphicMask>
+  </ThingStyleDef>
+  
    <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
     <defName>CinderStyle_BrokenFlakMask</defName>
     <graphicData>
@@ -364,6 +374,26 @@
 			<graphicClass>Graphic_Single</graphicClass>
     </graphicData>
 	<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BrokenMask/BrokenFlakMask</wornGraphicPath>
+	<useWornGraphicMask>true</useWornGraphicMask>
+  </ThingStyleDef>
+  
+   <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
+    <defName>CinderStyle_FullyEnclosedMask</defName>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/FullyEnclosedMask/Icon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+	<wornGraphicPath>Things/Pawn/Humanlike/Apparel/FullyEnclosedMask/FullyEnclosedMask</wornGraphicPath>
+	<useWornGraphicMask>true</useWornGraphicMask>
+  </ThingStyleDef>
+  
+  <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
+    <defName>CinderStyle_FullyEnclosedMaskA</defName>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/FullyEnclosedMask/FullyEnclosedMaskAIcon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+	<wornGraphicPath>Things/Pawn/Humanlike/Apparel/FullyEnclosedMask/FullyEnclosedMaskA</wornGraphicPath>
 	<useWornGraphicMask>true</useWornGraphicMask>
   </ThingStyleDef>
   

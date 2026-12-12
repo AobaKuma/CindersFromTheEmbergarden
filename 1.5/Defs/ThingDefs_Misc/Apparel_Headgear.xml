@@ -21,6 +21,7 @@
 			<canBeDesiredForIdeo>false</canBeDesiredForIdeo>
 		    <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
 			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+			<canBeGeneratedToSatisfyVacuumResistance>false</canBeGeneratedToSatisfyVacuumResistance>
 		</apparel>
 		<recipeMaker>
 		     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -572,6 +573,15 @@
 			<Insulation_Heat>9</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<randomStyleChance>1</randomStyleChance>
+		<randomStyle>
+			<li>
+				<styleDef>CinderStyle_FullyEnclosedMask</styleDef>
+			</li>
+			<li>
+				<styleDef>CinderStyle_FullyEnclosedMaskA</styleDef>
+			</li>
+		</randomStyle>
 		<apparel>
 			<immuneToToxGasExposure>true</immuneToToxGasExposure>
 			<bodyPartGroups>
@@ -587,6 +597,7 @@
 			<ShootingAccuracyPawn>-1</ShootingAccuracyPawn>
 			<ToxicEnvironmentResistance>0.75</ToxicEnvironmentResistance>
 			<PainShockThreshold>0.20</PainShockThreshold>
+			 <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.68</VacuumResistance>
 		</equippedStatOffsets>
 	</ThingDef>
 
@@ -637,6 +648,9 @@
 				<styleDef>CinderStyle_BrokenMask</styleDef>
 			</li>
 			<li>
+				<styleDef>CinderStyle_BrokenMaskA</styleDef>
+			</li>
+			<li>
 				<styleDef>CinderStyle_BrokenFlakMask</styleDef>
 			</li>
 		</randomStyle>
@@ -660,6 +674,7 @@
 		<equippedStatOffsets>
 			<ShootingAccuracyPawn>-1</ShootingAccuracyPawn>
 			<ToxicEnvironmentResistance>0.35</ToxicEnvironmentResistance>
+			 <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.35</VacuumResistance>
 		</equippedStatOffsets>
 	</ThingDef>
 </Defs>

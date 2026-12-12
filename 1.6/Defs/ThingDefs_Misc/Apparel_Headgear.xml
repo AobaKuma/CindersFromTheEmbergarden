@@ -573,6 +573,15 @@
 			<Insulation_Heat>9</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<randomStyleChance>1</randomStyleChance>
+		<randomStyle>
+			<li>
+				<styleDef>CinderStyle_FullyEnclosedMask</styleDef>
+			</li>
+			<li>
+				<styleDef>CinderStyle_FullyEnclosedMaskA</styleDef>
+			</li>
+		</randomStyle>
 		<apparel>
 			<immuneToToxGasExposure>true</immuneToToxGasExposure>
 			<bodyPartGroups>
@@ -637,6 +646,9 @@
 		<randomStyle>
 			<li>
 				<styleDef>CinderStyle_BrokenMask</styleDef>
+			</li>
+			<li>
+				<styleDef>CinderStyle_BrokenMaskA</styleDef>
 			</li>
 			<li>
 				<styleDef>CinderStyle_BrokenFlakMask</styleDef>
