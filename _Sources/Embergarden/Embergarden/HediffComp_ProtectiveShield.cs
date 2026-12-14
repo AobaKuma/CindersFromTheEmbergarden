@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,15 +38,15 @@ namespace Embergarden
     public class HediffComp_ProtectiveShield : HediffComp_PreApplyDamage
     {
         public float DurablePercent => Hitpoints / MaxHitpoints;
-        public float MaxHitpoints => maxHitpoints == 0 ? maxHitpoints = (int)(Props.hitpoints * parent.pawn.BodySize) : maxHitpoints;
+        public virtual float MaxHitpoints => maxHitpoints == 0 ? maxHitpoints = (int)(Props.hitpoints * parent.pawn.BodySize) : maxHitpoints;
         public float Hitpoints
         {
             get { return hitpoints; }
             set
             {
                 if (value > MaxHitpoints) value = MaxHitpoints;
-                parent.Severity = DurablePercent;
                 hitpoints = value;
+                parent.Severity = DurablePercent;
             }
         }
         private int maxHitpoints;

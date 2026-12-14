@@ -1,6 +1,6 @@
-﻿using RimWorld;
+using RimWorld;
 using UnityEngine;
-using UnityEngine.UIElements;
+using System.Collections.Generic;
 using Verse;
 
 namespace Embergarden
@@ -13,9 +13,25 @@ namespace Embergarden
         protected float Sway => Angle.RotatedBy(coneSway).ToAngleFlat();
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
-            DoExplosion();
+            ExplosiveExtension ext = def.GetModExtension<ExplosiveExtension>();
+            if (def.HasModExtension<ExplosiveExtension>() && ext.directHitDamage
+                && hitThing != null && !blockedByShield)
+            {
+                BattleLogEntry_RangedImpact entry = new BattleLogEntry_RangedImpact(
+                    launcher, hitThing, intendedTarget.Thing, equipmentDef, def, targetCoverDef);
+                Find.BattleLog.Add(entry);
+                hitThing.TakeDamage(new DamageInfo(DamageDef, DamageAmount, ArmorPenetration,
+                    Angle.ToAngleFlat(), launcher, weapon: equipmentDef,
+                    intendedTarget: intendedTarget.Thing)).AssociateWithLog(entry);
+            }
             base.Impact(hitThing, blockedByShield);
         }
+        protected override void Explode()
+        {
+            DoExplosion();
+            Destroy();
+        }
+
         protected void DoExplosion()
         {
             if (this.def.HasModExtension<ExplosiveExtension>())
@@ -29,8 +45,18 @@ namespace Embergarden
                 ext.damage, this.launcher,
                 dmg, armorPen, ext.sound, this.launcher.def, projectile: this.def,
                 affectedAngle: new FloatRange(Angle.ToAngleFlat() - ext.swayAngle, Angle.ToAngleFlat() + ext.swayAngle),
-                    doVisualEffects: ext.doVisualEffects, doSoundEffects: ext.sound != null);
-                ext.effecterDef?.Spawn(offsetPos, DestinationCell, this.Map, 1);
+                    doVisualEffects: ext.doVisualEffects, doSoundEffects: ext.sound != null,
+                    ignoredThings: new List<Thing> { launcher },
+                    propagationSpeed: ext.damage.expolosionPropagationSpeed,
+                    overrideCells: ext.coneWidth > 0 ? ConeExplosionUtility.CellsInCone(offsetPos, Map, Angle, ext.range, ext.coneWidth) : null);
+                if (ext.effecterOnConeCells)
+                {
+                    foreach (IntVec3 cell in ConeExplosionUtility.CellsInCone(
+                        offsetPos, Map, Angle, ext.range, ext.coneWidth))
+                        ext.effecterDef.Spawn(cell, cell, Map, 1).Cleanup();
+                }
+                else
+                    ext.effecterDef?.Spawn(offsetPos, DestinationCell, this.Map, 1).Cleanup();
             }
             else //默認值
             {
@@ -42,10 +68,7 @@ namespace Embergarden
                     );
             }
         }
-        public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
-        {
-            base.Destroy(mode);
-        }
+
     }
     public class ExplosiveExtension : DefModExtension
     {
@@ -55,6 +78,9 @@ namespace Embergarden
         public float armorPen = -1;
         public float preExplosionOffset = 0;
         public float range = 0;
+        public float coneWidth;
+        public bool directHitDamage;
+        public bool effecterOnConeCells;
         public float swayAngle = 0;
         public SoundDef sound = null;
         public bool doVisualEffects = false;

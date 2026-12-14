@@ -58,7 +58,7 @@
 		<drawGUIOverlay>true</drawGUIOverlay>
 		<thingSetMakerTags IsNull="true"/>
 		<comps>
-		    <li Class="CompProperties_Usable">
+			<li Class="CompProperties_Usable">
 				<useJob>UseItem</useJob>
 				<useLabel>Use {0_label}</useLabel>
 				<useDuration>40</useDuration>
@@ -237,7 +237,7 @@
 		</comps>
 	</ThingDef>
 
-    <ThingDef ParentName="ResourceBase">
+	<ThingDef ParentName="ResourceBase">
 		<defName>Cinder_AmorphousNeuralSpine</defName>
 		<label>amorphous neural spine</label>
 		<description>A component containing unknown biological neural structures that can make self judgments and provide responses based on collected data, completely different from the technological route of artificial intelligence, and appears to be the core component of some kind of autonomous machinery.</description>
@@ -421,7 +421,7 @@
 		<workSkill>Medicine</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
-	
+
 	<RecipeDef>
 		<defName>Make_5Cinder_RegeneratedEnhancedSerum</defName>
 		<label>make regenerated enhanced serum from mech serum</label>
@@ -483,7 +483,7 @@
 		<workSkill>Medicine</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
-	
+
 
 	<ThingDef ParentName="ResourceBase" Name="Cinder_BaseModificationItem" Abstract="True">
 		<thingClass>ThingWithComps</thingClass>
@@ -565,7 +565,7 @@
 			</li>
 		</comps>
 	</ThingDef>
-	
+
 	<ThingDef ParentName="Cinder_BaseModificationItem">
 		<defName>Cinder_HeavyExtraArmour</defName>
 		<label>heavy armour plates</label>
@@ -636,7 +636,7 @@
 		<workSkill>Crafting</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
-	
+
 	<RecipeDef>
 		<defName>Make_Cinder_HeavyExtraArmour</defName>
 		<label>make extra armour plates</label>
@@ -655,7 +655,7 @@
 					</thingDefs>
 				</filter>
 				<count>120</count>
-		    </li>
+			</li>
 			<li>
 				<filter>
 					<thingDefs>
@@ -663,7 +663,7 @@
 					</thingDefs>
 				</filter>
 				<count>2</count>
-			</li>	
+			</li>
 			<li>
 				<filter>
 					<thingDefs>
@@ -692,7 +692,7 @@
 		<workSkill>Crafting</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
-	
+
 	<RecipeDef>
 		<defName>Make_Cinder_BurntStrangeMeat</defName>
 		<label>Chop amorphous polymer to obtain burnt strange meat</label>
@@ -727,4 +727,51 @@
 		<workSkill>Cooking</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
+
+	<ThingDef ParentName="Cinder_BaseModificationItem">
+		<defName>Cinder_RegeneratedArmorPlate</defName>
+		<label>heavy armour plates</label>
+		<description>TODO</description>
+		<descriptionHyperlinks>
+			<HediffDef>Cinder_RegeneratedArmorPlate</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/RegeneratedArmorPlate</texPath>
+			<graphicClass>Graphic_Stackcount</graphicClass>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>460</MaxHitPoints>
+			<MarketValue>120</MarketValue>
+			<Mass>0.5</Mass>
+			<Flammability>0.7</Flammability>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_UseEffectAddHediff">
+				<hediffDef>Cinder_RegeneratedArmorPlate</hediffDef>
+				<allowRepeatedUse>true</allowRepeatedUse>
+			</li>
+			<li Class="CompProperties_UseEffectPlaySound">
+				<soundOnUsed>Cinder_Transform</soundOnUsed>
+			</li>
+			<li Class="CompProperties_UseEffectDestroySelf" />
+		</comps>
+	</ThingDef>
+
+	<HediffDef>
+		<defName>Cinder_RegeneratedArmorPlate</defName>
+		<hediffClass>HediffWithComps</hediffClass>
+		<label>Regenerated armor plate</label>
+		<description>TODO</description>
+		<defaultLabelColor>(254, 216, 130)</defaultLabelColor>
+		<isBad>false</isBad>
+		<countsAsAddedPartOrImplant>false</countsAsAddedPartOrImplant>
+		<comps>
+			<li Class="Embergarden.HediffCompProperties_ProtectiveShield">
+				<compClass>Embergarden.HediffComp_RegeneratingArmour</compClass>
+				<hitpoints>100</hitpoints>
+				<filthOnDamaged>Filth_MachineBits</filthOnDamaged>
+				<effectOnDamaged>Deflect_Metal</effectOnDamaged>
+			</li>
+		</comps>
+	</HediffDef>
 </Defs>

@@ -234,23 +234,23 @@
 				<cooldownTime>2</cooldownTime>
 			</li>
 		</tools>
-	<comps>
-        <li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
-        <weaponCategories>
-          <li>Cinder_Gun</li>
-          <li>Cinder_Tentacle</li>
-          <li>Cinder_Ranged</li>
-          <li>Cinder_Shotgun</li>
-          <li>Cinder_PelletFiring</li>
-        </weaponCategories>
-        <namerLabels>
-          <li>revolver shotgun</li>
-          <li>five-shooter</li>
-          <li>Magistrate</li>
-          <li>justice judge</li>
-        </namerLabels>
-      </li>
-    </comps>
+		<comps>
+			<li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
+				<weaponCategories>
+					<li>Cinder_Gun</li>
+					<li>Cinder_Tentacle</li>
+					<li>Cinder_Ranged</li>
+					<li>Cinder_Shotgun</li>
+					<li>Cinder_PelletFiring</li>
+				</weaponCategories>
+				<namerLabels>
+					<li>revolver shotgun</li>
+					<li>five-shooter</li>
+					<li>Magistrate</li>
+					<li>justice judge</li>
+				</namerLabels>
+			</li>
+		</comps>
 	</ThingDef>
 
 
@@ -371,26 +371,26 @@
 				<cooldownTime>1.5</cooldownTime>
 			</li>
 		</tools>
-	<comps>
-        <li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
-        <weaponCategories>
-          <li>Cinder_Gun</li>
-          <li>Cinder_Tentacle</li>
-          <li>Cinder_Ranged</li>
-          <li>Cinder_BulletFiring</li>
-          <li>Cinder_Sighted</li>
-		  <li>Cinder_Scoped</li>
-		  <li>Cinder_BurstFire</li>
-        </weaponCategories>
-        <namerLabels>
-          <li>pdw</li>
-          <li>rapier</li>
-          <li>dagger</li>
-          <li>sbr</li>
-		  <li>smg</li>
-        </namerLabels>
-      </li>
-    </comps>
+		<comps>
+			<li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
+				<weaponCategories>
+					<li>Cinder_Gun</li>
+					<li>Cinder_Tentacle</li>
+					<li>Cinder_Ranged</li>
+					<li>Cinder_BulletFiring</li>
+					<li>Cinder_Sighted</li>
+					<li>Cinder_Scoped</li>
+					<li>Cinder_BurstFire</li>
+				</weaponCategories>
+				<namerLabels>
+					<li>pdw</li>
+					<li>rapier</li>
+					<li>dagger</li>
+					<li>sbr</li>
+					<li>smg</li>
+				</namerLabels>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="Cinder_Gun">
@@ -486,27 +486,27 @@
 				<cooldownTime>1.5</cooldownTime>
 			</li>
 		</tools>
-	<comps>
-        <li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
-        <weaponCategories>
-          <li>Cinder_Gun</li>
-          <li>Cinder_Tentacle</li>
-          <li>Cinder_Ranged</li>
-          <li>Cinder_BulletFiring</li>
-          <li>Cinder_Sighted</li>
-		  <li>Cinder_Scoped</li>
-		  <li>Cinder_BurstFire</li>
-        </weaponCategories>
-        <namerLabels>
-          <li>Ouroboros</li>
-          <li>rattle</li>
-          <li>snake</li>
-          <li>short rifle</li>
-		  <li>fusil</li>
-		  <li>line gun</li>
-        </namerLabels>
-      </li>
-    </comps>
+		<comps>
+			<li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
+				<weaponCategories>
+					<li>Cinder_Gun</li>
+					<li>Cinder_Tentacle</li>
+					<li>Cinder_Ranged</li>
+					<li>Cinder_BulletFiring</li>
+					<li>Cinder_Sighted</li>
+					<li>Cinder_Scoped</li>
+					<li>Cinder_BurstFire</li>
+				</weaponCategories>
+				<namerLabels>
+					<li>Ouroboros</li>
+					<li>rattle</li>
+					<li>snake</li>
+					<li>short rifle</li>
+					<li>fusil</li>
+					<li>line gun</li>
+				</namerLabels>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="Cinder_Gun">
@@ -603,25 +603,25 @@
 				<cooldownTime>1.5</cooldownTime>
 			</li>
 		</tools>
-	<comps>
-        <li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
-        <weaponCategories>
-          <li>Cinder_Gun</li>
-          <li>Cinder_Tentacle</li>
-          <li>Cinder_Ranged</li>
-          <li>Cinder_BulletFiring</li>
-          <li>Cinder_Sighted</li>
-		  <li>Cinder_Scoped</li>
-		  <li>Cinder_BurstFire</li>
-        </weaponCategories>
-        <namerLabels>
-          <li>Flint</li>
-          <li>Jingall</li>
-          <li>Wallgun</li>
-          <li>startler</li>
-        </namerLabels>
-      </li>
-    </comps>
+		<comps>
+			<li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
+				<weaponCategories>
+					<li>Cinder_Gun</li>
+					<li>Cinder_Tentacle</li>
+					<li>Cinder_Ranged</li>
+					<li>Cinder_BulletFiring</li>
+					<li>Cinder_Sighted</li>
+					<li>Cinder_Scoped</li>
+					<li>Cinder_BurstFire</li>
+				</weaponCategories>
+				<namerLabels>
+					<li>Flint</li>
+					<li>Jingall</li>
+					<li>Wallgun</li>
+					<li>startler</li>
+				</namerLabels>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="Cinder_Gun">
@@ -729,22 +729,22 @@
 				<description>Switch weapon form</description>
 				<sound>Cinder_Transform</sound>
 			</li>
-	  <li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
-        <weaponCategories>
-          <li>Cinder_Gun</li>
-          <li>Cinder_Tentacle</li>
-          <li>Cinder_Ranged</li>
-          <li>Cinder_Sighted</li>
-		  <li>Cinder_Scoped</li>
-		  <li>Cinder_Rocket</li>
-        </weaponCategories>
-        <namerLabels>
-          <li>Dragon slayer</li>
-          <li>longbow</li>
-          <li>RPG</li>
-          <li>Great Bow</li>
-        </namerLabels>
-      </li>
+			<li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
+				<weaponCategories>
+					<li>Cinder_Gun</li>
+					<li>Cinder_Tentacle</li>
+					<li>Cinder_Ranged</li>
+					<li>Cinder_Sighted</li>
+					<li>Cinder_Scoped</li>
+					<li>Cinder_Rocket</li>
+				</weaponCategories>
+				<namerLabels>
+					<li>Dragon slayer</li>
+					<li>longbow</li>
+					<li>RPG</li>
+					<li>Great Bow</li>
+				</namerLabels>
+			</li>
 		</comps>
 
 		<equippedStatOffsets>
@@ -855,21 +855,21 @@
 				</extraMeleeDamages>
 			</li>
 		</tools>
-	<comps>
-        <li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
-        <weaponCategories>
-          <li>Cinder_Tentacle</li>
-          <li>Cinder_Ranged</li>
-		  <li>Cinder_Gourd</li>
-        </weaponCategories>
-        <namerLabels>
-          <li>gourd</li>
-          <li>medicine tank</li>
-          <li>ritual implements</li>
-          <li>calabash</li>
-        </namerLabels>
-      </li>
-    </comps>
+		<comps>
+			<li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
+				<weaponCategories>
+					<li>Cinder_Tentacle</li>
+					<li>Cinder_Ranged</li>
+					<li>Cinder_Gourd</li>
+				</weaponCategories>
+				<namerLabels>
+					<li>gourd</li>
+					<li>medicine tank</li>
+					<li>ritual implements</li>
+					<li>calabash</li>
+				</namerLabels>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="BaseBullet">
@@ -900,70 +900,70 @@
 			<colorB>(0.9,0.9,0.9)</colorB>
 		</projectile>
 	</ThingDef>
-	
-	
-	 <ThingDef ParentName="Cinder_Gun">
-    <defName>Cinder_PlasticGrenades</defName>
-    <label>plastic explosive</label>
-    <description>A high-energy explosive made of polymer that can effectively destroy facilities and defensive buildings.</description>
-    <recipeMaker>
-	  <researchPrerequisites Inherit="False">
+
+
+	<ThingDef ParentName="Cinder_Gun">
+		<defName>Cinder_PlasticGrenades</defName>
+		<label>plastic explosive</label>
+		<description>A high-energy explosive made of polymer that can effectively destroy facilities and defensive buildings.</description>
+		<recipeMaker>
+			<researchPrerequisites Inherit="False">
 				<li>Cinder_ShapedCharges</li>
-	   </researchPrerequisites>
-    </recipeMaker>
-    <tickerType>Normal</tickerType>
-    <graphicData>
-      <texPath>Things/Weapons/PlasticExplosives/PlasticExplosives_a</texPath>
-	  <drawSize>1.1</drawSize>
-      <graphicClass>Graphic_Single</graphicClass>
-    </graphicData>
-    <uiIconScale>1.4</uiIconScale>
-    <soundInteract>Interact_Grenade</soundInteract>
-    <techLevel>Industrial</techLevel>
-    <statBases>
-      <Mass>1</Mass>
-      <RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
-      <WorkToMake>12000</WorkToMake>
-    </statBases>
-    <costList>
-      <Cinder_AmorphousPolymer>50</Cinder_AmorphousPolymer>
-      <Chemfuel>120</Chemfuel>
-    </costList>
-    <weaponTags>
-      <li>CinderDestructive</li>
-    </weaponTags>
-    <thingCategories>
-      <li>Grenades</li>
-    </thingCategories>
-    <smeltable>true</smeltable>
-    <verbs>
-      <li>
-        <label>throw plastic explosive</label>
-        <verbClass>Verb_LaunchProjectile</verbClass>
-        <hasStandardCommand>true</hasStandardCommand>
-        <range>12.9</range>
-        <forcedMissRadius>1.9</forcedMissRadius>
-        <warmupTime>2</warmupTime>
-        <noiseRadius>4</noiseRadius>
-        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
-        <soundCast>ThrowGrenade</soundCast>
-        <targetParams>
-          <canTargetLocations>true</canTargetLocations>
-        </targetParams>
-        <defaultProjectile>Cinder_PlasticExplosives</defaultProjectile>
-        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
-      </li>
-    </verbs>
-    <comps>
-      <li Class="CompProperties_Explosive">
-        <explosiveRadius>2.66</explosiveRadius>
-        <explosiveDamageType>Bomb</explosiveDamageType>
-        <requiredDamageTypeToExplode>Flame</requiredDamageTypeToExplode>
-      </li>
-    </comps>
-  </ThingDef>
-	
-	
+			</researchPrerequisites>
+		</recipeMaker>
+		<tickerType>Normal</tickerType>
+		<graphicData>
+			<texPath>Things/Weapons/PlasticExplosives/PlasticExplosives_a</texPath>
+			<drawSize>1.1</drawSize>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<uiIconScale>1.4</uiIconScale>
+		<soundInteract>Interact_Grenade</soundInteract>
+		<techLevel>Industrial</techLevel>
+		<statBases>
+			<Mass>1</Mass>
+			<RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
+			<WorkToMake>12000</WorkToMake>
+		</statBases>
+		<costList>
+			<Cinder_AmorphousPolymer>50</Cinder_AmorphousPolymer>
+			<Chemfuel>120</Chemfuel>
+		</costList>
+		<weaponTags>
+			<li>CinderDestructive</li>
+		</weaponTags>
+		<thingCategories>
+			<li>Grenades</li>
+		</thingCategories>
+		<smeltable>true</smeltable>
+		<verbs>
+			<li>
+				<label>throw plastic explosive</label>
+				<verbClass>Verb_LaunchProjectile</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<range>12.9</range>
+				<forcedMissRadius>1.9</forcedMissRadius>
+				<warmupTime>2</warmupTime>
+				<noiseRadius>4</noiseRadius>
+				<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+				<soundCast>ThrowGrenade</soundCast>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+				<defaultProjectile>Cinder_PlasticExplosives</defaultProjectile>
+				<rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CompProperties_Explosive">
+				<explosiveRadius>2.66</explosiveRadius>
+				<explosiveDamageType>Bomb</explosiveDamageType>
+				<requiredDamageTypeToExplode>Flame</requiredDamageTypeToExplode>
+			</li>
+		</comps>
+	</ThingDef>
+
+
 	<ThingDef ParentName="BaseGrenadeProjectile">
 		<defName>Cinder_PlasticExplosives</defName>
 		<label>plastic explosive</label>
@@ -981,4 +981,255 @@
 			<explosionChanceToStartFire>0.1</explosionChanceToStartFire>
 		</projectile>
 	</ThingDef>
+
+	<!--新增-->
+	<ThingDef ParentName="Cinder_Gun">
+		<defName>Cinder_2A72A</defName>
+		<label>2A72A</label>
+		<description>An APHE cannon with a three-stage scattershot ability.</description>
+		<graphicData>
+			<texPath>Things/Weapons/2A72A/2A72AA</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+		</graphicData>
+		<equippedAngleOffset>45</equippedAngleOffset>
+		<randomStyleChance>1</randomStyleChance>
+		<randomStyle>
+			<li>
+				<styleDef>CinderStyle_2A72AA</styleDef>
+			</li>
+			<li>
+				<styleDef>CinderStyle_2A72AB</styleDef>
+			</li>
+			<li>
+				<styleDef>CinderStyle_2A72AC</styleDef>
+			</li>
+		</randomStyle>
+		<uiIconScale>1</uiIconScale>
+		<soundInteract>Interact_Rifle</soundInteract>
+		<weaponClasses>
+			<li>RangedHeavy</li>
+		</weaponClasses>
+		<statBases>
+			<WorkToMake>50000</WorkToMake>
+			<MarketValue>425</MarketValue>
+			<Mass>3.0</Mass>
+			<AccuracyTouch>1</AccuracyTouch>
+			<AccuracyShort>0.85</AccuracyShort>
+			<AccuracyMedium>0.65</AccuracyMedium>
+			<AccuracyLong>0.55</AccuracyLong>
+			<RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown>
+		</statBases>
+		<costList>
+			<Steel>75</Steel>
+			<Cinder_AmorphousPolymer>75</Cinder_AmorphousPolymer>
+			<Cinder_EmptyAgentBottle>1</Cinder_EmptyAgentBottle>
+		</costList>
+		<recipeMaker>
+			<skillRequirements>
+				<Crafting>6</Crafting>
+			</skillRequirements>
+			<researchPrerequisite Inherit="False"/>
+			<researchPrerequisites Inherit="False">
+				<li>Cinder_TwistedPharmacology</li>
+			</researchPrerequisites>
+		</recipeMaker>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Cinder_2A72A_APHE</defaultProjectile>
+				<warmupTime>1.5</warmupTime>
+				<range>28.9</range>
+				<burstShotCount>1</burstShotCount>
+				<ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+				<soundCast>Cinder_Shot_2A72A</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+				<aimingTargetMote>CinderMote_Eroded_Locked</aimingTargetMote>
+			</li>
+		</verbs>
+		<comps Inherit="False">
+			<li Class="CompProperties_Forbiddable"/>
+			<li Class="CompProperties_EquippableAbility">
+				<abilityDef>Cinder_2A72A_CanisterShot</abilityDef>
+			</li>
+			<li Class="CompProperties_Styleable"/>
+			<li Class="CompProperties_Art">
+				<nameMaker>NamerArtWeaponGun</nameMaker>
+				<descriptionMaker>ArtDescription_WeaponGun</descriptionMaker>
+				<minQualityForArtistic>Excellent</minQualityForArtistic>
+			</li>
+			<li>
+				<compClass>CompQuality</compClass>
+			</li>
+			<li Class="CompProperties_Biocodable"/>
+		</comps>
+		<weaponTags>
+			<li>CinderCut</li>
+			<li>CinderCaster</li>
+		</weaponTags>
+		<tradeTags Inherit="False">
+			<li>Cinder_Caster</li>
+		</tradeTags>
+		<tools>
+			<li>
+				<label>Tentacle blade</label>
+				<capacities>
+					<li>Cut</li>
+				</capacities>
+				<power>15</power>
+				<cooldownTime>2</cooldownTime>
+				<extraMeleeDamages>
+					<li>
+						<def>Cider_Cut</def>
+						<amount>5</amount>
+						<chance>1</chance>
+					</li>
+				</extraMeleeDamages>
+			</li>
+			<li>
+				<label>Tentacle stab</label>
+				<capacities>
+					<li>Cut</li>
+					<li>Poke</li>
+				</capacities>
+				<power>10</power>
+				<cooldownTime>1.5</cooldownTime>
+				<extraMeleeDamages>
+					<li>
+						<def>Cider_Cut</def>
+						<amount>5</amount>
+						<chance>1</chance>
+					</li>
+				</extraMeleeDamages>
+			</li>
+		</tools>
+	</ThingDef>
+
+	<DamageDef ParentName="Bomb" Name="Cinder_2A72A_ConeDamage">
+		<defName>Cinder_2A72A_ConeDamage</defName>
+		<label>APHE fragments</label>
+		<buildingDamageFactor>1</buildingDamageFactor>
+		<buildingDamageFactorImpassable>0.01</buildingDamageFactorImpassable>
+		<buildingDamageFactorPassable>1</buildingDamageFactorPassable>
+		<explosionHeatEnergyPerCell>0</explosionHeatEnergyPerCell>
+		<expolosionPropagationSpeed>1000</expolosionPropagationSpeed>
+		<explosionColorCenter>(1, 0.5, 0.3, 0.2)</explosionColorCenter>
+		<explosionColorEdge>(0.6, 0.5, 0.4, 0.1)</explosionColorEdge>
+		<soundExplosion>Cinder_2A72A_ExplosionQuiet</soundExplosion>
+		<workerClass>Embergarden.DamageWorker_ConeScatter</workerClass>
+		<modExtensions>
+			<li Class="Embergarden.ConeScatterExtension">
+				<stunTicksByRadius>
+					<points>
+						<li>(4, 0)</li>
+						<li>(7, 30)</li>
+						<li>(10, 42)</li>
+						<li>(15, 60)</li>
+					</points>
+				</stunTicksByRadius>
+				<bodySizeLimit>2</bodySizeLimit>
+				<knockbackDistance>2</knockbackDistance>
+			</li>
+		</modExtensions>
+	</DamageDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>Cinder_2A72A_APHE</defName>
+		<label>2A72A APHE shell</label>
+		<thingClass>Bullet</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Big</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>75</damageAmountBase>
+			<armorPenetrationBase>0.82</armorPenetrationBase>
+			<speed>75</speed>
+			<landedEffecter>Cinder_2A72A_APHEImpact</landedEffecter>
+			<extraDamages>
+				<li>
+					<def>Cinder_2A72A_ConeDamage</def>
+					<amount>20</amount>
+					<armorPenetration>0.32</armorPenetration>
+				</li>
+			</extraDamages>
+		</projectile>
+		<comps>
+			<li Class="Embergarden.CompProperties_ConeExplosive">
+				<explosion>
+					<damage>Cinder_2A72A_ConeDamage</damage>
+					<damageAmount>20</damageAmount>
+					<armorPen>0.32</armorPen>
+					<range>4</range>
+					<coneWidth>2</coneWidth>
+					<sound>Cinder_2A72A_ExplosionQuiet</sound>
+					<doVisualEffects>false</doVisualEffects>
+					<effecterDef>Cinder_2A72A_APHEConeBurst</effecterDef>
+				</explosion>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<AbilityDef>
+		<defName>Cinder_2A72A_CanisterShot</defName>
+		<label>CanisterShot</label>
+		<description>TODO</description>
+		<iconPath>Things/Weapons/2A72A/CanisterShot</iconPath>
+		<cooldownTicksRange>2500</cooldownTicksRange>
+		<hostile>true</hostile>
+		<targetRequired>true</targetRequired>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0.5</warmupTime>
+			<range>15</range>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetPawns>true</canTargetPawns>
+				<canTargetBuildings>true</canTargetBuildings>
+				<canTargetSelf>false</canTargetSelf>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="Embergarden.CompProperties_AbilityConeSalvo">
+				<ticksBetweenStages>48</ticksBetweenStages>
+				<tentacleGrowTicks>36</tentacleGrowTicks>
+				<tentacleRetractTicks>18</tentacleRetractTicks>
+				<stages>
+					<li>
+						<damage>Cinder_2A72A_ConeDamage</damage>
+						<damageAmount>20</damageAmount>
+						<armorPen>0.82</armorPen>
+						<range>7</range>
+						<coneWidth>3</coneWidth>
+						<sound>Cinder_Shot_2A72A</sound>
+						<doVisualEffects>false</doVisualEffects>
+						<effecterDef>Cinder_2A72A_CanisterBurst</effecterDef>
+					</li>
+					<li>
+						<damage>Cinder_2A72A_ConeDamage</damage>
+						<damageAmount>30</damageAmount>
+						<armorPen>0.82</armorPen>
+						<range>10</range>
+						<coneWidth>5</coneWidth>
+						<sound>Cinder_Shot_2A72A</sound>
+						<doVisualEffects>false</doVisualEffects>
+						<effecterDef>Cinder_2A72A_CanisterBurst</effecterDef>
+					</li>
+					<li>
+						<damage>Cinder_2A72A_ConeDamage</damage>
+						<damageAmount>40</damageAmount>
+						<armorPen>0.82</armorPen>
+						<range>15</range>
+						<coneWidth>5</coneWidth>
+						<sound>Cinder_Shot_2A72A</sound>
+						<doVisualEffects>false</doVisualEffects>
+						<effecterDef>Cinder_2A72A_CanisterBurst</effecterDef>
+					</li>
+				</stages>
+			</li>
+		</comps>
+	</AbilityDef>
 </Defs>

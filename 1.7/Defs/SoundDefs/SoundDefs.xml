@@ -2,125 +2,125 @@
 
 <Defs>
 
-	 <SoundDef>
-        <defName>Cinder_Shot_33A</defName>
-        <context>MapOnly</context>
-        <eventNames/>
-        <maxSimultaneous>1</maxSimultaneous>
-        <subSounds>
-            <li>
-                <grains>
-                    <li Class="AudioGrain_Clip">
-                        <clipPath>Weapons/33A</clipPath>
-                    </li>
-                </grains>
-                <volumeRange>
-                    <min>34.2941</min>
-                    <max>40.2941</max>
-                </volumeRange>
-                <pitchRange>
-                    <min>1.191765</min>
-                    <max>1.231435</max>
-                </pitchRange>
-                <sustainLoop>False</sustainLoop>
-            </li>
-        </subSounds>
-    </SoundDef>
-	
-		<SoundDef>
-        <defName>Cinder_Shot_Fume</defName>
-        <context>MapOnly</context>
-        <eventNames/>
-        <maxSimultaneous>1</maxSimultaneous>
-        <subSounds>
-            <li>
-                <grains>
-					 <li Class="AudioGrain_Folder">
-                     <clipFolderPath>Weapons/Fume</clipFolderPath>
-                     </li>
-                </grains>
-                <volumeRange>
-                     <min>25.2941</min>
-                    <max>29.2941</max>
-                </volumeRange>
-                <pitchRange>
-                    <min>0.736413</min>
-                    <max>0.823915</max>
-                </pitchRange>
-                <sustainLoop>False</sustainLoop>
-            </li>
-        </subSounds>
-    </SoundDef>
+  <SoundDef>
+    <defName>Cinder_Shot_33A</defName>
+    <context>MapOnly</context>
+    <eventNames/>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Weapons/33A</clipPath>
+          </li>
+        </grains>
+        <volumeRange>
+          <min>34.2941</min>
+          <max>40.2941</max>
+        </volumeRange>
+        <pitchRange>
+          <min>1.191765</min>
+          <max>1.231435</max>
+        </pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
 
   <SoundDef>
-        <defName>Cinder_Shot_12J</defName>
-        <context>MapOnly</context>
-        <eventNames/>
-        <maxSimultaneous>1</maxSimultaneous>
-        <subSounds>
-            <li>
-                <grains>
-                    <li Class="AudioGrain_Clip">
-                        <clipPath>Weapons/12J</clipPath>
-                    </li>
-                </grains>
-                <volumeRange>
-                    <min>34.2941</min>
-                    <max>40.2941</max>
-                </volumeRange>
-                <pitchRange>
-                    <min>1.191765</min>
-                    <max>1.231435</max>
-                </pitchRange>
-                <sustainLoop>False</sustainLoop>
-            </li>
-        </subSounds>
-    </SoundDef>
-	
-	<SoundDef>
-        <defName>Cinder_Transform</defName>
-        <context>MapOnly</context>
-        <eventNames/>
-        <maxSimultaneous>1</maxSimultaneous>
-        <subSounds>
-            <li>
-                <grains>
-                    <li Class="AudioGrain_Clip">
-                        <clipPath>Weapons/Transform</clipPath>
-                    </li>
-                </grains>
-                <volumeRange>
-                    <min>49.2941</min>
-                    <max>54.2941</max>
-                </volumeRange>
-                <pitchRange>
-                    <min>1.191765</min>
-                    <max>1.231435</max>
-                </pitchRange>
-                <sustainLoop>False</sustainLoop>
-            </li>
-        </subSounds>
-    </SoundDef>
-	
-	 <SoundDef>
+    <defName>Cinder_Shot_Fume</defName>
+    <context>MapOnly</context>
+    <eventNames/>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Weapons/Fume</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>
+          <min>25.2941</min>
+          <max>29.2941</max>
+        </volumeRange>
+        <pitchRange>
+          <min>0.736413</min>
+          <max>0.823915</max>
+        </pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_Shot_12J</defName>
+    <context>MapOnly</context>
+    <eventNames/>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Weapons/12J</clipPath>
+          </li>
+        </grains>
+        <volumeRange>
+          <min>34.2941</min>
+          <max>40.2941</max>
+        </volumeRange>
+        <pitchRange>
+          <min>1.191765</min>
+          <max>1.231435</max>
+        </pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_Transform</defName>
+    <context>MapOnly</context>
+    <eventNames/>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Weapons/Transform</clipPath>
+          </li>
+        </grains>
+        <volumeRange>
+          <min>49.2941</min>
+          <max>54.2941</max>
+        </volumeRange>
+        <pitchRange>
+          <min>1.191765</min>
+          <max>1.231435</max>
+        </pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
     <defName>Cinder_TentacleShot</defName>
     <context>MapOnly</context>
     <maxSimultaneous>1</maxSimultaneous>
     <subSounds>
       <li>
         <grains>
-		  <li Class="AudioGrain_Folder">
+          <li Class="AudioGrain_Folder">
             <clipFolderPath>Weapons/TentacleGround</clipFolderPath>
           </li>
         </grains>
         <volumeRange>20~25</volumeRange>
         <pitchRange>0.9~1.1</pitchRange>
-		 <sustainLoop>False</sustainLoop>
+        <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
   </SoundDef>
-	
-	<SoundDef>
+
+  <SoundDef>
     <defName>Cinder_Hellfire_Aiming</defName>
     <sustain>true</sustain>
     <context>MapOnly</context>
@@ -136,13 +136,13 @@
         </grains>
         <pitchRange>0.99~1.01</pitchRange>
         <volumeRange>40</volumeRange>
-		 <repeatMode>NeverTwice</repeatMode>
+        <repeatMode>NeverTwice</repeatMode>
       </li>
     </subSounds>
   </SoundDef>
-  
-   
-  
+
+
+
   <SoundDef>
     <defName>Cinder_TentacleGround</defName>
     <context>MapOnly</context>
@@ -150,7 +150,7 @@
     <subSounds>
       <li>
         <grains>
-		  <li Class="AudioGrain_Folder">
+          <li Class="AudioGrain_Folder">
             <clipFolderPath>Weapons/TentacleGround</clipFolderPath>
           </li>
         </grains>
@@ -160,7 +160,7 @@
       </li>
     </subSounds>
   </SoundDef>
-  
+
   <SoundDef>
     <defName>Cinder_TentacleWhisper</defName>
     <context>MapOnly</context>
@@ -168,7 +168,7 @@
     <subSounds>
       <li>
         <grains>
-		  <li Class="AudioGrain_Clip">
+          <li Class="AudioGrain_Clip">
             <clipPath>Weapons/TentacleWhisper</clipPath>
           </li>
         </grains>
@@ -178,8 +178,8 @@
       </li>
     </subSounds>
   </SoundDef>
-  
- <SoundDef>
+
+  <SoundDef>
     <defName>Cinder_TentacleAiming</defName>
     <sustain>true</sustain>
     <context>MapOnly</context>
@@ -195,14 +195,14 @@
         </grains>
         <pitchRange>0.99~1.01</pitchRange>
         <volumeRange>40</volumeRange>
-		 <repeatMode>NeverTwice</repeatMode>
+        <repeatMode>NeverTwice</repeatMode>
       </li>
     </subSounds>
   </SoundDef>
-  
+
   <SoundDef>
-        <defName>Cinder_TentacleTransform</defName>
-		<sustain>true</sustain>
+    <defName>Cinder_TentacleTransform</defName>
+    <sustain>true</sustain>
     <context>MapOnly</context>
     <maxSimultaneous>2</maxSimultaneous>
     <priorityMode>PrioritizeNearest</priorityMode>
@@ -215,19 +215,19 @@
           </li>
         </grains>
         <volumeRange>
-                    <min>49.2941</min>
-                    <max>54.2941</max>
-                </volumeRange>
-                <pitchRange>
-                    <min>1.191765</min>
-                    <max>1.231435</max>
-                </pitchRange>
-		 <repeatMode>NeverTwice</repeatMode>
+          <min>49.2941</min>
+          <max>54.2941</max>
+        </volumeRange>
+        <pitchRange>
+          <min>1.191765</min>
+          <max>1.231435</max>
+        </pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
       </li>
     </subSounds>
-    </SoundDef>
-  
-   <SoundDef>
+  </SoundDef>
+
+  <SoundDef>
     <defName>Cinder_MBTCannonSound</defName>
     <context>MapOnly</context>
     <maxSimultaneous>1</maxSimultaneous>
@@ -239,6 +239,42 @@
           </li>
         </grains>
         <volumeRange>60~60</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+
+  <SoundDef>
+    <defName>Cinder_2A72A_ExplosionQuiet</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Weapon/Artillery/Mortar_Explode_Dry</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>24~24</volumeRange>
+        <pitchRange>0.8516304~1.254348</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_Shot_2A72A</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Weapons/2A72A</clipPath>
+          </li>
+        </grains>
+        <volumeRange>42~67</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+        <sustainLoop>false</sustainLoop>
       </li>
     </subSounds>
   </SoundDef>

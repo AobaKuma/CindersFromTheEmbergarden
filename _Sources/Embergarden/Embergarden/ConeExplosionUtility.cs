@@ -36,6 +36,23 @@ namespace Embergarden
             GenExplosion.DoExplosion(center, map, 1, damType, instigator, damAmount, armorPenetration, explosionSound, weapon, projectile, intendedTarget, postExplosionSpawnThingDef, postExplosionSpawnChance, postExplosionSpawnThingCount, postExplosionGasType, null, 0, applyDamageToExplosionCellsNeighbors, preExplosionSpawnThingDef, preExplosionSpawnChance, preExplosionSpawnThingCount, chanceToStartFire, damageFalloff, direction, ignoredThings, null, doVisualEffects, propagationSpeed, excludeRadius, doSoundEffects, postExplosionSpawnThingDefWater, screenShakeFactor, overrideCells: [center]);
 
         }
+        public static List<IntVec3> CellsInCone(IntVec3 center, Map map, Vector3 axis, float length, float width)
+        {
+            List<IntVec3> cells = new List<IntVec3>();
+            float radius = Mathf.Sqrt(length * length + width * width / 4f);
+            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, radius, true))
+            {
+                if (!cell.InBounds(map)) continue;
+                Vector3 offset = (cell - center).ToVector3();
+                float forward = Vector3.Dot(offset, axis);
+                float sideways = Mathf.Abs(offset.x * axis.z - offset.z * axis.x);
+                if (forward >= 0f && forward <= length && sideways <= forward * width / (2f * length)
+                    && (cell == center || GenSight.LineOfSight(center, cell, map, skipFirstCell: true)))
+                    cells.Add(cell);
+            }
+            return cells;
+        }
+
         public static void RenderPredictedAreaOfEffect(IntVec3 loc, float radius, float angle, Vector3 direction)
         {
             int num = GenRadial.NumCellsInRadius(radius);
