@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[defName="TransHeavyAutomatroid"]/EquippableWithHediff</xpath>
+    <value>
+      <li>Cinder_UncontrollableTentacles</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[defName="TransHeavyAutomatroid"]</xpath>
+    <value>
+      <EquippableWithGene>
+			<li MayRequire="ludeon.rimworld.biotech">Cinder_UncontrollableTentacle</li>
+	  </EquippableWithGene>
+    </value>
+  </Operation>
+  
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[defName="BulkyAutomatroid"]</xpath>
+    <value>
+	  <EquippableWithHediff>
+      <li>Cinder_UncontrollableTentacles</li>
+	  </EquippableWithHediff>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[defName="BulkyAutomatroid"]</xpath>
+    <value>
+      <EquippableWithGene>
+			<li MayRequire="ludeon.rimworld.biotech">Cinder_UncontrollableTentacle</li>
+	  </EquippableWithGene>
+    </value>
+  </Operation>
+  
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[defName="StandardAutomatroid"]/EquippableWithHediff</xpath>
+    <value>
+      <li>Cinder_UncontrollableTentacles</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[defName="StandardAutomatroid"]</xpath>
+    <value>
+      <EquippableWithGene>
+			<li MayRequire="ludeon.rimworld.biotech">Cinder_UncontrollableTentacle</li>
+	  </EquippableWithGene>
+    </value>
+  </Operation>
+  
+  
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[defName="LightAutomatroid"]/EquippableWithHediff</xpath>
+    <value>
+      <li>Cinder_UncontrollableTentacles</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[defName="LightAutomatroid"]</xpath>
+    <value>
+      <EquippableWithGene>
+			<li MayRequire="ludeon.rimworld.biotech">Cinder_UncontrollableTentacle</li>
+	  </EquippableWithGene>
+    </value>
+  </Operation>
+</Patch>
