@@ -832,64 +832,91 @@
 
 	<!--新增-->
 	<!-- Cinder_Apparel_WitchDress -->
-	<ThingDef ParentName="Cinder_ApparelBase">
+
+	
+		<ThingDef ParentName="Cinder_ApparelArmorBase">
 		<defName>Cinder_Apparel_WitchDress</defName>
-		<tickerType>Normal</tickerType>
-		<label>WitchDress</label>
-		<description>TODO</description>
+		<label>Witch dress</label>
+		<description>Heavy armored equipment with additional plasteel chest armor and servo motor power frame, with astonishing defensive power and acceptable weight.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/WitchDress/Icon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
 		</graphicData>
-		<!--TODO-->
 		<recipeMaker>
-			<researchPrerequisite>Cinder_TwistedPharmacology</researchPrerequisite>
+			<researchPrerequisites>
+				<li>Cinder_TwistedPharmacology</li>
+				<li>Cinder_HeavyArmor</li>
+			</researchPrerequisites>
 			<skillRequirements>
-				<Crafting>4</Crafting>
+				<Crafting>8</Crafting>
 			</skillRequirements>
+			<defaultIngredientFilter>
+				<disallowedThingDefs>
+					<li>Silver</li>
+					<li>Gold</li>
+				</disallowedThingDefs>
+			</defaultIngredientFilter>
 		</recipeMaker>
-		<!--TODO-->
 		<costList>
-			<Steel>10</Steel>
-			<Cloth>60</Cloth>
-			<ComponentSpacer>1</ComponentSpacer>
-			<Neutroamine>10</Neutroamine>
+			<Cloth>20</Cloth>
+			<Plasteel>50</Plasteel>
+			<ComponentSpacer>5</ComponentSpacer>
+			<Cinder_AmorphousPolymer>100</Cinder_AmorphousPolymer>
 		</costList>
-		<!--充能速度改这个这个这个EnergyShieldRechargeRate-->
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<costStuffCount>100</costStuffCount>
 		<statBases>
-			<MaxHitPoints>160</MaxHitPoints>
-			<MarketValue>200</MarketValue>
-			<WorkToMake>5000</WorkToMake>
-			<Mass>0.5</Mass>
-			<ArmorRating_Sharp>0.3</ArmorRating_Sharp>
-			<ArmorRating_Blunt>0.1</ArmorRating_Blunt>
-			<ArmorRating_Heat>0.1</ArmorRating_Heat>
-			<Insulation_Cold>3.4</Insulation_Cold>
-			<Insulation_Heat>3</Insulation_Heat>
-			<EquipDelay>1.5</EquipDelay>
-			<EnergyShieldRechargeRate>0.05</EnergyShieldRechargeRate>
+			<MaxHitPoints>500</MaxHitPoints>
+			<WorkToMake>34000</WorkToMake>
+			<Mass>10</Mass>
+			<Flammability>0</Flammability>
+			<ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.9</ArmorRating_Heat>
+			<StuffEffectMultiplierArmor>0.85</StuffEffectMultiplierArmor>
+			<Insulation_Cold>64.4</Insulation_Cold>
+			<Insulation_Heat>23</Insulation_Heat>
+			<EquipDelay>13</EquipDelay>
 		</statBases>
 		<apparel>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/WitchDress/WitchDress</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
 			<bodyPartGroups>
 				<li>Torso</li>
 				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
 				<li>Legs</li>
+				<li>Hands</li>
+				<li>Feet</li>
 			</bodyPartGroups>
 			<layers>
-				<li>OnSkin</li>
+				<li>Middle</li>
+				<li>Shell</li>
 			</layers>
-			<tags Inherit="false">
-				<li>Cinder_Private</li>
-			</tags>
 			<defaultOutfitTags>
-				<li>Worker</li>
+				<li>Soldier</li>
 			</defaultOutfitTags>
+			<drawData>
+				<dataNorth>
+					<layer>51</layer>
+				</dataNorth>
+			</drawData>
+			<tags Inherit="false">
+				<li>Cinder_Military_Heavy</li>
+			</tags>
+			<useDeflectMetalEffect>true</useDeflectMetalEffect>
+			<soundWear>Wear_PowerArmor</soundWear>
+			<soundRemove>Remove_PowerArmor</soundRemove>
 		</apparel>
 		<equippedStatOffsets>
-			<PawnBeauty>1</PawnBeauty>
+			<MoveSpeed>-0.2</MoveSpeed>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.45</VacuumResistance>
 			<SocialImpact>0.2</SocialImpact>
+			<PawnBeauty>1</PawnBeauty>
 		</equippedStatOffsets>
 	</ThingDef>
 
@@ -900,7 +927,7 @@
 		<description>TODO</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_UI</texPath>
-			<drawSize>1</drawSize>
+			<drawSize>1.5</drawSize>
 			<onGroundRandomRotateAngle>15</onGroundRandomRotateAngle>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
@@ -1144,7 +1171,7 @@
 				<offset>(0,0,-0.2)</offset>
 			</shadowData>
 			<drawOffset>(0,0,-0.1)</drawOffset>
-			<drawSize>1</drawSize>
+			<drawSize>1.65</drawSize>
 		</graphicData>
 		<altitudeLayer>Building</altitudeLayer>
 		<stealable>false</stealable>
@@ -1227,11 +1254,11 @@
 			<combatPower>45</combatPower>			<!-- same as a scavenger -->
 			<ai_combatDangerous>true</ai_combatDangerous>
 			<turretGunDef>Cinder_Gun_HellfireATGM</turretGunDef>
-			<turretBurstWarmupTime>1.5</turretBurstWarmupTime>
+			<turretBurstWarmupTime>3.5</turretBurstWarmupTime>
 			<turretBurstCooldownTime>2.4</turretBurstCooldownTime>
 			<claimable>false</claimable>
 			<expandHomeArea>false</expandHomeArea>
-			<turretTopDrawSize>1.2</turretTopDrawSize>
+			<turretTopDrawSize>1.65</turretTopDrawSize>
 		</building>
 		<placeWorkers>
 			<li>PlaceWorker_TurretTop</li>
@@ -1350,7 +1377,7 @@
 					<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT</texPath>
 					<shaderType>CutoutComplex</shaderType>
 					<graphicClass>Graphic_Multi</graphicClass>
-					<drawSize>(1.2,1.2)</drawSize>
+					<drawSize>(2.475,2.475)</drawSize>
 					<shadowData>
 						<volume>(1.5,0.35,1.4)</volume>
 					</shadowData>
@@ -1362,7 +1389,7 @@
 					<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT</texPath>
 					<shaderType>CutoutComplex</shaderType>
 					<graphicClass>Graphic_Multi</graphicClass>
-					<drawSize>(1.2,1.2)</drawSize>
+					<drawSize>(2.475,2.475)</drawSize>
 					<shadowData>
 						<volume>(1.5,0.35,1.4)</volume>
 					</shadowData>
