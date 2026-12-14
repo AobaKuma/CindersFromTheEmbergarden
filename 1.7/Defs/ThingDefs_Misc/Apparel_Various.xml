@@ -900,7 +900,7 @@
 		<description>TODO</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_UI</texPath>
-			<drawSize>1</drawSize>
+			<drawSize>1.5</drawSize>
 			<onGroundRandomRotateAngle>15</onGroundRandomRotateAngle>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
@@ -1082,7 +1082,7 @@
 		<defName>Cinder_HellfireATGM_Empty</defName>
 		<label>empty Hellfire launcher</label>
 		<description>An expended Hellfire launcher, discarded after firing.</description>
-		<graphicData><texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_east</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize><onGroundRandomRotateAngle>180</onGroundRandomRotateAngle></graphicData>
+		<graphicData><texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_east</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.65</drawSize><onGroundRandomRotateAngle>180</onGroundRandomRotateAngle></graphicData>
 		<statBases><Mass>8</Mass><MarketValue>10</MarketValue><MaxHitPoints>40</MaxHitPoints></statBases>
 		<thingCategories><li>Items</li></thingCategories>
 		<stackLimit>1</stackLimit><tickerType>Never</tickerType><useHitPoints>true</useHitPoints><rotatable>false</rotatable>
@@ -1124,7 +1124,7 @@
 				<offset>(0,0,-0.2)</offset>
 			</shadowData>
 			<drawOffset>(0,0,-0.1)</drawOffset>
-			<drawSize>1</drawSize>
+			<drawSize>1.65</drawSize>
 		</graphicData>
 		<altitudeLayer>Building</altitudeLayer>
 		<stealable>false</stealable>
@@ -1207,11 +1207,11 @@
 			<combatPower>45</combatPower>			<!-- same as a scavenger -->
 			<ai_combatDangerous>true</ai_combatDangerous>
 			<turretGunDef>Cinder_Gun_HellfireATGM</turretGunDef>
-			<turretBurstWarmupTime>1.5</turretBurstWarmupTime>
+			<turretBurstWarmupTime>3.5</turretBurstWarmupTime>
 			<turretBurstCooldownTime>2.4</turretBurstCooldownTime>
 			<claimable>false</claimable>
 			<expandHomeArea>false</expandHomeArea>
-			<turretTopDrawSize>1.2</turretTopDrawSize>
+			<turretTopDrawSize>1.65</turretTopDrawSize>
 		</building>
 		<placeWorkers>
 			<li>PlaceWorker_TurretTop</li>
@@ -1330,7 +1330,7 @@
 					<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT</texPath>
 					<shaderType>CutoutComplex</shaderType>
 					<graphicClass>Graphic_Multi</graphicClass>
-					<drawSize>(1.2,1.2)</drawSize>
+					<drawSize>(2.475,2.475)</drawSize>
 					<shadowData>
 						<volume>(1.5,0.35,1.4)</volume>
 					</shadowData>
@@ -1342,7 +1342,7 @@
 					<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT</texPath>
 					<shaderType>CutoutComplex</shaderType>
 					<graphicClass>Graphic_Multi</graphicClass>
-					<drawSize>(1.2,1.2)</drawSize>
+					<drawSize>(2.475,2.475)</drawSize>
 					<shadowData>
 						<volume>(1.5,0.35,1.4)</volume>
 					</shadowData>
