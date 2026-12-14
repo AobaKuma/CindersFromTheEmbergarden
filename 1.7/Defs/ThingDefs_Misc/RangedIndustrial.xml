@@ -1018,11 +1018,12 @@
 			<AccuracyShort>0.85</AccuracyShort>
 			<AccuracyMedium>0.65</AccuracyMedium>
 			<AccuracyLong>0.55</AccuracyLong>
-			<RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown>
+			<RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
 		</statBases>
 		<costList>
 			<Steel>75</Steel>
-			<Cinder_AmorphousPolymer>75</Cinder_AmorphousPolymer>
+			<Cinder_AmorphousPolymer>135</Cinder_AmorphousPolymer>
+			<ComponentIndustrial>20</ComponentIndustrial>
 			<Cinder_EmptyAgentBottle>1</Cinder_EmptyAgentBottle>
 		</costList>
 		<recipeMaker>
@@ -1039,8 +1040,8 @@
 				<verbClass>Verb_Shoot</verbClass>
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>Cinder_2A72A_APHE</defaultProjectile>
-				<warmupTime>1.5</warmupTime>
-				<range>28.9</range>
+				<warmupTime>2</warmupTime>
+				<range>39.9</range>
 				<burstShotCount>1</burstShotCount>
 				<ticksBetweenBurstShots>10</ticksBetweenBurstShots>
 				<soundCast>Cinder_Shot_2A72A</soundCast>
@@ -1145,7 +1146,7 @@
 		</graphicData>
 		<projectile>
 			<damageDef>Bullet</damageDef>
-			<damageAmountBase>75</damageAmountBase>
+			<damageAmountBase>65</damageAmountBase>
 			<armorPenetrationBase>0.82</armorPenetrationBase>
 			<speed>75</speed>
 			<landedEffecter>Cinder_2A72A_APHEImpact</landedEffecter>
@@ -1200,7 +1201,7 @@
 				<stages>
 					<li>
 						<damage>Cinder_2A72A_ConeDamage</damage>
-						<damageAmount>20</damageAmount>
+						<damageAmount>15</damageAmount>
 						<armorPen>0.82</armorPen>
 						<range>7</range>
 						<coneWidth>3</coneWidth>
@@ -1210,7 +1211,7 @@
 					</li>
 					<li>
 						<damage>Cinder_2A72A_ConeDamage</damage>
-						<damageAmount>30</damageAmount>
+						<damageAmount>20</damageAmount>
 						<armorPen>0.82</armorPen>
 						<range>10</range>
 						<coneWidth>5</coneWidth>
