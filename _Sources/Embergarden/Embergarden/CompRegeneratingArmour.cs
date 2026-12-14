@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using Verse;
 
 namespace Embergarden
@@ -69,18 +69,25 @@ namespace Embergarden
 
     public class HediffComp_RegeneratingArmour : HediffComp_ProtectiveShield
     {
+        private const float StandaloneRechargeRate = 0.05f;
+
         public Apparel apparel;
         public override float MaxHitpoints => Props.hitpoints;
 
         public override void CompPostTick(ref float severityAdjustment)
         {
-            if (Hitpoints < MaxHitpoints)
-                Hitpoints += apparel.GetStatValue(StatDefOf.EnergyShieldRechargeRate) * MaxHitpoints / GenTicks.TicksPerRealSecond;
+            if (Hitpoints >= MaxHitpoints) return;
+
+            // The armour plate item adds this hediff directly, without an apparel source.
+            float rechargeRate = apparel != null && !apparel.Destroyed
+                ? apparel.GetStatValue(StatDefOf.EnergyShieldRechargeRate)
+                : StandaloneRechargeRate;
+            Hitpoints += rechargeRate * MaxHitpoints / GenTicks.TicksPerRealSecond;
         }
 
         public override void CompPostPostRemoved()
         {
-            apparel.GetComp<CompRegeneratingArmour>().PlateRemoved(DurablePercent);
+            apparel?.GetComp<CompRegeneratingArmour>()?.PlateRemoved(DurablePercent);
         }
 
         public override void CompExposeData()

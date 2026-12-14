@@ -1058,6 +1058,12 @@
 				<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
 			</li>
 			<li Class="CompProperties_Styleable"></li>
+			<li Class="Embergarden.CompProperties_HellfireLauncher">
+				<backblastFleck>Cinder_HellfireBackblastFlame</backblastFleck>
+				<backblastSmokeFleck>Cinder_HellfireBackblastSmoke</backblastSmokeFleck>
+				<emptyDropDef>Cinder_HellfireATGM_EmptyDrop</emptyDropDef>
+				<ejectionDelayTicks>15</ejectionDelayTicks>
+			</li>
 		</comps>
 	</ThingDef>
 
@@ -1082,10 +1088,24 @@
 		<defName>Cinder_HellfireATGM_Empty</defName>
 		<label>empty Hellfire launcher</label>
 		<description>An expended Hellfire launcher, discarded after firing.</description>
-		<graphicData><texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_east</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize><onGroundRandomRotateAngle>180</onGroundRandomRotateAngle></graphicData>
-		<statBases><Mass>8</Mass><MarketValue>10</MarketValue><MaxHitPoints>40</MaxHitPoints></statBases>
-		<thingCategories><li>Items</li></thingCategories>
-		<stackLimit>1</stackLimit><tickerType>Never</tickerType><useHitPoints>true</useHitPoints><rotatable>false</rotatable>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_east</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1</drawSize>
+			<onGroundRandomRotateAngle>180</onGroundRandomRotateAngle>
+		</graphicData>
+		<statBases>
+			<Mass>8</Mass>
+			<MarketValue>10</MarketValue>
+			<MaxHitPoints>40</MaxHitPoints>
+		</statBases>
+		<thingCategories>
+			<li>Items</li>
+		</thingCategories>
+		<stackLimit>1</stackLimit>
+		<tickerType>Never</tickerType>
+		<useHitPoints>true</useHitPoints>
+		<rotatable>false</rotatable>
 	</ThingDef>
 
 	<ThingDef ParentName="BaseGrenadeProjectile">

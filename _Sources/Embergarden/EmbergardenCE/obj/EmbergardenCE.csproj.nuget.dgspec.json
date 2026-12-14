@@ -33,6 +33,9 @@
             "projectReferences": {
               "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\CindersFromTheEmbergarden-main\\_Sources\\Embergarden\\Embergarden\\Embergarden.csproj": {
                 "projectPath": "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\CindersFromTheEmbergarden-main\\_Sources\\Embergarden\\Embergarden\\Embergarden.csproj"
+              },
+              "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\_Fortified-Framework\\_Sources\\UnityCoreModuleFacade\\UnityCoreModuleFacade.csproj": {
+                "projectPath": "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\_Fortified-Framework\\_Sources\\UnityCoreModuleFacade\\UnityCoreModuleFacade.csproj"
               }
             }
           },

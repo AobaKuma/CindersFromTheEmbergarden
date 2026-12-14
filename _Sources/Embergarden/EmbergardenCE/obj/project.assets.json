@@ -334,6 +334,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\_Fortified-Framework\\_Sources\\UnityCoreModuleFacade\\UnityCoreModuleFacade.csproj",
       "Embergarden >= 1.0.0"
     ],
     "net48": [
@@ -374,6 +375,9 @@
           "projectReferences": {
             "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\CindersFromTheEmbergarden-main\\_Sources\\Embergarden\\Embergarden\\Embergarden.csproj": {
               "projectPath": "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\CindersFromTheEmbergarden-main\\_Sources\\Embergarden\\Embergarden\\Embergarden.csproj"
+            },
+            "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\_Fortified-Framework\\_Sources\\UnityCoreModuleFacade\\UnityCoreModuleFacade.csproj": {
+              "projectPath": "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\_Fortified-Framework\\_Sources\\UnityCoreModuleFacade\\UnityCoreModuleFacade.csproj"
             }
           }
         },
@@ -712,5 +716,16 @@
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "NU1104",
+      "level": "Error",
+      "message": "找不到项目“E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\_Fortified-Framework\\_Sources\\UnityCoreModuleFacade\\UnityCoreModuleFacade.csproj”。请检查项目引用是否有效以及项目文件是否存在。",
+      "libraryId": "E:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\_Fortified-Framework\\_Sources\\UnityCoreModuleFacade\\UnityCoreModuleFacade.csproj",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

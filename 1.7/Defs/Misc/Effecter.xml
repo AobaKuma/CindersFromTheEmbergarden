@@ -518,21 +518,21 @@
 				<graphicClass>Graphic_Fleck</graphicClass>
 				<texPath>Things/Mote/BigTentacle/CinderTentacle_A</texPath>
 				<shaderType>Mote</shaderType>
-				<drawSize>1</drawSize>
+				<drawSize>1.5</drawSize>
 				<renderInstanced>true</renderInstanced>
 			</li>
 			<li>
 				<graphicClass>Graphic_Fleck</graphicClass>
 				<texPath>Things/Mote/BigTentacle/CinderTentacle_B</texPath>
 				<shaderType>Mote</shaderType>
-				<drawSize>1</drawSize>
+				<drawSize>1.5</drawSize>
 				<renderInstanced>true</renderInstanced>
 			</li>
 			<li>
 				<graphicClass>Graphic_Fleck</graphicClass>
 				<texPath>Things/Mote/BigTentacle/CinderTentacle_C</texPath>
 				<shaderType>Mote</shaderType>
-				<drawSize>1</drawSize>
+				<drawSize>1.5</drawSize>
 				<renderInstanced>true</renderInstanced>
 			</li>
 		</randomGraphics>

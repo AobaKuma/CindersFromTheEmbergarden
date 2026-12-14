@@ -11,6 +11,7 @@ namespace Embergarden
         public FleckDef backblastFleck;
         public FleckDef backblastSmokeFleck;
         public ThingDef spentLauncherDef;
+        // Legacy XML fields; portable tube ejection is configured on the launcher now.
         public ThingDef spentLauncherProjectileDef;
         public int spentLauncherDelayTicks = 15;
 
@@ -45,91 +46,40 @@ namespace Embergarden
             if (!launcherProcessed)
             {
                 launcherProcessed = true;
-                LeaveSpentLauncher(projectile);
+                ProcessTurretLaunch(projectile);
             }
         }
 
-        private void LeaveSpentLauncher(Projectile projectile)
+        private void ProcessTurretLaunch(Projectile projectile)
         {
-            if (projectile.Launcher == null || !projectile.Launcher.Spawned) return;
             Thing launcher = projectile.Launcher;
+            if (launcher == null || !launcher.Spawned) return;
             ThingDef turretDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cinder_Turret_HellfireATGM");
-            // Manned turrets credit the operator as Launcher, and the turret as EquipmentDef.
-            bool fromTurret = turretDef != null && (launcher.def == turretDef || projectile.EquipmentDef == turretDef);
-            bool fromHellfire = fromTurret
-                || projectile.EquipmentDef?.defName == "Cinder_HellfireATGM"
-                || projectile.EquipmentDef?.defName == "Cinder_Gun_HellfireATGM";
-            if (!fromHellfire) return;
+            if (turretDef == null || (launcher.def != turretDef && projectile.EquipmentDef != turretDef)) return;
 
             Map map = launcher.Map;
-            Building turret = null;
-            if (fromTurret)
+            Building turret = launcher as Building;
+            if (turret == null)
             {
-                turret = launcher as Building;
-                if (turret == null)
+                // A manned turret credits its operator as Launcher and itself as EquipmentDef.
+                foreach (Thing candidate in map.listerThings.ThingsOfDef(turretDef))
                 {
-                    foreach (Thing candidate in map.listerThings.ThingsOfDef(turretDef))
+                    if (candidate.TryGetComp<CompMannable>()?.ManningPawn == launcher)
                     {
-                        if (candidate.TryGetComp<CompMannable>()?.ManningPawn == launcher)
-                        {
-                            turret = candidate as Building;
-                            break;
-                        }
+                        turret = candidate as Building;
+                        break;
                     }
                 }
             }
 
             Vector3 backwards = -(projectile.ExactRotation * Vector3.forward);
-            EmitBackblast(turret ?? launcher, backwards, map);
-            if (Props.spentLauncherDef == null) return;
-            if (fromTurret)
-            {
-                if (turret != null)
-                {
-                    IntVec3 position = turret.Position;
-                    turret.Destroy(DestroyMode.Vanish);
-                    GenSpawn.Spawn(ThingMaker.MakeThing(Props.spentLauncherDef), position, map);
-                }
-                // Deployed tubes stay at the emplacement, never thrown by their operator.
-                return;
-            }
+            HellfireLaunchEffects.EmitBackblast(turret ?? launcher, backwards, map, Props.backblastFleck, Props.backblastSmokeFleck);
+            if (turret == null || Props.spentLauncherDef == null) return;
 
-            if (launcher is Pawn pawn && Props.spentLauncherProjectileDef != null)
-            {
-                Projectile_HellfireEmptyDrop tossed = (Projectile_HellfireEmptyDrop)ThingMaker.MakeThing(Props.spentLauncherProjectileDef);
-                GenSpawn.Spawn(tossed, pawn.Position, map);
-                // The independent projectile owns the delay, even if the missile hits immediately.
-                tossed.ScheduleThrow(pawn, backwards, Props.spentLauncherDelayTicks);
-                return;
-            }
-            GenPlace.TryPlaceThing(ThingMaker.MakeThing(Props.spentLauncherDef), launcher.Position, map, ThingPlaceMode.Near);
-        }
-
-        private void EmitBackblast(Thing source, Vector3 backwards, Map map)
-        {
-            Vector3 origin = source.DrawPos + backwards * 0.45f;
-            float angle = Mathf.Atan2(backwards.x, backwards.z) * Mathf.Rad2Deg;
-            for (int i = 0; i < 8; i++)
-            {
-                Vector3 at = origin + backwards * (i * 0.16f);
-                if (!at.ToIntVec3().InBounds(map)) continue;
-                if (Props.backblastFleck != null)
-                {
-                    FleckCreationData flame = FleckMaker.GetDataStatic(at, map, Props.backblastFleck, 1.15f - i * 0.07f);
-                    flame.rotation = angle;
-                    flame.velocityAngle = angle + Rand.Range(-10f, 10f);
-                    flame.velocitySpeed = Rand.Range(7f, 10f);
-                    map.flecks.CreateFleck(flame);
-                }
-                if (Props.backblastSmokeFleck != null && i % 2 == 0)
-                {
-                    FleckCreationData smoke = FleckMaker.GetDataStatic(at, map, Props.backblastSmokeFleck, Rand.Range(0.8f, 1.3f));
-                    smoke.rotation = Rand.Range(0f, 360f);
-                    smoke.velocityAngle = angle + Rand.Range(-18f, 18f);
-                    smoke.velocitySpeed = Rand.Range(3f, 5f);
-                    map.flecks.CreateFleck(smoke);
-                }
-            }
+            // A deployed tube stays at the emplacement, never thrown by its operator.
+            IntVec3 position = turret.Position;
+            turret.Destroy(DestroyMode.Vanish);
+            GenSpawn.Spawn(ThingMaker.MakeThing(Props.spentLauncherDef), position, map);
         }
 
         public override void PostExposeData()
@@ -137,6 +87,36 @@ namespace Embergarden
             base.PostExposeData();
             Scribe_Values.Look(ref launcherProcessed, "hellfireLauncherProcessed", false);
             Scribe_Values.Look(ref ticks, "hellfireMissileTicks", 0);
+        }
+    }
+
+    internal static class HellfireLaunchEffects
+    {
+        public static void EmitBackblast(Thing source, Vector3 backwards, Map map, FleckDef flameDef, FleckDef smokeDef)
+        {
+            Vector3 origin = source.DrawPos + backwards * 0.45f;
+            float angle = Mathf.Atan2(backwards.x, backwards.z) * Mathf.Rad2Deg;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 at = origin + backwards * (i * 0.16f);
+                if (!at.ToIntVec3().InBounds(map)) continue;
+                if (flameDef != null)
+                {
+                    FleckCreationData flame = FleckMaker.GetDataStatic(at, map, flameDef, 1.15f - i * 0.07f);
+                    flame.rotation = angle;
+                    flame.velocityAngle = angle + Rand.Range(-10f, 10f);
+                    flame.velocitySpeed = Rand.Range(7f, 10f);
+                    map.flecks.CreateFleck(flame);
+                }
+                if (smokeDef != null && i % 2 == 0)
+                {
+                    FleckCreationData smoke = FleckMaker.GetDataStatic(at, map, smokeDef, Rand.Range(0.8f, 1.3f));
+                    smoke.rotation = Rand.Range(0f, 360f);
+                    smoke.velocityAngle = angle + Rand.Range(-18f, 18f);
+                    smoke.velocitySpeed = Rand.Range(3f, 5f);
+                    map.flecks.CreateFleck(smoke);
+                }
+            }
         }
     }
 
