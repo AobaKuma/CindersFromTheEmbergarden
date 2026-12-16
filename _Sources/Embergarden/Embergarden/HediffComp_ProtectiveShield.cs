@@ -30,6 +30,7 @@ namespace Embergarden
                 parent.pawn.AllComps.Add(new Comp_PreApplyDamage() { parent = parent.pawn });
             }
         }
+        public virtual int AbsorbPriority => 0;
         public virtual void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
             absorbed = false;
@@ -39,12 +40,14 @@ namespace Embergarden
     {
         public float DurablePercent => Hitpoints / MaxHitpoints;
         public virtual float MaxHitpoints => maxHitpoints == 0 ? maxHitpoints = (int)(Props.hitpoints * parent.pawn.BodySize) : maxHitpoints;
+        public virtual string BarLabel => $"{Hitpoints:F1} / {MaxHitpoints}";
         public float Hitpoints
         {
             get { return hitpoints; }
             set
             {
                 if (value > MaxHitpoints) value = MaxHitpoints;
+                if (value < 0f) value = 0f;
                 hitpoints = value;
                 parent.Severity = DurablePercent;
             }
@@ -58,9 +61,20 @@ namespace Embergarden
                 return (HediffCompProperties_ProtectiveShield)props;
             }
         }
+        protected virtual void OnDepleted()
+        {
+            parent.pawn.health.RemoveHediff(parent);
+        }
+
         public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
             base.PreApplyDamage(ref dinfo, out absorbed);
+
+            if (Hitpoints <= 0f)
+            {
+                absorbed = false;
+                return;
+            }
 
             if (!dinfo.Def.harmsHealth)
             {
@@ -89,7 +103,7 @@ namespace Embergarden
             {
                 Hitpoints = 0;
                 //Messages.Message("Embergarden_AddonBroken".Translate(), new LookTargets(parent.pawn.PositionHeld, parent.pawn.MapHeld), MessageTypeDefOf.NeutralEvent);
-                parent.pawn.health.RemoveHediff(parent);
+                OnDepleted();
             }
 
         }
@@ -153,9 +167,20 @@ namespace Embergarden
         public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
             base.PostPreApplyDamage(ref dinfo, out absorbed);
+            var comps = new List<HediffComp_PreApplyDamage>();
             foreach (var h in HediffsPreApplyDamage)
             {
-                h.PreApplyDamage(ref dinfo, out absorbed);
+                if (h != null) comps.Add(h);
+            }
+            comps.Sort((a, b) => b.AbsorbPriority.CompareTo(a.AbsorbPriority));
+            for (int i = 0; i < comps.Count; i++)
+            {
+                comps[i].PreApplyDamage(ref dinfo, out bool compAbsorbed);
+                if (compAbsorbed)
+                {
+                    absorbed = true;
+                    return;
+                }
             }
         }
         public override void PostExposeData()

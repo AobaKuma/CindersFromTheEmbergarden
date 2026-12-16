@@ -1,4 +1,5 @@
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Embergarden
@@ -45,7 +46,19 @@ namespace Embergarden
         {
             storedCharge = charge;
             if (charge == 0f)
-                ticksToReset = Shield.startingTicksToReset;
+            {
+                var regenProps = PlateDef?.CompProps<HediffCompProperties_RegeneratingArmour>();
+                if (regenProps != null)
+                {
+                    ticksToReset = regenProps.resetDelaySeconds > 0f
+                        ? Mathf.Max(1, Mathf.RoundToInt(regenProps.resetDelaySeconds * GenTicks.TicksPerRealSecond))
+                        : 0;
+                }
+                else
+                {
+                    ticksToReset = Shield.startingTicksToReset;
+                }
+            }
         }
 
         public override void CompTick()
@@ -67,22 +80,87 @@ namespace Embergarden
         }
     }
 
+    public class Hediff_RegeneratingArmour : HediffWithComps
+    {
+        public override bool ShouldRemove
+        {
+            get
+            {
+                if (comps != null)
+                {
+                    for (int i = 0; i < comps.Count; i++)
+                    {
+                        if (comps[i].CompShouldRemove)
+                            return true;
+                    }
+                }
+                return false;
+            }
+        }
+    }
+
+    public class HediffCompProperties_RegeneratingArmour : HediffCompProperties_ProtectiveShield
+    {
+        public float resetDelaySeconds = 20f;
+        public float rechargePerSecond = 5f;
+        public int absorbPriority = 100;
+
+        public HediffCompProperties_RegeneratingArmour()
+        {
+            compClass = typeof(HediffComp_RegeneratingArmour);
+        }
+    }
+
     public class HediffComp_RegeneratingArmour : HediffComp_ProtectiveShield
     {
-        private const float StandaloneRechargeRate = 0.05f;
-
         public Apparel apparel;
+        private int ticksUntilRecharge;
+
+        private HediffCompProperties_RegeneratingArmour RegenProps => props as HediffCompProperties_RegeneratingArmour;
+        public float ResetDelaySeconds => RegenProps?.resetDelaySeconds ?? 20f;
+        public float RechargePerSecond => RegenProps?.rechargePerSecond ?? 5f;
+        public override int AbsorbPriority => RegenProps?.absorbPriority ?? 100;
         public override float MaxHitpoints => Props.hitpoints;
+
+        public override void CompPostMake()
+        {
+            base.CompPostMake();
+            Hitpoints = MaxHitpoints;
+        }
+
+        public override string BarLabel => ticksUntilRecharge > 0
+            ? $"{Hitpoints:F1} / {MaxHitpoints} ({Mathf.CeilToInt((float)ticksUntilRecharge / GenTicks.TicksPerRealSecond)}s)"
+            : base.BarLabel;
+
+        protected override void OnDepleted()
+        {
+            if (apparel != null && !apparel.Destroyed && apparel.GetComp<CompRegeneratingArmour>() != null)
+            {
+                base.OnDepleted();
+                return;
+            }
+            ticksUntilRecharge = Mathf.Max(0, Mathf.RoundToInt(ResetDelaySeconds * GenTicks.TicksPerRealSecond));
+        }
 
         public override void CompPostTick(ref float severityAdjustment)
         {
+            if (ticksUntilRecharge > 0)
+            {
+                ticksUntilRecharge--;
+                return;
+            }
+
             if (Hitpoints >= MaxHitpoints) return;
 
             // The armour plate item adds this hediff directly, without an apparel source.
-            float rechargeRate = apparel != null && !apparel.Destroyed
+            float apparelRechargeRate = apparel != null && !apparel.Destroyed
                 ? apparel.GetStatValue(StatDefOf.EnergyShieldRechargeRate)
-                : StandaloneRechargeRate;
-            Hitpoints += rechargeRate * MaxHitpoints / GenTicks.TicksPerRealSecond;
+                : 0f;
+            float hpPerSecond = apparelRechargeRate > 0f
+                ? apparelRechargeRate * MaxHitpoints
+                : RechargePerSecond;
+            if (hpPerSecond > 0f)
+                Hitpoints += hpPerSecond / GenTicks.TicksPerRealSecond;
         }
 
         public override void CompPostPostRemoved()
@@ -90,10 +168,18 @@ namespace Embergarden
             apparel?.GetComp<CompRegeneratingArmour>()?.PlateRemoved(DurablePercent);
         }
 
+        public override void CompPostMerged(Hediff other)
+        {
+            base.CompPostMerged(other);
+            if (Hitpoints > 0f)
+                ticksUntilRecharge = 0;
+        }
+
         public override void CompExposeData()
         {
             base.CompExposeData();
             Scribe_References.Look(ref apparel, "plateApparel");
+            Scribe_Values.Look(ref ticksUntilRecharge, "ticksUntilRecharge", 0);
         }
     }
 }
