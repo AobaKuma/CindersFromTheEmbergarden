@@ -837,7 +837,7 @@
 		<ThingDef ParentName="Cinder_ApparelArmorBase">
 		<defName>Cinder_Apparel_WitchDress</defName>
 		<label>Witch dress</label>
-		<description>Heavy armored equipment with additional plasteel chest armor and servo motor power frame, with astonishing defensive power and acceptable weight.</description>
+		<description>Heavy armored equipment with additional plasteel chest armor and artificial muscle frame, with astonishing defensive power and acceptable weight.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/WitchDress/Icon</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -861,13 +861,14 @@
 		<costList>
 			<Cloth>20</Cloth>
 			<Plasteel>50</Plasteel>
-			<ComponentSpacer>5</ComponentSpacer>
+			<ComponentSpacer>3</ComponentSpacer>
 			<Cinder_AmorphousPolymer>100</Cinder_AmorphousPolymer>
+			<Cinder_EmptyAgentBottle>1</Cinder_EmptyAgentBottle>
 		</costList>
 		<stuffCategories>
 			<li>Metallic</li>
 		</stuffCategories>
-		<costStuffCount>100</costStuffCount>
+		<costStuffCount>75</costStuffCount>
 		<statBases>
 			<MaxHitPoints>500</MaxHitPoints>
 			<WorkToMake>34000</WorkToMake>
@@ -879,7 +880,7 @@
 			<StuffEffectMultiplierArmor>0.85</StuffEffectMultiplierArmor>
 			<Insulation_Cold>64.4</Insulation_Cold>
 			<Insulation_Heat>23</Insulation_Heat>
-			<EquipDelay>13</EquipDelay>
+			<EquipDelay>8</EquipDelay>
 		</statBases>
 		<apparel>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/WitchDress/WitchDress</wornGraphicPath>
@@ -913,7 +914,7 @@
 			<soundRemove>Remove_PowerArmor</soundRemove>
 		</apparel>
 		<equippedStatOffsets>
-			<MoveSpeed>-0.2</MoveSpeed>
+			<MoveSpeed>-0.1</MoveSpeed>
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.45</VacuumResistance>
 			<SocialImpact>0.2</SocialImpact>
 			<PawnBeauty>1</PawnBeauty>
@@ -924,7 +925,7 @@
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>Cinder_HellfireATGM</defName>
 		<label>Hellfire ATGM</label>
-		<description>TODO</description>
+		<description>A Hellfire missile encapsulated in a launch tube</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_UI</texPath>
 			<drawSize>1.5</drawSize>
@@ -950,6 +951,7 @@
 		<thingCategories>
 			<li>ApparelUtility</li>
 		</thingCategories>
+
 		<apparel>
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>
 			<scoreOffset>-10</scoreOffset>
@@ -1110,6 +1112,134 @@
 			<tryAdjacentFreeSpaces>true</tryAdjacentFreeSpaces>
 		</projectile>
 	</ThingDef>
+	
+	
+	
+	<RecipeDef>
+		<defName>Make_Cinder_HellfireATGM</defName>
+		<label>Make Hellfire missiles</label>
+		<description>Make Hellfire missiles.</description>
+		<jobString>Makeing Hellfire missiles.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workAmount>6000</workAmount>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_AmorphousPolymer</li>
+					</thingDefs>
+				</filter>
+				<count>75</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Chemfuel</li>
+					</thingDefs>
+				</filter>
+				<count>80</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Gold</li>
+					</thingDefs>
+				</filter>
+				<count>0.5</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>3</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Cinder_AmorphousPolymer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Cinder_HellfireATGM>1</Cinder_HellfireATGM>
+		</products>
+		<recipeUsers>
+			<li>Cinder_AncientWorkstation</li>
+		</recipeUsers>
+		<researchPrerequisite>Cinder_HellfireMissile</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>8</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<displayPriority>0</displayPriority>
+	</RecipeDef>
+	
+	<RecipeDef>
+		<defName>Reinstall_Cinder_HellfireATGM</defName>
+		<label>Reinstall Hellfire missiles</label>
+		<description>Reinstall Hellfire missiles.</description>
+		<jobString>Reinstalling Hellfire missiles.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workAmount>6000</workAmount>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_AmorphousPolymer</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Chemfuel</li>
+					</thingDefs>
+				</filter>
+				<count>80</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_HellfireATGM_Empty</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Gold</li>
+					</thingDefs>
+				</filter>
+				<count>0.1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Cinder_AmorphousPolymer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Cinder_HellfireATGM>1</Cinder_HellfireATGM>
+		</products>
+		<recipeUsers>
+			<li>Cinder_AncientWorkstation</li>
+		</recipeUsers>
+		<researchPrerequisite>Cinder_HellfireMissile</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>4</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<displayPriority>0</displayPriority>
+	</RecipeDef>
 
 	<ThingDef ParentName="ResourceBase">
 		<defName>Cinder_HellfireATGM_Empty</defName>
@@ -1118,7 +1248,7 @@
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_east</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>1</drawSize>
+			<drawSize>1.65</drawSize>
 			<onGroundRandomRotateAngle>180</onGroundRandomRotateAngle>
 		</graphicData>
 		<statBases>
@@ -1142,7 +1272,7 @@
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_east</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>(1.2,1.2)</drawSize>
+			<drawSize>(1.65,1.65)</drawSize>
 		</graphicData>
 		<projectile>
 			<speed>10</speed>
