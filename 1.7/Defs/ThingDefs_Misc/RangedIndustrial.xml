@@ -985,8 +985,8 @@
 	<!--新增-->
 	<ThingDef ParentName="Cinder_Gun">
 		<defName>Cinder_2A72A</defName>
-		<label>2A72A</label>
-		<description>An APHE cannon with a three-stage scattershot ability.</description>
+		<label>Wand of Blasting</label>
+		<description>An APHE 30mm cannon.If necessary, tentacles can grow on the gun body to serve as a stationary hoe for fully automatic shotgun shooting.</description>
 		<graphicData>
 			<texPath>Things/Weapons/2A72A/2A72AA</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1012,7 +1012,7 @@
 		</weaponClasses>
 		<statBases>
 			<WorkToMake>50000</WorkToMake>
-			<MarketValue>425</MarketValue>
+			<MarketValue>1425</MarketValue>
 			<Mass>3.0</Mass>
 			<AccuracyTouch>1</AccuracyTouch>
 			<AccuracyShort>0.85</AccuracyShort>
@@ -1021,10 +1021,10 @@
 			<RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
 		</statBases>
 		<costList>
-			<Steel>75</Steel>
+			<Plasteel>55</Plasteel>
 			<Cinder_AmorphousPolymer>135</Cinder_AmorphousPolymer>
-			<ComponentIndustrial>20</ComponentIndustrial>
-			<Cinder_EmptyAgentBottle>1</Cinder_EmptyAgentBottle>
+			<ComponentIndustrial>15</ComponentIndustrial>
+			<Cinder_EmptyAgentBottle>2</Cinder_EmptyAgentBottle>
 		</costList>
 		<recipeMaker>
 			<skillRequirements>
@@ -1033,6 +1033,7 @@
 			<researchPrerequisite Inherit="False"/>
 			<researchPrerequisites Inherit="False">
 				<li>Cinder_TwistedPharmacology</li>
+				<li>SniperTurret</li>
 			</researchPrerequisites>
 		</recipeMaker>
 		<verbs>
@@ -1065,10 +1066,24 @@
 				<compClass>CompQuality</compClass>
 			</li>
 			<li Class="CompProperties_Biocodable"/>
+			<li Class="CompProperties_UniqueWeapon" MayRequire="Ludeon.RimWorld.Odyssey">
+				<weaponCategories>
+					<li>Cinder_Gun</li>
+					<li>Cinder_Tentacle</li>
+					<li>Cinder_Ranged</li>
+					<li>Cinder_Sighted</li>
+					<li>Cinder_Scoped</li>
+				</weaponCategories>
+				<namerLabels>
+					<li>Wand</li>
+					<li>Staff</li>
+					<li>Magic wand</li>
+					<li>Magic Stick</li>
+				</namerLabels>
+			</li>
 		</comps>
 		<weaponTags>
-			<li>CinderCut</li>
-			<li>CinderCaster</li>
+			<li>CinderHeavyCaster</li>
 		</weaponTags>
 		<tradeTags Inherit="False">
 			<li>Cinder_Caster</li>
