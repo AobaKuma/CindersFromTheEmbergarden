@@ -823,22 +823,29 @@
 
 	<HediffDef>
 		<defName>Cinder_RegeneratedArmorPlate</defName>
-		<hediffClass>HediffWithComps</hediffClass>
+		<hediffClass>Embergarden.Hediff_RegeneratingArmour</hediffClass>
 		<label>Regenerated armor plate</label>
 		<description>A type of armor plate mixed with regenerative enhancement serum that can resist damage and regenerate even after being destroyed.</description>
 		<defaultLabelColor>(254, 216, 130)</defaultLabelColor>
 		<isBad>false</isBad>
+		<initialSeverity>1</initialSeverity>
 		<countsAsAddedPartOrImplant>false</countsAsAddedPartOrImplant>
 		<comps>
-			<li Class="Embergarden.HediffCompProperties_ProtectiveShield">
-				<compClass>Embergarden.HediffComp_RegeneratingArmour</compClass>
+			<li Class="Embergarden.HediffCompProperties_RegeneratingArmour">
 				<hitpoints>100</hitpoints>
+				<resetDelaySeconds>20</resetDelaySeconds>
+				<rechargePerSecond>5</rechargePerSecond>
+				<absorbPriority>100</absorbPriority>
 				<filthOnDamaged>Filth_MachineBits</filthOnDamaged>
 				<effectOnDamaged>Deflect_Metal</effectOnDamaged>
 			</li>
 		</comps>
 		<stages>
 			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+			<li>
+				<minSeverity>0.0001</minSeverity>
 				<damageFactors>
 					<Bullet>0.65</Bullet>
 					<Arrow>0.65</Arrow>

@@ -37,7 +37,7 @@ namespace Embergarden
             Widgets.FillableBar(rect4, fillPercent, FullShieldBarTex, EmptyShieldBarTex, doBorder: false);
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(rect4, (shield.Hitpoints).ToString("F1") + " / " + shield.MaxHitpoints);
+            Widgets.Label(rect4, shield.BarLabel);
             Text.Anchor = TextAnchor.UpperLeft;
             TooltipHandler.TipRegion(rect2, "Embergarden_PlatingTooltip".Translate());
             return new GizmoResult(GizmoState.Clear);
