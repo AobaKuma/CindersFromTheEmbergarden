@@ -8,6 +8,7 @@ namespace Embergarden.Storytelling
     [StaticConstructorOnStartup]
     public static class StorytellerPortraits
     {
+        private static StorytellerDef portraitDef;
         private static string calmLabel;
         private static string calmDescription;
         private static readonly FieldInfo LabelCapCache = typeof(Def)
@@ -23,8 +24,9 @@ namespace Embergarden.Storytelling
             StorytellerDef def = DefDatabase<StorytellerDef>.GetNamedSilentFail(CycleTuning.StorytellerName);
             if (def == null) return;
             bool battle = EmberCycleGame.Selected && EmberCycleGame.Current?.Schedule.Battle == true;
-            if (calmLabel == null)
+            if (portraitDef != def)
             {
+                portraitDef = def;
                 calmLabel = def.label;
                 calmDescription = def.description;
             }
@@ -35,8 +37,10 @@ namespace Embergarden.Storytelling
                 : calmDescription;
             // 清空名称缓存
             LabelCapCache?.SetValue(def, null);
-            def.portraitLargeTex = battle ? Battle : Calm;
-            def.portraitTinyTex = battle ? BattleAvatar : Avatar;
+            Texture2D large = battle ? Battle : Calm;
+            Texture2D tiny = battle ? BattleAvatar : Avatar;
+            if (large != null) def.portraitLargeTex = large;
+            if (tiny != null) def.portraitTinyTex = tiny;
         }
     }
 }
