@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: Wand of Blasting -->
+  <Cinder_2A72A.label>爆裂魔杖</Cinder_2A72A.label>
+  <!-- EN: An APHE 30mm cannon.If necessary, tentacles can grow on the gun body to serve as a stationary hoe for fully automatic shotgun shooting. -->
+  <Cinder_2A72A.description>一门30mm穿甲高爆弹自动机炮。必要时，炮身上可以长出触手，使其能够充当驻锄进行全自动霰弹射击。</Cinder_2A72A.description>
+  <!-- EN: Wand of Blasting -->
+  <Cinder_2A72A.verbs.Verb_Shoot.label>爆裂魔杖</Cinder_2A72A.verbs.Verb_Shoot.label>
+  <!-- EN: Tentacle blade -->
+  <Cinder_2A72A.tools.Tentacle_blade.label>触手剑刃</Cinder_2A72A.tools.Tentacle_blade.label>
+  <!-- EN: Tentacle stab -->
+  <Cinder_2A72A.tools.Tentacle_stab.label>触手剑尖</Cinder_2A72A.tools.Tentacle_stab.label>
+  <!-- EN: Wand -->
+  <Cinder_2A72A.comps.CompUniqueWeapon.namerLabels.0>魔杖</Cinder_2A72A.comps.CompUniqueWeapon.namerLabels.0>
+  <!-- EN: Staff -->
+  <Cinder_2A72A.comps.CompUniqueWeapon.namerLabels.1>法杖</Cinder_2A72A.comps.CompUniqueWeapon.namerLabels.1>
+  <!-- EN: Magic wand -->
+  <Cinder_2A72A.comps.CompUniqueWeapon.namerLabels.2>魔法棒</Cinder_2A72A.comps.CompUniqueWeapon.namerLabels.2>
+  <!-- EN: Magic Stick -->
+  <Cinder_2A72A.comps.CompUniqueWeapon.namerLabels.3>魔棒</Cinder_2A72A.comps.CompUniqueWeapon.namerLabels.3>
+  
+  <!-- EN: 2A72A APHE shell -->
+  <Cinder_2A72A_APHE.label>2A72A 穿甲高爆弹</Cinder_2A72A_APHE.label>
+  
+</LanguageData>

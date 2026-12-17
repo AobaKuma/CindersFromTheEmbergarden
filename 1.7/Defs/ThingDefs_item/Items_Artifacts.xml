@@ -850,6 +850,7 @@
 					<Bullet>0.65</Bullet>
 					<Arrow>0.65</Arrow>
 					<Bomb>0.55</Bomb>
+					<Cut>0.65</Cut>
 				</damageFactors>
 				<statOffsets>
 					<MoveSpeed>-0.1</MoveSpeed>

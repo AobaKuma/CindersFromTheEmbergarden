@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: make regenerated armour plates -->
+  <Make_Cinder_RegeneratedArmorPlate.label>制作再生装甲板</Make_Cinder_RegeneratedArmorPlate.label>
+  <!-- EN: Make regenerated armour plates. -->
+  <Make_Cinder_RegeneratedArmorPlate.description>制作再生装甲板。</Make_Cinder_RegeneratedArmorPlate.description>
+  <!-- EN: Making regenerated armour plates. -->
+  <Make_Cinder_RegeneratedArmorPlate.jobString>正在制作再生装甲板。</Make_Cinder_RegeneratedArmorPlate.jobString>
+  
+</LanguageData>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: Witch dress -->
+  <Cinder_Apparel_WitchDress.label>魔女礼裙</Cinder_Apparel_WitchDress.label>
+  <!-- EN: Heavy armored equipment with additional plasteel chest armor and artificial muscle frame, with astonishing defensive power and acceptable weight. -->
+  <Cinder_Apparel_WitchDress.description>重型装甲装备，配有额外的玻璃钢胸甲和人造肌肉框架，具有惊人的防御能力和可接受的重量。</Cinder_Apparel_WitchDress.description>
+  
+  <!-- EN: Hellfire ATGM -->
+  <Cinder_HellfireATGM.label>地狱火反坦克导弹</Cinder_HellfireATGM.label>
+  <!-- EN: A Hellfire missile encapsulated in a launch tube -->
+  <Cinder_HellfireATGM.description>封装在发射筒中的地狱火导弹。</Cinder_HellfireATGM.description>
+  <!-- EN: deploy turret -->
+  <Cinder_HellfireATGM.verbs.deploy_turret.label>部署炮塔</Cinder_HellfireATGM.verbs.deploy_turret.label>
+  <!-- EN: charge -->
+  <Cinder_HellfireATGM.comps.CompApparelReloadable.chargeNoun>导弹</Cinder_HellfireATGM.comps.CompApparelReloadable.chargeNoun>
+  <!-- EN: on cooldown -->
+  <Cinder_HellfireATGM.comps.CompApparelReloadable.cooldownGerund>冷却中</Cinder_HellfireATGM.comps.CompApparelReloadable.cooldownGerund>
+  
+  <!-- EN: Hellfire ATGM -->
+  <Cinder_Grenade_HellfireATGM.label>地狱火反坦克导弹</Cinder_Grenade_HellfireATGM.label>
+  
+  <!-- EN: empty Hellfire launcher -->
+  <Cinder_HellfireATGM_Empty.label>空地狱火发射器</Cinder_HellfireATGM_Empty.label>
+  <!-- EN: An expended Hellfire launcher, discarded after firing. -->
+  <Cinder_HellfireATGM_Empty.description>发射后丢弃的已耗尽地狱火发射器。</Cinder_HellfireATGM_Empty.description>
+  
+  <!-- EN: empty Hellfire launcher -->
+  <Cinder_HellfireATGM_EmptyDrop.label>空地狱火发射器</Cinder_HellfireATGM_EmptyDrop.label>
+  
+  <!-- EN: Hellfire ATGM -->
+  <Cinder_Turret_HellfireATGM.label>地狱火反坦克导弹炮塔</Cinder_Turret_HellfireATGM.label>
+  <!-- EN: TODO -->
+  <Cinder_Turret_HellfireATGM.description>由地狱火发射筒部署而成的自动炮塔。它可以发射地狱火导弹，对目标区域造成毁灭性打击，每次射击后都需要重新装填。</Cinder_Turret_HellfireATGM.description>
+  <!-- EN: missile shots -->
+  <Cinder_Turret_HellfireATGM.comps.CompRefuelable.fuelLabel>导弹</Cinder_Turret_HellfireATGM.comps.CompRefuelable.fuelLabel>
+  <!-- EN: loaded missile -->
+  <Cinder_Turret_HellfireATGM.comps.CompRefuelable.fuelGizmoLabel>已装填导弹</Cinder_Turret_HellfireATGM.comps.CompRefuelable.fuelGizmoLabel>
+  <!-- EN: Cannot fire: Needs missile round. -->
+  <Cinder_Turret_HellfireATGM.comps.CompRefuelable.outOfFuelMessage>无法开火：需要装填导弹。</Cinder_Turret_HellfireATGM.comps.CompRefuelable.outOfFuelMessage>
+  <!-- EN: Change to walking mode -->
+  <Cinder_Turret_HellfireATGM.comps.Comp_TurretTransformable.defaultLabel>切换至步行模式</Cinder_Turret_HellfireATGM.comps.Comp_TurretTransformable.defaultLabel>
+  <!-- EN: Order the turret to "stand up" and relocate. -->
+  <Cinder_Turret_HellfireATGM.comps.Comp_TurretTransformable.defaultDesc>命令炮塔站起来重新寻找位置部署</Cinder_Turret_HellfireATGM.comps.Comp_TurretTransformable.defaultDesc>
+  
+  <!-- EN: Hellfire ATGM -->
+  <Cinder_Gun_HellfireATGM.label>地狱火反坦克导弹</Cinder_Gun_HellfireATGM.label>
+  <!-- EN: TODO -->
+  <Cinder_Gun_HellfireATGM.description>安装在地狱火反坦克导弹炮塔上的发射装置。</Cinder_Gun_HellfireATGM.description>
+  <!-- EN: Hellfire ATGM -->
+  <Cinder_Gun_HellfireATGM.verbs.Verb_LaunchProjectile.label>地狱火反坦克导弹</Cinder_Gun_HellfireATGM.verbs.Verb_LaunchProjectile.label>
+  
+  <!-- EN: Hellfire ATGM walker -->
+  <Cinder_Mech_WalkerHellfireATGM.label>地狱火反坦克导弹步行者</Cinder_Mech_WalkerHellfireATGM.label>
+  <!-- EN: TODO -->
+  <Cinder_Mech_WalkerHellfireATGM.description>地狱火反坦克导弹炮塔的步行形态。它能在战场上自行移动并重新部署为炮塔，也能用触手进行近战。</Cinder_Mech_WalkerHellfireATGM.description>
+  <!-- EN: Left tentacle -->
+  <Cinder_Mech_WalkerHellfireATGM.tools.Left_tentacle.label>左触手</Cinder_Mech_WalkerHellfireATGM.tools.Left_tentacle.label>
+  <!-- EN: tentacle -->
+  <Cinder_Mech_WalkerHellfireATGM.tools.Left_tentacle.labelNoLocation>触手</Cinder_Mech_WalkerHellfireATGM.tools.Left_tentacle.labelNoLocation>
+  <!-- EN: right tentacle -->
+  <Cinder_Mech_WalkerHellfireATGM.tools.right_tentacle.label>右触手</Cinder_Mech_WalkerHellfireATGM.tools.right_tentacle.label>
+  <!-- EN: tentacle -->
+  <Cinder_Mech_WalkerHellfireATGM.tools.right_tentacle.labelNoLocation>触手</Cinder_Mech_WalkerHellfireATGM.tools.right_tentacle.labelNoLocation>
+  <!-- EN: Front tentacle -->
+  <Cinder_Mech_WalkerHellfireATGM.tools.Front_tentacle.label>前触手</Cinder_Mech_WalkerHellfireATGM.tools.Front_tentacle.label>
+  
+</LanguageData>
