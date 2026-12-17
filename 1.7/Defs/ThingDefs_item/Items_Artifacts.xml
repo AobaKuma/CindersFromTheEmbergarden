@@ -734,6 +734,8 @@
 		<description>A type of armor plate mixed with regenerative enhancement serum that can resist damage and regenerate even after being destroyed.</description>
 		<descriptionHyperlinks>
 			<HediffDef>Cinder_RegeneratedArmorPlate</HediffDef>
+			<RecipeDef>Make_Cinder_RegeneratedArmorPlate</RecipeDef>
+			<ThingDef>Cinder_AncientWorkstation</ThingDef>
 		</descriptionHyperlinks>
 		<graphicData>
 			<texPath>Things/Item/RegeneratedArmorPlate</texPath>

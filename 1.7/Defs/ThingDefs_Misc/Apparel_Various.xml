@@ -1021,6 +1021,9 @@
 					</male>
 				</west>
 			</wornGraphicData>
+			<abilities>
+				<li>Cinder_HellfireATGM_Launch</li>
+			</abilities>
 		</apparel>
 		<resourceReadoutPriority>Middle</resourceReadoutPriority>
 		<smeltable>false</smeltable>
@@ -1028,8 +1031,8 @@
 		<verbs>
 			<li>
 				<commandIcon>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMLaunch</commandIcon>
-				<verbClass>Verb_LaunchProjectile</verbClass>
-				<hasStandardCommand>true</hasStandardCommand>
+				<verbClass>Embergarden.Verb_HellfireATGM</verbClass>
+				<hasStandardCommand>false</hasStandardCommand>
 				<defaultProjectile>CinderBullet_Hellfire</defaultProjectile>
 				<minRange>9.9</minRange>
 				<range>34.9</range>
@@ -1040,7 +1043,7 @@
 				<muzzleFlashScale>25</muzzleFlashScale>
 				<targetable>true</targetable>
 				<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
-				<ai_IsWeapon>false</ai_IsWeapon>
+				<ai_IsWeapon>true</ai_IsWeapon>
 				<ai_AvoidFriendlyFireRadius>4</ai_AvoidFriendlyFireRadius>
 				<aimingLineMote>CinderMote_HellfireMissile_Aim</aimingLineMote>
 				<aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
