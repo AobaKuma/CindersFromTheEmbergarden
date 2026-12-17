@@ -164,7 +164,55 @@
 
 
 
+		<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Apparel_WitchDress"]/statBases/StuffEffectMultiplierArmor</xpath>
+		<value>
+			<StuffEffectMultiplierArmor>6</StuffEffectMultiplierArmor>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Apparel_WitchDress"]/statBases/ArmorRating_Sharp</xpath>
+		<value>
+			<ArmorRating_Sharp>11</ArmorRating_Sharp>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Apparel_WitchDress"]/statBases/ArmorRating_Blunt</xpath>
+		<value>
+			<ArmorRating_Blunt>50</ArmorRating_Blunt>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cinder_Apparel_WitchDress"]/statBases</xpath>
+		<value>
+			<Bulk>12</Bulk>
+			<WornBulk>2</WornBulk>
+		</value>
+	</Operation>
 	
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Apparel_WitchDress"]/stuffCategories</xpath>
+		<value>
+			<stuffCategories>
+			<li>Steeled</li>
+		</stuffCategories>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cinder_Apparel_WitchDress"]/equippedStatOffsets</xpath>
+		<value>
+			<CarryBulk>70</CarryBulk>
+			<CarryWeight>80</CarryWeight>
+			<Suppressability>-1</Suppressability>
+		</value>
+	</Operation>
+    <Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Cinder_Apparel_WitchDress"]/equippedStatOffsets/MoveSpeed</xpath>
+	</Operation>
 
 
 

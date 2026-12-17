@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: pyroblast -->
+  <Cinder_Pyroblast.label>炎爆术</Cinder_Pyroblast.label>
+  <!-- EN: This weapon is equipped with a reinforced automaton called "Pyroblast" to fire high-powered shells, but it will increase the weapon's cooldown time. -->
+  <Cinder_Pyroblast.description>这把武器配备了名为“炎爆术”的强化自动机，用于发射高威力穿甲燃烧炮弹，但会延长武器的冷却时间。</Cinder_Pyroblast.description>
+  <!-- EN: flame explosion -->
+  <Cinder_Pyroblast.traitAdjectives.0>爆燃</Cinder_Pyroblast.traitAdjectives.0>
+  <!-- EN: pyroblast -->
+  <Cinder_Pyroblast.traitAdjectives.1>炎爆</Cinder_Pyroblast.traitAdjectives.1>
+  
+  <!-- EN: storm of radiance -->
+  <Cinder_Radiance.label>光风暴</Cinder_Radiance.label>
+  <!-- EN: This weapon is equipped with a "Storm of Radiance" lightweight automatic mechanism, combined with reduced charge shells and special brakes, allowing the holder to fire fully automatically. -->
+  <Cinder_Radiance.description>这把武器配备了名为“光风暴”的轻量化自动机构，配合减装弹药和特殊制退器，使持有者能够全自动射击。</Cinder_Radiance.description>
+  <!-- EN: radiance -->
+  <Cinder_Radiance.traitAdjectives.0>光耀</Cinder_Radiance.traitAdjectives.0>
+  <!-- EN: bright -->
+  <Cinder_Radiance.traitAdjectives.1>明亮</Cinder_Radiance.traitAdjectives.1>
+  
+</LanguageData>

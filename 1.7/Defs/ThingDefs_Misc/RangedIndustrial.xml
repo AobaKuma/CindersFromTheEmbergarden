@@ -1044,7 +1044,7 @@
 				<warmupTime>2</warmupTime>
 				<range>39.9</range>
 				<burstShotCount>1</burstShotCount>
-				<ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+				<ticksBetweenBurstShots>25</ticksBetweenBurstShots>
 				<soundCast>Cinder_Shot_2A72A</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
@@ -1073,6 +1073,7 @@
 					<li>Cinder_Ranged</li>
 					<li>Cinder_Sighted</li>
 					<li>Cinder_Scoped</li>
+					<li>Cinder_Spell</li>
 				</weaponCategories>
 				<namerLabels>
 					<li>Wand</li>
