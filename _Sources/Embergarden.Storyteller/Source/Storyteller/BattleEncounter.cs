@@ -12,13 +12,16 @@ namespace Embergarden.Storytelling
         private int timeoutTick = -1;
         private bool ignoreExistingDanger;
 
+        public bool HasTimeout => timeoutTick >= 0;
+
         public BattleEncounter() { }
 
         public BattleEncounter(Map target, bool ignoreExistingDanger = false)
         {
             map = target;
             this.ignoreExistingDanger = ignoreExistingDanger;
-            existingThings = new HashSet<int>(map.listerThings.AllThings.Select(t => t.thingIDNumber));
+            if (target?.listerThings?.AllThings != null)
+                existingThings = new HashSet<int>(target.listerThings.AllThings.Select(t => t.thingIDNumber));
         }
 
         public void SetTimeout(int now, int durationTicks)
@@ -26,12 +29,19 @@ namespace Embergarden.Storytelling
             timeoutTick = now + durationTicks;
         }
 
-        public bool IsTimedOut(int now) => timeoutTick >= 0 && now >= timeoutTick;
+        public void EnsureTimeout(int now, int durationTicks)
+        {
+            if (!HasTimeout) SetTimeout(now, durationTicks);
+        }
+
+        public bool IsTimedOut(int now) => HasTimeout && now >= timeoutTick;
 
         public bool IsClear(int now)
         {
-            if (map == null || !Find.Maps.Contains(map)) return true;
-            if (!ignoreExistingDanger && map.dangerWatcher.DangerRating != StoryDanger.None)
+            if (map?.listerThings?.AllThings == null || Current.Game == null
+                || Find.Maps == null || !Find.Maps.Contains(map)) return true;
+            if (!ignoreExistingDanger && map.dangerWatcher != null
+                && map.dangerWatcher.DangerRating != StoryDanger.None)
                 return false;
             return !map.listerThings.AllThings.Any(t => !existingThings.Contains(t.thingIDNumber) && IsBlocking(t));
         }

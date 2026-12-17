@@ -19,7 +19,10 @@ namespace Embergarden.Storytelling
 
         public static DialogueContext Capture(EmberCycleGame owner, int waves)
         {
-            List<Pawn> colonists = LivingColonists().ToList();
+            TickManager ticks = Current.Game == null ? null : Find.TickManager;
+            Difficulty difficulty = Current.Game == null ? null : Find.Storyteller?.difficulty;
+            List<Pawn> colonists = Current.Game?.World == null || Find.Maps == null
+                ? new List<Pawn>() : LivingColonists().ToList();
             List<Pawn> withMood = colonists.Where(p => p.needs?.mood != null).ToList();
             return new DialogueContext
             {
@@ -28,10 +31,10 @@ namespace Embergarden.Storytelling
                 Colonists = colonists.Count,
                 Waves = waves,
                 CalmDays = owner.Schedule.Battle ? 0 :
-                    (owner.Schedule.CalmEndTick - Find.TickManager.TicksGame) / CycleTuning.TicksPerDay,
-                Day = GenDate.DaysPassedSinceSettle,
+                    (owner.Schedule.CalmEndTick - (ticks?.TicksGame ?? 0)) / CycleTuning.TicksPerDay,
+                Day = ticks == null ? 0 : GenDate.DaysPassedSinceSettle,
                 Mood = withMood.Count == 0 ? 0f : withMood.Average(p => p.needs.mood.CurLevelPercentage) * 100f,
-                ThreatScale = Find.Storyteller.difficulty.threatScale
+                ThreatScale = difficulty?.threatScale ?? 1f
             };
         }
 
@@ -62,6 +65,7 @@ namespace Embergarden.Storytelling
 
         public string Format(string text)
         {
+            if (text == null) return string.Empty;
             return text.Replace("{DEATHS}", Deaths.ToString()).Replace("{DOWNED}", Downed.ToString())
                 .Replace("{COLONISTS}", Colonists.ToString()).Replace("{WAVES}", Waves.ToString())
                 .Replace("{CALM_DAYS}", CalmDays.ToString()).Replace("{DAY}", Day.ToString())

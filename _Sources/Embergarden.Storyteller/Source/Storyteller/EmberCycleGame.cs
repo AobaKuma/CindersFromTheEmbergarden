@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -23,48 +24,54 @@ namespace Embergarden.Storytelling
         public static bool Selected => Verse.Current.Game != null
             && Find.Storyteller?.def?.defName == CycleTuning.StorytellerName;
         public static bool IsCalm => Selected && Current != null && !Current.Schedule.Battle;
+        private static bool AllowBigThreats => Find.Storyteller?.difficulty?.allowBigThreats == true;
+        private const int UpdateErrorKey = 0x434501;
 
         public EmberCycleGame(Game game) { }
 
         public void EnsureInitialized()
         {
-            if (Selected && !Schedule.Initialized && Find.Maps.Any(m => m.IsPlayerHome))
+            if (Selected && !Schedule.Initialized && Find.TickManager != null && HasPlayerHome())
             {
                 StartCalm(Find.TickManager.TicksGame, false);
                 RaidGenerationLog.Info("初始化平静期");
             }
         }
 
+        private static bool HasPlayerHome() => Verse.Current.Game != null && Find.Maps != null
+            && Find.Maps.Any(m => m != null && m.IsPlayerHome);
+
+        private static bool TrySelectHomeMap(out Map map)
+        {
+            map = null;
+            return Verse.Current.Game != null && Find.Maps != null
+                && Find.Maps.Where(m => m != null && m.IsPlayerHome).TryRandomElement(out map);
+        }
+
+        private static bool HasActiveHomeDanger() => Verse.Current.Game != null && Find.Maps != null
+            && Find.Maps.Any(m => m != null && m.IsPlayerHome && m.dangerWatcher != null
+                && m.dangerWatcher.DangerRating != StoryDanger.None);
+
         public void Advance(StorytellerComp_EmberCycle source)
         {
-            int now = Find.TickManager.TicksGame;
             if (!Selected)
             {
                 RaidGenerationLog.Blocked("not-selected", "当前未选择余烬花园叙事者");
                 return;
             }
+            if (Find.TickManager == null) return;
+            int now = Find.TickManager.TicksGame;
             if (lastProcessedTick == now) return;
-            if (!Find.Maps.Any(m => m.IsPlayerHome))
+            if (!HasPlayerHome())
             {
                 RaidGenerationLog.Blocked("no-home", "没有玩家基地地图");
                 return;
             }
             lastProcessedTick = now;
             if (!Schedule.Initialized) StartCalm(now, false);
-            if (pendingDialog != 0)
-            {
-                RaidGenerationLog.Blocked("dialog", "阶段对话尚未关闭");
-                return;
-            }
-            if (!Find.Storyteller.difficulty.allowBigThreats)
-            {
-                RaidGenerationLog.Blocked("big-threats-disabled", "当前难度禁止大型威胁");
-                return;
-            }
+            if (!CanAdvance()) return;
             if (HandleEncounter(now)) return;
-            bool dangerActive = Find.Maps.Any(m => m.IsPlayerHome
-                && m.dangerWatcher.DangerRating != StoryDanger.None);
-            if (!pastEncounterTimeout && dangerActive)
+            if (!pastEncounterTimeout && HasActiveHomeDanger())
             {
                 RaidGenerationLog.Blocked("danger-active", "基地仍处于原版活动威胁状态");
                 return;
@@ -73,24 +80,42 @@ namespace Embergarden.Storytelling
             else AdvanceCalm(source, now);
         }
 
-        private bool HandleEncounter(int now)
+        private bool CanAdvance()
         {
+            if (pendingDialog != 0)
+            {
+                RaidGenerationLog.Blocked("dialog", "阶段对话尚未关闭");
+                return false;
+            }
+            if (AllowBigThreats) return true;
+            RaidGenerationLog.Blocked("big-threats-disabled", "当前难度禁止大型威胁");
+            return false;
+        }
+
+        private bool HandleEncounter(int now, bool expiredCalm = false)
+        {
+            EnsureEncounterTimeout(now);
             if (encounter == null) return false;
             if (encounter.IsClear(now))
             {
                 encounter = null;
-                WaitAfterEncounter(now);
+                if (!HasActiveHomeDanger()) pastEncounterTimeout = false;
+                if (Schedule.Battle) WaitAfterEncounter(now);
                 return false;
             }
-            if (!encounter.IsTimedOut(now) || !Schedule.Battle)
+            if (!encounter.IsTimedOut(now))
             {
-                RaidGenerationLog.Blocked("encounter-active", "上一批威胁尚未清除");
+                if (expiredCalm)
+                    RaidGenerationLog.Blocked("expired-encounter-active", "到期时仍有未清除威胁");
+                else
+                    RaidGenerationLog.Blocked("encounter-active", "上一批威胁尚未清除");
                 return true;
             }
             encounter = null;
             pastEncounterTimeout = true;
-            Schedule.NextThreatTick = now;
-            RaidGenerationLog.Info("本波袭击超时 立即推进下一波");
+            if (Schedule.Battle) Schedule.NextThreatTick = now;
+            RaidGenerationLog.Info(Schedule.Battle
+                ? "本波袭击超时 立即推进下一波" : "平静期威胁超时 恢复周期推进");
             return false;
         }
 
@@ -132,18 +157,20 @@ namespace Embergarden.Storytelling
 
         private void FireBatch(StorytellerComp_EmberCycle source, int count, int now)
         {
-            Map map = Find.Maps.Where(m => m.IsPlayerHome).RandomElement();
+            if (!TrySelectHomeMap(out Map map))
+            {
+                RaidGenerationLog.Blocked("no-home", "没有玩家基地地图");
+                Schedule.RetryLater(now);
+                return;
+            }
             RaidGenerationLog.Info($"开始尝试生成 {count} 波 当前Tick {now} 已发送 {Schedule.WavesSent}/{Schedule.WaveGoal}");
             BattleEncounter candidate = new BattleEncounter(map, pastEncounterTimeout);
             BatchFireResult result = FireWaves(source, map, count);
             if (result.Fired)
             {
-                if (Schedule.Battle)
-                    candidate.SetTimeout(now, NextEncounterTimeout());
-                if (result.MechClusterFired)
-                {
+                candidate.SetTimeout(now, NextEncounterTimeout());
+                if (result.MechClusterFired && Schedule.WavesSent < Schedule.WaveGoal)
                     pendingMechOrCradle = true;
-                }
                 encounter = candidate;
             }
             Schedule.RetryLater(now);
@@ -154,17 +181,37 @@ namespace Embergarden.Storytelling
             => Rand.RangeInclusive(CycleTuning.EncounterTimeoutMinTicks,
                 CycleTuning.EncounterTimeoutMaxTicks);
 
+        private void EnsureEncounterTimeout(int now)
+        {
+            if (encounter != null && !encounter.HasTimeout)
+                encounter.EnsureTimeout(now, NextEncounterTimeout());
+        }
+
         private BatchFireResult FireWaves(StorytellerComp_EmberCycle source, Map map, int count)
         {
-            if (pendingMechOrCradle) return FireForcedFactionWave(source, map);
+            if (pendingMechOrCradle)
+            {
+                BatchFireResult forced = FireForcedFactionWave(source, map);
+                pendingMechOrCradle = false;
+                if (forced.Fired) return forced;
+                RaidGenerationLog.Failure("forced-mech-cradle-fallback",
+                    "机械族/摇篮强制后续波次失败 回退常规战斗池");
+            }
             return FireRegularWaves(source, map, count);
         }
 
         private BatchFireResult FireForcedFactionWave(StorytellerComp_EmberCycle source, Map map)
         {
-            if (!source.TryFireForcedMechOrCradle(map)) return default;
+            try
+            {
+                if (!source.TryFireForcedMechOrCradle(map)) return default;
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[CinderStory] 机械族/摇篮强制后续波次异常 {ex}");
+                return default;
+            }
             Schedule.RecordSuccess();
-            pendingMechOrCradle = false;
             return new BatchFireResult { Fired = true };
         }
 
@@ -175,19 +222,26 @@ namespace Embergarden.Storytelling
             Faction previousFaction = null;
             for (int i = 0; i < count; i++)
             {
-                if (!source.TryFireThreat(map, count == 2, previousFaction,
-                    out Faction firedFaction))
+                try
                 {
+                    if (source.TryFireThreat(map, count == 2, previousFaction, out Faction firedFaction))
+                    {
+                        Schedule.RecordSuccess();
+                        result.Fired = true;
+                        result.MechClusterFired |= Schedule.Battle && source.LastFiredIncident != null
+                            && source.LastFiredIncident == IncidentDefOf.MechCluster;
+                        previousFaction = firedFaction;
+                        continue;
+                    }
                     RaidGenerationLog.Failure($"batch-{count}-wave-{i + 1}",
                         $"第 {i + 1} 波未执行 当前已发送 {Schedule.WavesSent}/{Schedule.WaveGoal}");
-                    break;
                 }
-                Schedule.RecordSuccess();
-                result.Fired = true;
-                result.MechClusterFired |= Schedule.Battle
-                    && source.LastFiredIncident != null
-                    && source.LastFiredIncident == IncidentDefOf.MechCluster;
-                previousFaction = firedFaction;
+                catch (Exception ex)
+                {
+                    Log.Error($"[CinderStory] 第 {i + 1} 波生成异常 {ex}");
+                    RaidGenerationLog.Failure("batch-wave-exception", $"第 {i + 1} 波生成异常");
+                }
+                break;
             }
             return result;
         }
@@ -224,18 +278,36 @@ namespace Embergarden.Storytelling
 
         public void BeginBattle(int now)
         {
+            if (!HasPlayerHome())
+            {
+                RaidGenerationLog.Blocked("begin-battle-no-home", "进入战斗期时没有玩家基地地图");
+                return;
+            }
             Schedule.StartBattle(now, Rand.RangeInclusive(CycleTuning.WaveMin, CycleTuning.WaveMax));
             pendingMechOrCradle = false;
-            pastEncounterTimeout = false;
+            pastEncounterTimeout = pastEncounterTimeout && HasActiveHomeDanger();
             RaidGenerationLog.Reset();
             RaidGenerationLog.Info($"进入战斗期 目标波次 {Schedule.WaveGoal} 当前Tick {now}");
             battleDeaths.Clear();
-            if (Find.Storyteller.difficulty.allowBigThreats
-                && CycleSource() is StorytellerComp_EmberCycle source)
-                FireBatch(source, 1, now);
-            else
-                RaidGenerationLog.Failure("begin-battle-source", "首波未尝试 叙事者组件或大型威胁开关不可用");
+            TryFireFirstWave(now);
             Announce(true, Schedule.WaveGoal);
+        }
+
+        private void TryFireFirstWave(int now)
+        {
+            try
+            {
+                if (AllowBigThreats && CycleSource() is StorytellerComp_EmberCycle source)
+                    FireBatch(source, 1, now);
+                else
+                    RaidGenerationLog.Failure("begin-battle-source", "首波未尝试 叙事者组件或大型威胁开关不可用");
+            }
+            catch (Exception ex)
+            {
+                Schedule.RetryLater(now);
+                Log.Error($"[CinderStory] 战斗期首波生成异常 {ex}");
+                RaidGenerationLog.Failure("begin-battle-exception", "战斗期首波生成异常");
+            }
         }
 
         private static StorytellerComp_EmberCycle CycleSource()
@@ -256,40 +328,55 @@ namespace Embergarden.Storytelling
 
         private void CheckExpiredCalm()
         {
+            if (!Selected || Find.TickManager == null) return;
             EnsureInitialized();
             if (!Schedule.Initialized || Schedule.Battle || pendingDialog != 0) return;
-            if (Find.TickManager.TicksGame < Schedule.CalmEndTick)
-                return;
-            if (!DebugSettings.enableStoryteller)
+            int now = Find.TickManager.TicksGame;
+            if (now < Schedule.CalmEndTick) return;
+            if (!HasPlayerHome())
             {
-                RaidGenerationLog.Blocked("debug-storyteller-disabled", "叙事者调度被开发设置关闭");
+                RaidGenerationLog.Blocked("expired-no-home", "到期时没有玩家基地地图");
                 return;
             }
-            if (!Find.Storyteller.difficulty.allowBigThreats)
-            {
-                RaidGenerationLog.Blocked("expired-big-threats-disabled", "到期时当前难度禁止大型威胁");
-                return;
-            }
-            if (encounter != null && !encounter.IsClear(Find.TickManager.TicksGame))
-            {
-                RaidGenerationLog.Blocked("expired-encounter-active", "到期时仍有未清除威胁");
-                return;
-            }
-            if (Find.Maps.Any(m => m.IsPlayerHome && m.dangerWatcher.DangerRating != StoryDanger.None))
+            if (!CanEndCalm() || HandleEncounter(now, expiredCalm: true)) return;
+            if (!pastEncounterTimeout && HasActiveHomeDanger())
             {
                 RaidGenerationLog.Blocked("expired-danger-active", "到期时基地仍处于原版活动威胁状态");
                 return;
             }
-            encounter = null;
-            BeginBattle(Find.TickManager.TicksGame);
+            BeginBattle(now);
+        }
+
+        private static bool CanEndCalm()
+        {
+            if (!DebugSettings.enableStoryteller)
+            {
+                RaidGenerationLog.Blocked("debug-storyteller-disabled", "叙事者调度被开发设置关闭");
+                return false;
+            }
+            if (AllowBigThreats) return true;
+            RaidGenerationLog.Blocked("expired-big-threats-disabled", "到期时当前难度禁止大型威胁");
+            return false;
         }
 
         public override void GameComponentUpdate()
         {
-            if (!Selected || Verse.Current.ProgramState != ProgramState.Playing) return;
-            CheckExpiredCalm();
+            try
+            {
+                if (!Selected || Verse.Current.ProgramState != ProgramState.Playing) return;
+                CheckExpiredCalm();
+                ShowPendingDialog();
+            }
+            catch (Exception ex)
+            {
+                Log.ErrorOnce($"[CinderStory] 周期更新或阶段对话异常 {ex}", UpdateErrorKey);
+            }
+        }
+
+        private void ShowPendingDialog()
+        {
             if (pendingDialog == 0) return;
-            if (Find.WindowStack.IsOpen<Dialog_EmberPhase>()) return;
+            if (Find.WindowStack == null || Find.WindowStack.IsOpen<Dialog_EmberPhase>()) return;
             if (dialogue == null)
                 dialogue = DialoguePlayback.Create(pendingDialog == 1,
                     DialogueContext.Capture(this, Schedule.WaveGoal));
@@ -305,16 +392,23 @@ namespace Embergarden.Storytelling
 
         public void RecordColonistDeath(Pawn pawn)
         {
-            if (Selected && Schedule.Battle) battleDeaths.Add(pawn.thingIDNumber);
+            if (pawn != null && Selected && Schedule.Battle) battleDeaths.Add(pawn.thingIDNumber);
         }
 
         public override void LoadedGame()
         {
+            RestoreEncounterTimeout();
             EnsureInitialized();
             StorytellerPortraits.Refresh();
         }
 
         public override void StartedNewGame() => LoadedGame();
+
+        private void RestoreEncounterTimeout()
+        {
+            if (Verse.Current.Game != null && Find.TickManager != null)
+                EnsureEncounterTimeout(Find.TickManager.TicksGame);
+        }
 
         public override void ExposeData()
         {
@@ -332,8 +426,10 @@ namespace Embergarden.Storytelling
             Scribe_Deep.Look(ref encounter, "encounter");
             Scribe_Collections.Look(ref battleDeaths, "battleDeaths", LookMode.Value);
             Scribe_Deep.Look(ref dialogue, "dialogue");
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && battleDeaths == null)
-                battleDeaths = new HashSet<int>();
+            if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+            battleDeaths ??= new HashSet<int>();
+            if (dialogue != null) dialogue.Context ??= new DialogueContext();
+            RestoreEncounterTimeout();
         }
     }
 }

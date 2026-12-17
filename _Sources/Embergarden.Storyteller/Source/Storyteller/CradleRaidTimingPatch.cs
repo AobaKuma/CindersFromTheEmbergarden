@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -29,25 +30,46 @@ namespace Embergarden.Storytelling
                 "FactionCanBeGroupSource", parameters);
         }
 
+        private static bool Prepare()
+        {
+            if (TargetMethod() != null && EarliestRaidDaysField != null && ResolveRaidDaysMethod != null)
+                return true;
+            Log.Error("[CinderStory] 未找到派系袭击天数目标方法 跳过摇篮天数补丁");
+            return false;
+        }
+
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            List<CodeInstruction> result = instructions.ToList();
-            if (result.Count(instruction => instruction.LoadsField(EarliestRaidDaysField)) != 1)
+            List<CodeInstruction> original = instructions.ToList();
+            if (EarliestRaidDaysField == null || ResolveRaidDaysMethod == null) return original;
+            try
             {
-                Log.Error("[CinderStory] 未匹配派系袭击天数判定 保留原版行为");
+                List<CodeInstruction> matches = original
+                    .Where(instruction => instruction.LoadsField(EarliestRaidDaysField)).ToList();
+                if (matches.Count != 1)
+                {
+                    Log.Error("[CinderStory] 未匹配派系袭击天数判定 保留原版行为");
+                    return original;
+                }
+                var result = new List<CodeInstruction>(original);
+                int index = original.IndexOf(matches[0]);
+                result[index] = new CodeInstruction(matches[0])
+                {
+                    opcode = OpCodes.Call,
+                    operand = ResolveRaidDaysMethod
+                };
                 return result;
             }
-            foreach (CodeInstruction instruction in result)
+            catch (Exception ex)
             {
-                if (!instruction.LoadsField(EarliestRaidDaysField)) continue;
-                instruction.opcode = OpCodes.Call;
-                instruction.operand = ResolveRaidDaysMethod;
+                Log.Error($"[CinderStory] 摇篮袭击天数补丁转换异常 {ex}");
+                return original;
             }
-            return result;
         }
 
         public static float EarliestRaidDays(FactionDef faction)
         {
+            if (faction == null) return NoRaidDelay;
             if (EmberCycleGame.Selected && faction.defName == CycleTuning.CradleFactionName)
                 return NoRaidDelay;
             return faction.earliestRaidDays;

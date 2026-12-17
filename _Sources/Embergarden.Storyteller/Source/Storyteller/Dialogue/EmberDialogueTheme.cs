@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
@@ -35,11 +36,21 @@ namespace Embergarden.Storytelling
     [HarmonyPatch(typeof(Widgets), nameof(Widgets.DrawWindowBackground), typeof(Rect))]
     public static class EmberDialogueBackgroundPatch
     {
+        private const int ErrorKey = 0x434509;
+
         public static bool Prefix(Rect rect)
         {
-            if (!EmberDialogueTheme.Active) return true;
-            EmberDialogueTheme.DrawBackground(rect);
-            return false;
+            try
+            {
+                if (!EmberDialogueTheme.Active) return true;
+                EmberDialogueTheme.DrawBackground(rect);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Log.ErrorOnce($"[CinderStory] 阶段对话背景绘制异常 {ex}", ErrorKey);
+                return true;
+            }
         }
     }
 

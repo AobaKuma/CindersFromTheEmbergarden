@@ -25,14 +25,15 @@ namespace Embergarden.Storytelling
         protected override float Margin => 0f;
 
         public Dialog_EmberPhase(EmberCycleGame owner, bool battle)
-            : this(new EmberDialogueSession(owner, owner.Dialogue), battle) { }
+            : this(new EmberDialogueSession(owner, owner?.Dialogue), battle) { }
 
         private Dialog_EmberPhase(EmberDialogueSession session, bool battle)
             : base(session.Text, session.ConfirmationText)
         {
             this.session = session;
             portrait = battle ? StorytellerPortraits.BattleDialog : StorytellerPortraits.Calm;
-            title = DefDatabase<StorytellerDef>.GetNamed(CycleTuning.StorytellerName).LabelCap;
+            title = DefDatabase<StorytellerDef>.GetNamedSilentFail(CycleTuning.StorytellerName)?.LabelCap
+                ?? CycleTuning.StorytellerName;
             forcePause = true;
             absorbInputAroundWindow = true;
             preventCameraMotion = true;
@@ -49,12 +50,8 @@ namespace Embergarden.Storytelling
             {
                 GUI.color = Color.white;
                 GUI.contentColor = Color.white;
-                Rect image = PortraitRect(inRect);
-                Widgets.DrawTextureFitted(image, portrait, 1f);
                 Rect dialogue = inRect.ContractedBy(ContentMargin);
-                float occupiedRight = PortraitLayoutMetrics.OccupiedRightFraction(portrait);
-                dialogue.xMin = Mathf.Min(image.xMax, image.x + image.width * occupiedRight)
-                    + ColumnGap;
+                if (portrait != null) dialogue.xMin = DrawPortrait(inRect);
                 GUI.color = EmberDialogueTheme.TextColor;
                 DrawDialogue(dialogue);
             }
@@ -65,6 +62,14 @@ namespace Embergarden.Storytelling
                 Text.Font = oldFont;
                 Text.Anchor = oldAnchor;
             }
+        }
+
+        private float DrawPortrait(Rect rect)
+        {
+            Rect image = PortraitRect(rect);
+            Widgets.DrawTextureFitted(image, portrait, 1f);
+            float occupiedRight = PortraitLayoutMetrics.OccupiedRightFraction(portrait);
+            return Mathf.Min(image.xMax, image.x + image.width * occupiedRight) + ColumnGap;
         }
 
         private Rect PortraitRect(Rect rect)
