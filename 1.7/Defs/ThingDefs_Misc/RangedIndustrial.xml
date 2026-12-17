@@ -1005,7 +1005,7 @@
 				<styleDef>CinderStyle_2A72AC</styleDef>
 			</li>
 		</randomStyle>
-		<uiIconScale>1</uiIconScale>
+		<uiIconScale>2</uiIconScale>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<weaponClasses>
 			<li>RangedHeavy</li>
@@ -1013,7 +1013,7 @@
 		<statBases>
 			<WorkToMake>50000</WorkToMake>
 			<MarketValue>1425</MarketValue>
-			<Mass>3.0</Mass>
+			<Mass>16.0</Mass>
 			<AccuracyTouch>1</AccuracyTouch>
 			<AccuracyShort>0.85</AccuracyShort>
 			<AccuracyMedium>0.65</AccuracyMedium>
@@ -1121,6 +1121,11 @@
 				</extraMeleeDamages>
 			</li>
 		</tools>
+		<modExtensions>
+      <li Class="Fortified.HeavyEquippableExtension" MayRequire="AOBA.Framework">
+        <EquippableDef>TransHeavyAutomatroid</EquippableDef>
+      </li>
+    </modExtensions>
 	</ThingDef>
 
 	<DamageDef ParentName="Bomb" Name="Cinder_2A72A_ConeDamage">

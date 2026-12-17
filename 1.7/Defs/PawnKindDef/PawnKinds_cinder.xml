@@ -130,10 +130,11 @@
 		</specificApparelRequirements>
 		<apparelRequired>
 			<li>Cinder_Apparel_BulletproofEquipment</li>
+			<li>Cinder_HellfireATGM</li>
 		</apparelRequired>
 		<apparelMoney>
-			<min>700</min>
-			<max>1200</max>
+			<min>1700</min>
+			<max>2200</max>
 		</apparelMoney>
 		<weaponTags>
 			<li>SpacerGun</li>
@@ -260,10 +261,11 @@
 		</specificApparelRequirements>
 		<apparelRequired>
 			<li>Cinder_Apparel_BulletproofEquipment</li>
+			<li>Cinder_HellfireATGM</li>
 		</apparelRequired>
 		<apparelMoney>
-			<min>700</min>
-			<max>1200</max>
+			<min>1700</min>
+			<max>2200</max>
 		</apparelMoney>
 		<weaponTags>
 			<li>CinderSimpleGuns</li>
@@ -480,10 +482,11 @@
 		</specificApparelRequirements>
 		<apparelRequired>
 			<li>Cinder_HeadGear_FullyEnclosedMask</li>
+			<li>Cinder_HellfireATGM</li>
 		</apparelRequired>
 		<apparelMoney>
-			<min>1100</min>
-			<max>2200</max>
+			<min>2100</min>
+			<max>3200</max>
 		</apparelMoney>
 		<weaponTags>
 			<li>CinderDestructive</li>
@@ -606,7 +609,7 @@
 		<minGenerationAge>19</minGenerationAge>
 		<startingHediffs>
 			<li>
-				<def>Cinder_ExtraArmourPlateII</def>
+				<def>Cinder_RegeneratedArmorPlate</def>
 				<chance>1</chance>
 			</li>
 		</startingHediffs>
@@ -632,17 +635,6 @@
 				<color>(85, 85, 85)</color>
 			</li>
 			<li>
-               <bodyPartGroup>Torso</bodyPartGroup>
-		       <requiredTag>Cinder_Bulletproof</requiredTag>
-		       <stuff>Synthread</stuff>
-		       <apparelLayer>Middle</apparelLayer>
-            </li>
-			<li>
-				<bodyPartGroup>Torso</bodyPartGroup>
-				<requiredTag>Cinder_Outlands</requiredTag>
-				<apparelLayer>Shell</apparelLayer>
-			</li>
-			<li>
 				<bodyPartGroup>Legs</bodyPartGroup>
 				<stuff>Synthread</stuff>
 				<requiredTag>IndustrialBasic</requiredTag>
@@ -652,15 +644,18 @@
 		</specificApparelRequirements>
 		<apparelRequired>
 			<li>Cinder_HeadGear_FullyEnclosedMask</li>
+			<li>Cinder_Apparel_WitchDress</li>
+			<li>Cinder_HellfireATGM</li>
 		</apparelRequired>
 		<apparelMoney>
-			<min>1700</min>
-			<max>2100</max>
+			<min>3700</min>
+			<max>5100</max>
 		</apparelMoney>
 		<weaponTags>
+		    <li>CinderHeavyCaster</li>
 			<li>CinderCaster</li>
 		</weaponTags>
-		<weaponMoney>600~700</weaponMoney>
+		<weaponMoney>1450~2700</weaponMoney>
 		<modExtensions>
 			<li Class="Embergarden.ModExtension_RandomOneAbility">
 				<abilities>
@@ -740,6 +735,7 @@
 		</specificApparelRequirements>
 		<apparelRequired>
 			<li>Cinder_Apparel_HeavyArmorDress</li>
+			<li>Cinder_HellfireATGM</li>
 		</apparelRequired>
 		<apparelMoney>
 			<min>12500</min>
@@ -902,6 +898,7 @@
 		</backstoryFiltersOverride>
 		<apparelTags>
 			<li>Cinder_Military_Heavy</li>
+			<li>BeltDefensePop</li>
 		</apparelTags>
 		<specificApparelRequirements>
 			<li>
@@ -922,7 +919,6 @@
 		<apparelRequired>
 			<li>Cinder_Apparel_LowVisibilityDress</li>
 			<li>Cinder_HeadGear_FullyEnclosedMask</li>
-			<li>Apparel_SmokepopBelt</li>
 		</apparelRequired>
 		<apparelMoney>
 			<min>5500</min>
@@ -1000,6 +996,7 @@
 		<apparelRequired>
 			<li>Cinder_Apparel_HeavyArmorDress</li>
 			<li>Cinder_HeadGear_FullyEnclosedMask</li>
+			<li>Cinder_HellfireATGM</li>
 		</apparelRequired>
 		<apparelMoney>
 			<min>15500</min>
@@ -1066,7 +1063,6 @@
 		</backstoryFiltersOverride>
 		<apparelTags>
 			<li>Cinder_Military_Heavy</li>
-			<li>BeltDefensePop</li>
 		</apparelTags>
 		<specificApparelRequirements>
 			<li>
@@ -1087,6 +1083,7 @@
 		<apparelRequired>
 			<li>Cinder_Apparel_HeavyArmorDress</li>
 			<li>Cinder_HeadGear_FullyEnclosedMask</li>
+			<li>Cinder_HellfireATGM</li>
 		</apparelRequired>
 		<apparelMoney>
 			<min>15500</min>
@@ -1097,6 +1094,100 @@
 			<li>GunSingleUse</li>
 		</weaponTags>
 		<weaponMoney>3500~3900</weaponMoney>
+		<modExtensions>
+			<li Class="Embergarden.ModExtension_RandomOneAbility">
+				<abilities>
+					<li>Cinder_BurnHemostasis</li>
+					<li>Cinder_SuffocatingWhispers</li>
+					<li>Cinder_EternalFearAbility</li>
+					<li>Cinder_FearPulse</li>
+					<li>Cinder_AmorphousIED</li>
+					<li>Cinder_AmorphousWinding</li>
+					<li>Cinder_ErodedBomb</li>
+					<li>Cinder_ErosionSkip</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<fixedInventory>
+			<Cinder_EmptyAgentBottle>1</Cinder_EmptyAgentBottle>
+		</fixedInventory>
+		<skills>
+			<li>
+				<skill>Melee</skill>
+				<range>5~7</range>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<range>4~8</range>
+			</li>
+		</skills>
+	</PawnKindDef>
+	
+	<PawnKindDef ParentName="Cinder_BasePawn">
+		<defName>Cinder_HeavyCasterUnit</defName>
+		<label>Witch</label>
+		<combatPower>260</combatPower>
+		<maxPerGroup>2</maxPerGroup>
+		<defaultFactionType>Cinder_ESDSP</defaultFactionType>
+		<isFighter>true</isFighter>
+		<itemQuality>Excellent</itemQuality>
+		<biocodeWeaponChance>0.7</biocodeWeaponChance>
+		<initialWillRange>10~20</initialWillRange>
+		<initialResistanceRange>8~10</initialResistanceRange>
+		<invNutrition>1</invNutrition>
+		<apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+		<maxGenerationAge>35</maxGenerationAge>
+		<minGenerationAge>21</minGenerationAge>
+		<startingHediffs>
+			<li>
+				<def>Cinder_LongDream</def>
+			</li>
+			<li>
+				<def>Cinder_RegeneratedArmorPlate</def>
+				<chance>1</chance>
+			</li>
+		</startingHediffs>
+		<backstoryFiltersOverride>
+			<li>
+				<categories>
+					<li>CinderStory_Refugee_Child</li>
+					<li>CinderStory_ESDSP_Child</li>
+					<li>CinderStory_ESDSP_Soldier</li>
+				</categories>
+			</li>
+		</backstoryFiltersOverride>
+		<apparelTags>
+			<li>Cinder_Military_Heavy</li>
+		</apparelTags>
+		<specificApparelRequirements>
+			<li>
+				<bodyPartGroup>Torso</bodyPartGroup>
+				<stuff>Hyperweave</stuff>
+				<requiredTag>IndustrialBasic</requiredTag>
+				<apparelLayer>OnSkin</apparelLayer>
+				<color>(66, 61, 51)</color>
+			</li>
+			<li>
+				<bodyPartGroup>Legs</bodyPartGroup>
+				<stuff>Hyperweave</stuff>
+				<requiredTag>IndustrialBasic</requiredTag>
+				<apparelLayer>OnSkin</apparelLayer>
+				<color>(66, 61, 51)</color>
+			</li>
+		</specificApparelRequirements>
+		<apparelRequired>
+			<li>Cinder_Apparel_WitchDress</li>
+			<li>Cinder_HeadGear_FullyEnclosedMask</li>
+			<li>Cinder_HellfireATGM</li>
+		</apparelRequired>
+		<apparelMoney>
+			<min>15500</min>
+			<max>15900</max>
+		</apparelMoney>
+		<weaponTags>
+            <li>CinderHeavyCaster</li>
+		</weaponTags>
+		<weaponMoney>4500~5900</weaponMoney>
 		<modExtensions>
 			<li Class="Embergarden.ModExtension_RandomOneAbility">
 				<abilities>
