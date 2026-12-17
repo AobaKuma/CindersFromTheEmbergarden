@@ -790,7 +790,7 @@
       <li>Pyroblast</li>
     </exclusionTags>
     <weaponCategory>Cinder_Spell</weaponCategory>
-	<burstShotSpeedMultiplier>1.2</burstShotSpeedMultiplier>
+	<burstShotSpeedMultiplier>1.1</burstShotSpeedMultiplier>
 	<burstShotCountMultiplier>3</burstShotCountMultiplier>
     <statOffsets>
       <MarketValue>80</MarketValue>
@@ -799,7 +799,7 @@
     </statOffsets>
 	 <statFactors>
 	  <AccuracyShort>0.95</AccuracyShort>
-      <AccuracyMedium>1.05</AccuracyMedium>
+      <AccuracyMedium>0.85</AccuracyMedium>
       <AccuracyLong>0.9</AccuracyLong>
 	   <Mass>0.85</Mass>
     </statFactors>
