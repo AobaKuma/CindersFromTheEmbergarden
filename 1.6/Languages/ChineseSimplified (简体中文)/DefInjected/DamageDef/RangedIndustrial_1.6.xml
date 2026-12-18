@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: APHE fragments -->
+  <Cinder_2A72A_ConeDamage.label>穿甲高爆弹破片</Cinder_2A72A_ConeDamage.label>
+  <!-- EN: {0} has died in an explosion. -->
+  <Cinder_2A72A_ConeDamage.deathMessage>{0}死于爆炸。</Cinder_2A72A_ConeDamage.deathMessage>
+  
+</LanguageData>

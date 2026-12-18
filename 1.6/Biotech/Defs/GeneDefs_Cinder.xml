@@ -159,7 +159,7 @@
 	<selectionWeight>1.5</selectionWeight>
     <displayOrderInCategory>0</displayOrderInCategory>
 	<minAgeActive>0</minAgeActive>
-    <biostatCpx>4</biostatCpx>
+    <biostatCpx>8</biostatCpx>
     <biostatMet>4</biostatMet>
 	 <exclusionTags>
       <li>CinderTentacle</li>
@@ -202,6 +202,9 @@
 				<HediffDef>Cinder_UncontrollableTentacles</HediffDef>
 			</li>
 	</modExtensions>
+	<statFactors>
+      <CarryingCapacity>1.5</CarryingCapacity>
+    </statFactors>
   </GeneDef>
   
   <GeneDef ParentName="GeneJawBase">

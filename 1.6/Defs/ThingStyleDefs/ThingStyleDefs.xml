@@ -516,4 +516,38 @@
 	<uiIconPath>Things/Weapons/FumeGreatsword/FumeGreatsword_MC</uiIconPath>
 	 
   </ThingStyleDef>
+  
+  <!--2A72A-->
+  <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
+    <defName>CinderStyle_2A72AA</defName>
+    <graphicData>
+      <texPath>Things/Weapons/2A72A/2A72AA</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>2</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Weapons/2A72A/2A72AA</uiIconPath>
+  </ThingStyleDef>
+
+  <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
+    <defName>CinderStyle_2A72AB</defName>
+    <graphicData>
+      <texPath>Things/Weapons/2A72A/2A72AB</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>2</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Weapons/2A72A/2A72AB</uiIconPath>
+  </ThingStyleDef>
+
+  <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
+    <defName>CinderStyle_2A72AC</defName>
+    <graphicData>
+      <texPath>Things/Weapons/2A72A/2A72AC</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>2</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Weapons/2A72A/2A72AC</uiIconPath>
+  </ThingStyleDef>
 </Defs>

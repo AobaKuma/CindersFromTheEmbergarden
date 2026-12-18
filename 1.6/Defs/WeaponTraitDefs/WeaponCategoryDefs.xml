@@ -53,4 +53,7 @@
     <defName>Cinder_Melee</defName>
   </WeaponCategoryDef>
 
+  <WeaponCategoryDef>
+    <defName>Cinder_Spell</defName>
+  </WeaponCategoryDef>
 </Defs>

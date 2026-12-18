@@ -11,7 +11,7 @@
 		<defaultLabelColor>(254, 216, 130)</defaultLabelColor>
 		<defName>Cinder_UncontrollableTentacles</defName>
 		<label>Uncontrollable tentacles</label>
-		<description>This tentacle will randomly hinder or assist in manipulation.</description>
+		<description>This tentacle will randomly hinder or assist in manipulation,it will seriously affect the accuracy of long-range shooting.</description>
 		<hediffClass>Embergarden.Hediff_DynamicCap</hediffClass>
 		<isBad>false</isBad>
 		<initialSeverity>0.5</initialSeverity>
@@ -23,6 +23,7 @@
 				<minSeverity>0</minSeverity>
 				<statFactors>
 					<MeleeCooldownFactor>1.3</MeleeCooldownFactor>
+					<ShootingAccuracyFactor_Long>0.75</ShootingAccuracyFactor_Long>
 				</statFactors>
 				<statOffsets>
 					<MeleeDamageFactor>0.5</MeleeDamageFactor>

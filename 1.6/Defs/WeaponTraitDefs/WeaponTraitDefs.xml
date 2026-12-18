@@ -743,6 +743,72 @@
       <li>sensitive</li>
     </traitAdjectives>
   </WeaponTraitDef>
+  
+  
+  
+  <!-- Cinder 2a72A -->
+   <WeaponTraitDef ParentName="CinderWeaponTraitBase">
+    <defName>Cinder_Pyroblast</defName>
+    <label>pyroblast</label>
+    <description>This weapon is equipped with a reinforced automaton called "Pyroblast" to fire high-powered shells, but it will increase the weapon's cooldown time.</description>
+    <commonality>1.5</commonality>
+	<exclusionTags>
+      <li>Pyroblast</li>
+    </exclusionTags>
+    <weaponCategory>Cinder_Spell</weaponCategory>
+    <statOffsets>
+      <MarketValue>80</MarketValue>
+      <RangedWeapon_ArmorPenetrationMultiplier>0.8</RangedWeapon_ArmorPenetrationMultiplier>
+	  <RangedWeapon_DamageMultiplier>0.8</RangedWeapon_DamageMultiplier>
+	  <RangedWeapon_WarmupMultiplier>0.30</RangedWeapon_WarmupMultiplier>
+    </statOffsets>
+	<statFactors>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+	  <AccuracyMedium>0.9</AccuracyMedium>
+      <AccuracyLong>0.9</AccuracyLong>
+	  <AccuracyTouch>0.95</AccuracyTouch>
+      <AccuracyShort>0.95</AccuracyShort>
+    </statFactors>
+	 <extraDamages>
+      <li>
+        <def>Burn</def>
+        <amount>20</amount>
+      </li>
+    </extraDamages>
+    <traitAdjectives>
+      <li>flame explosion</li>
+      <li>pyroblast</li>
+    </traitAdjectives>
+  </WeaponTraitDef>
+  
+ <WeaponTraitDef ParentName="CinderWeaponTraitBase">
+    <defName>Cinder_Radiance</defName>
+    <label>storm of radiance</label>
+    <description>This weapon is equipped with a "Storm of Radiance" lightweight automatic mechanism, combined with reduced charge shells and special brakes, allowing the holder to fire fully automatically.</description>
+    <commonality>1.5</commonality>
+	<exclusionTags>
+      <li>Pyroblast</li>
+    </exclusionTags>
+    <weaponCategory>Cinder_Spell</weaponCategory>
+	<burstShotSpeedMultiplier>1.1</burstShotSpeedMultiplier>
+	<burstShotCountMultiplier>3</burstShotCountMultiplier>
+    <statOffsets>
+      <MarketValue>80</MarketValue>
+	  <RangedWeapon_WarmupMultiplier>0.2</RangedWeapon_WarmupMultiplier>
+	  <RangedWeapon_DamageMultiplier>-0.45</RangedWeapon_DamageMultiplier>
+    </statOffsets>
+	 <statFactors>
+	  <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
+	  <AccuracyShort>0.95</AccuracyShort>
+      <AccuracyMedium>0.85</AccuracyMedium>
+      <AccuracyLong>0.9</AccuracyLong>
+	   <Mass>0.85</Mass>
+    </statFactors>
+    <traitAdjectives>
+      <li>radiance</li>
+      <li>bright</li>
+    </traitAdjectives>
+  </WeaponTraitDef>
 
 
   <!-- Generic Ranged -->

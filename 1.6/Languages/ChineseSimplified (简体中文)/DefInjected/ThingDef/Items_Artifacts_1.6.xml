@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: regenerated armour plates -->
+  <Cinder_RegeneratedArmorPlate.label>再生装甲板</Cinder_RegeneratedArmorPlate.label>
+  <!-- EN: A type of armor plate mixed with regenerative enhancement serum that can resist damage and regenerate even after being destroyed. -->
+  <Cinder_RegeneratedArmorPlate.description>一种掺入了再生强化血清的装甲板，能够抵御伤害，即使被摧毁后也能再生。</Cinder_RegeneratedArmorPlate.description>
+  <!-- EN: Use {0_label} -->
+  <Cinder_RegeneratedArmorPlate.comps.CompUsable.useLabel>使用{0_label}</Cinder_RegeneratedArmorPlate.comps.CompUsable.useLabel>
+  
+</LanguageData>

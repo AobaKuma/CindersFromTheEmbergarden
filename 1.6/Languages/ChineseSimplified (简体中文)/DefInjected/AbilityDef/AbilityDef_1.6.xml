@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: Transformation -->
+  <Ability_Transformation_Hellfire.label>扎根</Ability_Transformation_Hellfire.label>
+  <!-- EN: Transform to a turret. -->
+  <Ability_Transformation_Hellfire.description>在原地部署为炮塔形态，可以开火。</Ability_Transformation_Hellfire.description>
+  
+  <!-- EN: CanisterShot -->
+  <Cinder_2A72A_CanisterShot.label>霰弹齐射</Cinder_2A72A_CanisterShot.label>
+  <!-- EN: TODO -->
+  <Cinder_2A72A_CanisterShot.description>炮身上长出触手，向前方连续喷射多波霰弹，对扇形区域内的目标造成大范围破片伤害。</Cinder_2A72A_CanisterShot.description>
+  
+  <!-- EN: Hellfire Missile -->
+  <Cinder_HellfireATGM_Launch.label>地狱火导弹</Cinder_HellfireATGM_Launch.label>
+  <!-- EN: Launch Missile -->
+  <Cinder_HellfireATGM_Launch.description>锁定并发射地狱火导弹。</Cinder_HellfireATGM_Launch.description>
+  
+</LanguageData>

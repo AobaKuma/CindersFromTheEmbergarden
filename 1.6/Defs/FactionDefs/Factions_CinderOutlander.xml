@@ -346,6 +346,7 @@
 		   <Cinder_Mech_MiniTurretWalker>40</Cinder_Mech_MiniTurretWalker>
 		  <Cinder_EliteGhoul>2</Cinder_EliteGhoul>
 		  <Cinder_HeavySoliderUnit>10</Cinder_HeavySoliderUnit>
+		   <Cinder_HeavyCasterUnit>10</Cinder_HeavyCasterUnit>
 		  <Cinder_Mech_WalkerAutoCannon>15</Cinder_Mech_WalkerAutoCannon>
           <Cinder_Mech_WalkerSniper>15</Cinder_Mech_WalkerSniper>
 		   <Cinder_Mech_ErodedEXO>100</Cinder_Mech_ErodedEXO>
@@ -360,6 +361,7 @@
 		  <Cinder_Ghoul>4</Cinder_Ghoul>
 		  <Cinder_EliteGhoul>4</Cinder_EliteGhoul>
 		  <Cinder_HeavySoliderUnit>2</Cinder_HeavySoliderUnit>
+		   <Cinder_HeavyCasterUnit>2</Cinder_HeavyCasterUnit>
 		  <Cinder_Mech_WalkerAutoCannon>5</Cinder_Mech_WalkerAutoCannon>
           <Cinder_Mech_MiniTurretWalker>40</Cinder_Mech_MiniTurretWalker>
 		  <Cinder_Mech_ErodedEXO>100</Cinder_Mech_ErodedEXO>
@@ -375,6 +377,7 @@
 		   <Cinder_Ghoul>0.1</Cinder_Ghoul>
 		   <Cinder_SoliderUnit>0.1</Cinder_SoliderUnit>
 		  <Cinder_HeavySoliderUnit>10</Cinder_HeavySoliderUnit>
+		  <Cinder_HeavyCasterUnit>10</Cinder_HeavyCasterUnit>
 		  <Cinder_Mech_MiniTurretWalker>40</Cinder_Mech_MiniTurretWalker>
 		   <Cinder_Mech_WalkerAutoCannon>15</Cinder_Mech_WalkerAutoCannon>
           <Cinder_Mech_ErodedEXO>1000</Cinder_Mech_ErodedEXO>
@@ -392,7 +395,7 @@
 		  <Cinder_EliteGhoul>2</Cinder_EliteGhoul>
 		   <Cinder_Ghoul>0.1</Cinder_Ghoul>
 		   <Cinder_SoliderUnit>0.1</Cinder_SoliderUnit>
-		  <Cinder_HeavySoliderUnit>2</Cinder_HeavySoliderUnit>
+		  <Cinder_HeavyCasterUnit>2</Cinder_HeavyCasterUnit>
 		  <Cinder_Mech_MiniTurretWalker>40</Cinder_Mech_MiniTurretWalker>
 		  <Cinder_Mech_WalkerAutoCannon>5</Cinder_Mech_WalkerAutoCannon>
 		  <Cinder_Mech_MPTombstone>1200</Cinder_Mech_MPTombstone>
@@ -409,7 +412,7 @@
 		  <Cinder_EliteGhoul>2</Cinder_EliteGhoul>
 		   <Cinder_Ghoul>0.1</Cinder_Ghoul>
 		   <Cinder_SoliderUnit>0.1</Cinder_SoliderUnit>
-		  <Cinder_HeavySoliderUnit>2</Cinder_HeavySoliderUnit>
+		  <Cinder_HeavyCasterUnit>2</Cinder_HeavyCasterUnit>
 		  <Cinder_Mech_MiniTurretWalker>40</Cinder_Mech_MiniTurretWalker>
 		  <Cinder_Mech_WalkerAutoCannon>5</Cinder_Mech_WalkerAutoCannon>
         </options>
@@ -422,7 +425,7 @@
 		  <Cinder_BreakUnit>2</Cinder_BreakUnit>
 		   <Cinder_Ghoul>0.1</Cinder_Ghoul>
 		  <Cinder_SoliderUnit>2</Cinder_SoliderUnit>
-		  <Cinder_HeavySoliderUnit>2</Cinder_HeavySoliderUnit>
+		   <Cinder_HeavyCasterUnit>2</Cinder_HeavyCasterUnit>
 		  <Cinder_Mech_MiniTurretWalker>40</Cinder_Mech_MiniTurretWalker>
 		   <Cinder_Mech_WalkerAutoCannon>15</Cinder_Mech_WalkerAutoCannon>
 		  <Cinder_Mech_ErodedEXO>100</Cinder_Mech_ErodedEXO>

@@ -794,10 +794,11 @@
 	<burstShotCountMultiplier>3</burstShotCountMultiplier>
     <statOffsets>
       <MarketValue>80</MarketValue>
-	  <RangedWeapon_WarmupMultiplier>0.3</RangedWeapon_WarmupMultiplier>
+	  <RangedWeapon_WarmupMultiplier>0.2</RangedWeapon_WarmupMultiplier>
 	  <RangedWeapon_DamageMultiplier>-0.45</RangedWeapon_DamageMultiplier>
     </statOffsets>
 	 <statFactors>
+	  <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
 	  <AccuracyShort>0.95</AccuracyShort>
       <AccuracyMedium>0.85</AccuracyMedium>
       <AccuracyLong>0.9</AccuracyLong>

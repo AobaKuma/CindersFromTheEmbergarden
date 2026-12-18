@@ -559,4 +559,51 @@
 		</projectile>
 	</ThingDef>
 
+	<AbilityDef>
+		<defName>Cinder_HellfireATGM_Launch</defName>
+		<label>Hellfire Missile</label>
+		<description>Launch Missile</description>
+		<iconPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMLaunch</iconPath>
+		<hotKey>Misc4</hotKey>
+		<displayOrder>-100</displayOrder>
+		<aiCanUse>true</aiCanUse>
+		<ai_IsOffensive>true</ai_IsOffensive>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<targetRequired>true</targetRequired>
+		<cooldownTicksRange>0</cooldownTicksRange>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<defaultProjectile>CinderBullet_Hellfire</defaultProjectile>
+			<minRange>9.9</minRange>
+			<range>34.9</range>
+			<warmupTime>8</warmupTime>
+			<burstShotCount>1</burstShotCount>
+			<soundCast>InfernoCannon_Fire</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>25</muzzleFlashScale>
+			<targetable>true</targetable>
+			<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+			<ai_IsWeapon>true</ai_IsWeapon>
+			<ai_AvoidFriendlyFireRadius>4</ai_AvoidFriendlyFireRadius>
+			<aimingLineMote>CinderMote_HellfireMissile_Aim</aimingLineMote>
+			<aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
+			<aimingTargetMote>CinderMote_HellfireMissile_Charge</aimingTargetMote>
+			<aimingTargetMote>CinderMote_HellfireMissile_Target</aimingTargetMote>
+			<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>true</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+				<neverTargetIncapacitated>true</neverTargetIncapacitated>
+			</targetParams>
+			<requireLineOfSight>true</requireLineOfSight>
+			<beamTargetsGround>true</beamTargetsGround>
+			<forcedMissRadius>0.01</forcedMissRadius>
+			<consumeFuelPerShot>1</consumeFuelPerShot>
+		</verbProperties>
+		<comps>
+			<li Class="Embergarden.CompProperties_AbilityHellfireATGM" />
+		</comps>
+	</AbilityDef>
 </Defs>

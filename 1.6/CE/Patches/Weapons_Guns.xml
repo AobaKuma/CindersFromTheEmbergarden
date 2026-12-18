@@ -49,6 +49,52 @@
 		</value>
 	</Operation>
 	
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+		<defName>Cinder_2A72A</defName>
+		<statBases>
+			<Mass>18</Mass>
+			<RangedWeapon_Cooldown>0.36</RangedWeapon_Cooldown>
+			<SightsEfficiency>1.0</SightsEfficiency>
+			<ShotSpread>0.09</ShotSpread>
+			<SwayFactor>1.43</SwayFactor>
+			<Bulk>18</Bulk>
+			<WorkToMake>60000</WorkToMake>
+		</statBases>
+		<costList>
+			<Steel>50</Steel>
+			<Plasteel>55</Plasteel>
+			<Cinder_AmorphousPolymer>135</Cinder_AmorphousPolymer>
+			<ComponentIndustrial>15</ComponentIndustrial>
+			<Cinder_EmptyAgentBottle>2</Cinder_EmptyAgentBottle>
+		</costList>
+		<Properties>
+			<recoilAmount>1.35</recoilAmount>
+			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+			<hasStandardCommand>true</hasStandardCommand>
+			<defaultProjectile>Bullet_30x165mm_AP</defaultProjectile>
+			<warmupTime>1.1</warmupTime>
+			<range>65</range>
+			<burstShotCount>5</burstShotCount>
+			<ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+			<soundCast>Cinder_Shot_2A72A</soundCast>
+            <soundCastTail>GunTail_Heavy</soundCastTail>
+            <muzzleFlashScale>12</muzzleFlashScale>
+		</Properties>
+		<AmmoUser>
+			<magazineSize>5</magazineSize>
+			<reloadTime>6</reloadTime>
+			<ammoSet>AmmoSet_30x165mm</ammoSet>
+		</AmmoUser>
+		<FireModes>
+			<aimedBurstShotCount>3</aimedBurstShotCount>
+			<aiUseBurstMode>TRUE</aiUseBurstMode>
+			<aiAimMode>AimedShot</aiAimMode>
+		</FireModes>
+		<weaponTags>
+			<li>CE_AI_AR</li>
+			<li>NoSwitch</li>
+		</weaponTags>
+	</Operation>
 
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="Cinder_Dragonslayer"]/tools</xpath>
@@ -70,7 +116,7 @@
 	
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="Cinder_ErosionGourd" or
-			defName="Cinder_FumeGreatsword"]/tools</xpath>
+			defName="Cinder_FumeGreatsword" or defName="Cinder_2A72A"]/tools</xpath>
 		<value>
 		<tools>
 				<li Class="CombatExtended.ToolCE">

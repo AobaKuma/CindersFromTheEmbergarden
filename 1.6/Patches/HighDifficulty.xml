@@ -582,6 +582,125 @@
 				</li>
 				
 
+			<!-- 再生装甲板原版平衡削弱 -->
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/HediffDef[defName="Cinder_RegeneratedArmorPlate"]/comps/li[@Class="Embergarden.HediffCompProperties_RegeneratingArmour"]/hitpoints</xpath>
+					<value>
+						<hitpoints>50</hitpoints>
+					</value>
+				</li>
+				
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/HediffDef[defName="Cinder_RegeneratedArmorPlate"]/comps/li[@Class="Embergarden.HediffCompProperties_RegeneratingArmour"]/resetDelaySeconds</xpath>
+					<value>
+						<resetDelaySeconds>40</resetDelaySeconds>
+					</value>
+				</li>
+				
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/HediffDef[defName="Cinder_RegeneratedArmorPlate"]/comps/li[@Class="Embergarden.HediffCompProperties_RegeneratingArmour"]/rechargePerSecond</xpath>
+					<value>
+						<rechargePerSecond>0.5</rechargePerSecond>
+					</value>
+				</li>
+				
+			<!-- 爆裂魔杖霰弹齐射原版平衡冷却 -->
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/AbilityDef[defName="Cinder_2A72A_CanisterShot"]/cooldownTicksRange</xpath>
+					<value>
+						<cooldownTicksRange>12000</cooldownTicksRange>
+					</value>
+				</li>
+				
+			<!-- 地狱火反坦克导弹高难度成本调整 -->
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/RecipeDef[defName="Make_Cinder_HellfireATGM"]/ingredients</xpath>
+					<value>
+						<ingredients>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Cinder_AmorphousPolymer</li>
+									</thingDefs>
+								</filter>
+								<count>75</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Chemfuel</li>
+									</thingDefs>
+								</filter>
+								<count>120</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Gold</li>
+									</thingDefs>
+								</filter>
+								<count>0.8</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>ComponentIndustrial</li>
+									</thingDefs>
+								</filter>
+								<count>3</count>
+							</li>
+						</ingredients>
+					</value>
+				</li>
+				
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/RecipeDef[defName="Reinstall_Cinder_HellfireATGM"]/ingredients</xpath>
+					<value>
+						<ingredients>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Cinder_AmorphousPolymer</li>
+									</thingDefs>
+								</filter>
+								<count>50</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Chemfuel</li>
+									</thingDefs>
+								</filter>
+								<count>120</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Cinder_HellfireATGM_Empty</li>
+									</thingDefs>
+								</filter>
+								<count>1</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Gold</li>
+									</thingDefs>
+								</filter>
+								<count>0.2</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>ComponentIndustrial</li>
+									</thingDefs>
+								</filter>
+								<count>1</count>
+							</li>
+						</ingredients>
+					</value>
+				</li>
+				
 			</operations>
 		</match>
 	</Operation>			

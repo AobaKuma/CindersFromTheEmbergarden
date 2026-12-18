@@ -58,7 +58,7 @@
 		<drawGUIOverlay>true</drawGUIOverlay>
 		<thingSetMakerTags IsNull="true"/>
 		<comps>
-		    <li Class="CompProperties_Usable">
+			<li Class="CompProperties_Usable">
 				<useJob>UseItem</useJob>
 				<useLabel>Use {0_label}</useLabel>
 				<useDuration>40</useDuration>
@@ -237,7 +237,7 @@
 		</comps>
 	</ThingDef>
 
-    <ThingDef ParentName="ResourceBase">
+	<ThingDef ParentName="ResourceBase">
 		<defName>Cinder_AmorphousNeuralSpine</defName>
 		<label>amorphous neural spine</label>
 		<description>A component containing unknown biological neural structures that can make self judgments and provide responses based on collected data, completely different from the technological route of artificial intelligence, and appears to be the core component of some kind of autonomous machinery.</description>
@@ -421,7 +421,7 @@
 		<workSkill>Medicine</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
-	
+
 	<RecipeDef>
 		<defName>Make_5Cinder_RegeneratedEnhancedSerum</defName>
 		<label>make regenerated enhanced serum from mech serum</label>
@@ -483,7 +483,7 @@
 		<workSkill>Medicine</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
-	
+
 
 	<ThingDef ParentName="ResourceBase" Name="Cinder_BaseModificationItem" Abstract="True">
 		<thingClass>ThingWithComps</thingClass>
@@ -565,7 +565,7 @@
 			</li>
 		</comps>
 	</ThingDef>
-	
+
 	<ThingDef ParentName="Cinder_BaseModificationItem">
 		<defName>Cinder_HeavyExtraArmour</defName>
 		<label>heavy armour plates</label>
@@ -636,7 +636,7 @@
 		<workSkill>Crafting</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
-	
+
 	<RecipeDef>
 		<defName>Make_Cinder_HeavyExtraArmour</defName>
 		<label>make extra armour plates</label>
@@ -655,7 +655,7 @@
 					</thingDefs>
 				</filter>
 				<count>120</count>
-		    </li>
+			</li>
 			<li>
 				<filter>
 					<thingDefs>
@@ -663,7 +663,7 @@
 					</thingDefs>
 				</filter>
 				<count>2</count>
-			</li>	
+			</li>
 			<li>
 				<filter>
 					<thingDefs>
@@ -692,7 +692,7 @@
 		<workSkill>Crafting</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
-	
+
 	<RecipeDef>
 		<defName>Make_Cinder_BurntStrangeMeat</defName>
 		<label>Chop amorphous polymer to obtain burnt strange meat</label>
@@ -727,4 +727,138 @@
 		<workSkill>Cooking</workSkill>
 		<displayPriority>0</displayPriority>
 	</RecipeDef>
+
+	<ThingDef ParentName="Cinder_BaseModificationItem">
+		<defName>Cinder_RegeneratedArmorPlate</defName>
+		<label>regenerated armour plates</label>
+		<description>A type of armor plate mixed with regenerative enhancement serum that can resist damage and regenerate even after being destroyed.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Cinder_RegeneratedArmorPlate</HediffDef>
+			<RecipeDef>Make_Cinder_RegeneratedArmorPlate</RecipeDef>
+			<ThingDef>Cinder_AncientWorkstation</ThingDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/RegeneratedArmorPlate</texPath>
+			<graphicClass>Graphic_Stackcount</graphicClass>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>460</MaxHitPoints>
+			<MarketValue>120</MarketValue>
+			<Mass>0.5</Mass>
+			<Flammability>0.7</Flammability>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_UseEffectAddHediff">
+				<hediffDef>Cinder_RegeneratedArmorPlate</hediffDef>
+				<allowRepeatedUse>true</allowRepeatedUse>
+			</li>
+			<li Class="CompProperties_UseEffectPlaySound">
+				<soundOnUsed>Cinder_Transform</soundOnUsed>
+			</li>
+			<li Class="CompProperties_UseEffectDestroySelf" />
+		</comps>
+	</ThingDef>
+	
+	<RecipeDef>
+		<defName>Make_Cinder_RegeneratedArmorPlate</defName>
+		<label>make regenerated armour plates</label>
+		<description>Make regenerated armour plates.</description>
+		<jobString>Making regenerated armour plates.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workAmount>6000</workAmount>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_AmorphousPolymer</li>
+					</thingDefs>
+				</filter>
+				<count>120</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_RegeneratedEnhancedSerum</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Cinder_RegeneratedArmorPlate>1</Cinder_RegeneratedArmorPlate>
+			<Cinder_BurntStrangeMeat>120</Cinder_BurntStrangeMeat>
+		</products>
+		<recipeUsers>
+			<li>Cinder_AncientWorkstation</li>
+		</recipeUsers>
+		<researchPrerequisite>Cinder_TwistedPharmacology</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<displayPriority>0</displayPriority>
+	</RecipeDef>
+
+	<HediffDef>
+		<defName>Cinder_RegeneratedArmorPlate</defName>
+		<hediffClass>Embergarden.Hediff_RegeneratingArmour</hediffClass>
+		<label>Regenerated armor plate</label>
+		<description>A type of armor plate mixed with regenerative enhancement serum that can resist damage and regenerate even after being destroyed.</description>
+		<defaultLabelColor>(254, 216, 130)</defaultLabelColor>
+		<isBad>false</isBad>
+		<initialSeverity>1</initialSeverity>
+		<countsAsAddedPartOrImplant>false</countsAsAddedPartOrImplant>
+		<comps>
+			<li Class="Embergarden.HediffCompProperties_RegeneratingArmour">
+				<hitpoints>100</hitpoints>
+				<resetDelaySeconds>20</resetDelaySeconds>
+				<rechargePerSecond>5</rechargePerSecond>
+				<absorbPriority>100</absorbPriority>
+				<filthOnDamaged>Filth_MachineBits</filthOnDamaged>
+				<effectOnDamaged>Deflect_Metal</effectOnDamaged>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+			<li>
+				<minSeverity>0.0001</minSeverity>
+				<damageFactors>
+					<Bullet>0.65</Bullet>
+					<Arrow>0.65</Arrow>
+					<Bomb>0.55</Bomb>
+					<Cut>0.65</Cut>
+				</damageFactors>
+				<statOffsets>
+					<MoveSpeed>-0.1</MoveSpeed>
+					<ArmorRating_Heat>0.5</ArmorRating_Heat>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
 </Defs>

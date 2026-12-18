@@ -28,25 +28,25 @@
 			<drawSize>(3, 0.9)</drawSize>
 		</graphicData>
 	</ThingDef>
-	
+
 	<ThingDef ParentName="MoteBase">
-	<defName>CinderMote_Eroded_Locked</defName>
-    <altitudeLayer>MoteOverhead</altitudeLayer>
-	<tickerType>Normal</tickerType>
-    <mote>
-      <fadeInTime>0</fadeInTime>
-      <fadeOutTime>0</fadeOutTime>
-      <solidTime>999999</solidTime>
-      <needsMaintenance>True</needsMaintenance>
-	  <fadeOutUnmaintained>True</fadeOutUnmaintained>
-    </mote>
-	<graphicData>
-	  <drawSize>1.2</drawSize>
-      <texPath>Things/Mote/Eroded_Target</texPath>
-      <color>(1, 1, 1, 1)</color>
-      <shaderType>MoteGlow</shaderType>
-    </graphicData>
-  </ThingDef>
+		<defName>CinderMote_Eroded_Locked</defName>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<tickerType>Normal</tickerType>
+		<mote>
+			<fadeInTime>0</fadeInTime>
+			<fadeOutTime>0</fadeOutTime>
+			<solidTime>999999</solidTime>
+			<needsMaintenance>True</needsMaintenance>
+			<fadeOutUnmaintained>True</fadeOutUnmaintained>
+		</mote>
+		<graphicData>
+			<drawSize>1.2</drawSize>
+			<texPath>Things/Mote/Eroded_Target</texPath>
+			<color>(1, 1, 1, 1)</color>
+			<shaderType>MoteGlow</shaderType>
+		</graphicData>
+	</ThingDef>
 
 	<ThingDef ParentName="MoteBase">
 		<defName>CinderMote_HellfireMissile_Charge</defName>
@@ -509,6 +509,40 @@
 		<growthRate>0</growthRate>
 	</FleckDef>
 
+
+
+	<FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
+		<defName>Cinder_2A72A_TentacleSection</defName>
+		<randomGraphics>
+			<li>
+				<graphicClass>Graphic_Fleck</graphicClass>
+				<texPath>Things/Mote/BigTentacle/CinderTentacle_A</texPath>
+				<shaderType>Mote</shaderType>
+				<drawSize>1.5</drawSize>
+				<renderInstanced>true</renderInstanced>
+			</li>
+			<li>
+				<graphicClass>Graphic_Fleck</graphicClass>
+				<texPath>Things/Mote/BigTentacle/CinderTentacle_B</texPath>
+				<shaderType>Mote</shaderType>
+				<drawSize>1.5</drawSize>
+				<renderInstanced>true</renderInstanced>
+			</li>
+			<li>
+				<graphicClass>Graphic_Fleck</graphicClass>
+				<texPath>Things/Mote/BigTentacle/CinderTentacle_C</texPath>
+				<shaderType>Mote</shaderType>
+				<drawSize>1.5</drawSize>
+				<renderInstanced>true</renderInstanced>
+			</li>
+		</randomGraphics>
+		<altitudeLayer>BuildingBelowTop</altitudeLayer>
+		<fadeInTime>0</fadeInTime>
+		<solidTime>0.017</solidTime>
+		<fadeOutTime>0.025</fadeOutTime>
+		<growthRate>0</growthRate>
+	</FleckDef>
+
 	<FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
 		<defName>Cinder_TentacleHead</defName>
 		<randomGraphics>
@@ -558,4 +592,264 @@
 		<fadeOutTime>0.3</fadeOutTime>
 		<growthRate>0</growthRate>
 	</FleckDef>
+
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>Cinder_HellfireExhaustFlame</defName>
+		<graphicData>
+			<texPath>Things/Mote/FireGlow</texPath>
+			<shaderType>MoteGlow</shaderType>
+			<drawSize>1.2</drawSize>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0.01</fadeInTime>
+		<solidTime>0.2</solidTime>
+		<fadeOutTime>0.05</fadeOutTime>
+		<growthRate>-5</growthRate>
+	</FleckDef>
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>Cinder_HellfireExhaustSmoke</defName>
+		<graphicData>
+			<texPath>Things/Mote/Smoke</texPath>
+			<shaderType>Transparent</shaderType>
+			<color>(1,1,1,0.3)</color>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0.14</fadeInTime>
+		<solidTime>0.5</solidTime>
+		<fadeOutTime>5</fadeOutTime>
+		<growthRate>0.5</growthRate>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>Cinder_HellfireBackblastFlame</defName>
+		<graphicData>
+			<texPath>Things/Mote/FireGlow</texPath>
+			<shaderType>MoteGlow</shaderType>
+			<drawSize>(0.65,1.5)</drawSize>
+			<color>(1,0.7,0.3,0.9)</color>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0</fadeInTime>
+		<solidTime>0.05</solidTime>
+		<fadeOutTime>0.13</fadeOutTime>
+		<growthRate>-2</growthRate>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>Cinder_HellfireBackblastSmoke</defName>
+		<graphicData>
+			<texPath>Things/Mote/Smoke</texPath>
+			<shaderType>Transparent</shaderType>
+			<color>(0.65,0.6,0.52,0.45)</color>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0.02</fadeInTime>
+		<solidTime>0.08</solidTime>
+		<fadeOutTime>0.6</fadeOutTime>
+		<growthRate>1.3</growthRate>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>Cinder_2A72A_TentaclePlantDust</defName>
+		<graphicData>
+			<texPath>Things/Mote/Smoke</texPath>
+			<shaderType>Transparent</shaderType>
+			<color>(0.58,0.51,0.4,0.55)</color>
+		</graphicData>
+		<altitudeLayer>MoteLow</altitudeLayer>
+		<fadeInTime>0</fadeInTime>
+		<solidTime>0.04</solidTime>
+		<fadeOutTime>0.38</fadeOutTime>
+		<growthRate>1.1</growthRate>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase">
+		<defName>Cinder_2A72A_ConeBlast</defName>
+		<graphicData>
+			<texPath>Things/Mote/BlastDry</texPath>
+			<shaderType>TransparentPostLight</shaderType>
+			<renderInstanced>true</renderInstanced>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<solidTime>0.1</solidTime>
+		<fadeOutTime>0.35</fadeOutTime>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>Cinder_2A72A_RecoillessDustLong</defName>
+		<graphicData>
+			<texPath>Things/Mote/DustPuff</texPath>
+			<renderInstanced>true</renderInstanced>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0.1</fadeInTime>
+		<solidTime>1.5</solidTime>
+		<fadeOutTime>2</fadeOutTime>
+		<growthRate>1.5</growthRate>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>Cinder_2A72A_CanisterFragments</defName>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Shotgun</texPath>
+			<renderInstanced>true</renderInstanced>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0.05</fadeInTime>
+		<solidTime>0.5</solidTime>
+		<fadeOutTime>0.25</fadeOutTime>
+		<growthRate>0.5</growthRate>
+		<collide>false</collide>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>Cinder_2A72A_CanisterFragmentsCenter</defName>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Shotgun</texPath>
+			<renderInstanced>true</renderInstanced>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0.04</fadeInTime>
+		<solidTime>0.15</solidTime>
+		<fadeOutTime>0.1</fadeOutTime>
+		<growthRate>0.5</growthRate>
+		<collide>true</collide>
+	</FleckDef>
+
+	<EffecterDef>
+		<defName>Cinder_2A72A_QuietBurst</defName>
+		<children>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>ExplosionFlash</fleckDef>
+				<color>(1, 0.7, 0.4, 0.15)</color>
+				<scale>3~3</scale>
+				<burstCount>1</burstCount>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>BlastDry</fleckDef>
+				<color>(0.6, 0.5, 0.4, 0.1)</color>
+				<scale>1~1</scale>
+				<burstCount>3</burstCount>
+				<positionRadius>0.7</positionRadius>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+		</children>
+	</EffecterDef>
+
+	<EffecterDef>
+		<defName>Cinder_2A72A_CanisterBurst</defName>
+		<children>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>Cinder_2A72A_RecoillessDustLong</fleckDef>
+				<burstCount>5</burstCount>
+				<speed>-0.6~-0.5</speed>
+				<positionRadiusMin>1</positionRadiusMin>
+				<positionRadius>6</positionRadius>
+				<scale>5~7</scale>
+				<angle>160~200</angle>
+				<rotationRate>1~2</rotationRate>
+				<airTime>4~5</airTime>
+				<orbitOrigin>true</orbitOrigin>
+				<positionLerpFactor>1</positionLerpFactor>
+				<fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+				<useTargetAInitialRotation>true</useTargetAInitialRotation>
+				<absoluteAngle>false</absoluteAngle>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>DustPuff</fleckDef>
+				<burstCount>8</burstCount>
+				<speed>-1.5~-1</speed>
+				<positionRadiusMin>1</positionRadiusMin>
+				<positionRadius>4</positionRadius>
+				<scale>2~3</scale>
+				<angle>-45~45</angle>
+				<rotationRate>-1~1</rotationRate>
+				<airTime>1~5</airTime>
+				<orbitOrigin>true</orbitOrigin>
+				<positionLerpFactor>0.9</positionLerpFactor>
+				<fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+				<useTargetAInitialRotation>true</useTargetAInitialRotation>
+				<absoluteAngle>false</absoluteAngle>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>SparkFlash</fleckDef>
+				<burstCount>2~4</burstCount>
+				<spawnLocType>OnSource</spawnLocType>
+				<positionRadius>0.2</positionRadius>
+				<scale>2.5~3.5</scale>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<moteDef>Mote_SparkThrown</moteDef>
+				<burstCount>5~8</burstCount>
+				<spawnLocType>OnSource</spawnLocType>
+				<positionRadius>0.2</positionRadius>
+				<scale>0.24~0.34</scale>
+				<airTime>0.08~0.16</airTime>
+				<rotationRate>-240~240</rotationRate>
+				<speed>7.2~24</speed>
+				<angle>168~192</angle>
+				<rotateTowardsTargetCenter>true</rotateTowardsTargetCenter>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<positionRadius>-0.15</positionRadius>
+				<fleckDef>Cinder_2A72A_CanisterFragments</fleckDef>
+				<burstCount>10~15</burstCount>
+				<speed>10~20</speed>
+				<scale>0.25~0.5</scale>
+				<angle>-20~20</angle>
+				<positionLerpFactor>0.8</positionLerpFactor>
+				<fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+				<attachToSpawnThing>true</attachToSpawnThing>
+				<color>(100,100,100)</color>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<positionRadius>-0.15</positionRadius>
+				<fleckDef>Cinder_2A72A_CanisterFragmentsCenter</fleckDef>
+				<burstCount>4~8</burstCount>
+				<speed>20~40</speed>
+				<scale>0.25~0.5</scale>
+				<angle>-5~5</angle>
+				<positionLerpFactor>0.8</positionLerpFactor>
+				<fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+				<attachToSpawnThing>true</attachToSpawnThing>
+			</li>
+		</children>
+	</EffecterDef>
+
+	<EffecterDef>
+		<defName>Cinder_2A72A_APHEConeBurst</defName>
+		<children>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>Cinder_2A72A_ConeBlast</fleckDef>
+				<color>(1, 0.65, 0.3, 0.12)</color>
+				<scale>1.2~1.2</scale>
+				<burstCount>1</burstCount>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+		</children>
+	</EffecterDef>
+
+	<EffecterDef>
+		<defName>Cinder_2A72A_APHEImpact</defName>
+		<children>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>Fleck_Vaporize</fleckDef>
+				<color>(1, 0.5, 0.3, 0.2)</color>
+				<scale>1.4</scale>
+				<burstCount>1</burstCount>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+		</children>
+	</EffecterDef>
 </Defs>

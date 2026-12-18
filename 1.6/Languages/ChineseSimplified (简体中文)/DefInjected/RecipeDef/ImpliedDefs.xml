@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: make Wand of Blasting -->
+  <Make_Cinder_2A72A.label>制作爆裂魔杖</Make_Cinder_2A72A.label>
+  <!-- EN: Make a Wand of Blasting. -->
+  <Make_Cinder_2A72A.description>制作爆裂魔杖。</Make_Cinder_2A72A.description>
+  <!-- EN: Making Wand of Blasting. -->
+  <Make_Cinder_2A72A.jobString>正在制作爆裂魔杖。</Make_Cinder_2A72A.jobString>
+  
+  <!-- EN: make Witch dress -->
+  <Make_Cinder_Apparel_WitchDress.label>制作魔女礼裙</Make_Cinder_Apparel_WitchDress.label>
+  <!-- EN: Make a Witch dress. -->
+  <Make_Cinder_Apparel_WitchDress.description>制作魔女礼裙。</Make_Cinder_Apparel_WitchDress.description>
+  <!-- EN: Making Witch dress. -->
+  <Make_Cinder_Apparel_WitchDress.jobString>正在制作魔女礼裙。</Make_Cinder_Apparel_WitchDress.jobString>
+  
+</LanguageData>

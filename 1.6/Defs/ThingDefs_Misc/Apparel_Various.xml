@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThingDef Name="Cinder_ApparelBase" Abstract="True">
 		<thingClass>Apparel</thingClass>
@@ -40,28 +40,27 @@
 			</li>
 		</comps>
 		<apparel>
-		<canBeDesiredForIdeo>false</canBeDesiredForIdeo>
-		<canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
-		<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
-		<canBeGeneratedToSatisfyVacuumResistance>false</canBeGeneratedToSatisfyVacuumResistance>
+			<canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+			<canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+			<canBeGeneratedToSatisfyVacuumResistance>false</canBeGeneratedToSatisfyVacuumResistance>
 			<tags>
 				<li>Cinder_Civilan</li>
 			</tags>
 		</apparel>
 		<recipeMaker>
-		     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-             <workSkill>Crafting</workSkill>
-             <effectWorking>Tailor</effectWorking>
-             <soundWorking>Recipe_Tailor</soundWorking>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Tailor</effectWorking>
+			<soundWorking>Recipe_Tailor</soundWorking>
 			<recipeUsers>
 				<li>Cinder_AncientWorkstation</li>
 			</recipeUsers>
-				<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
 		</recipeMaker>
 	</ThingDef>
 
-	<ThingDef
-	  ParentName="Cinder_ApparelBase" Name="Cinder_ApparelArmorBase" Abstract="True">
+	<ThingDef ParentName="Cinder_ApparelBase" Name="Cinder_ApparelArmorBase" Abstract="True">
 		<thingCategories Inherit="false">
 			<li>ApparelArmor</li>
 		</thingCategories>
@@ -79,15 +78,14 @@
 			</tags>
 		</apparel>
 		<recipeMaker>
-		<effectWorking>Smith</effectWorking>
-            <soundWorking>Recipe_Machining</soundWorking>
-				<unfinishedThingDef>UnfinishedMetallicTechArmor</unfinishedThingDef>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Machining</soundWorking>
+			<unfinishedThingDef>UnfinishedMetallicTechArmor</unfinishedThingDef>
 		</recipeMaker>
 	</ThingDef>
-	
+
 	<!-- Cinder_Apparel_ScavHeavyCoat -->
-	<ThingDef
-	  ParentName="Cinder_ApparelBase">
+	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_ScavHeavyCoat</defName>
 		<label>scav heavy coat</label>
 		<description>A tattered scavenger coat made of a blend of metal plates and fabric, much more durable than it looks.</description>
@@ -106,8 +104,8 @@
 			<ComponentIndustrial>1</ComponentIndustrial>
 		</costList>
 		<statBases>
-		    <MarketValue>350</MarketValue>
-		 	<MaxHitPoints>250</MaxHitPoints>
+			<MarketValue>350</MarketValue>
+			<MaxHitPoints>250</MaxHitPoints>
 			<WorkToMake>5000</WorkToMake>
 			<Mass>0.5</Mass>
 			<ArmorRating_Sharp>0.55</ArmorRating_Sharp>
@@ -144,8 +142,7 @@
 	</ThingDef>
 
 	<!-- Cinder_Apparel_WorkwearJacket -->
-	<ThingDef
-	  ParentName="Cinder_ApparelBase">
+	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_WorkwearJacket</defName>
 		<label>workwear jacket</label>
 		<description>A sturdy jacket with embedded metal plates to prevent accidental injuries.</description>
@@ -164,7 +161,7 @@
 			<ComponentIndustrial>1</ComponentIndustrial>
 		</costList>
 		<statBases>
-		    <MarketValue>300</MarketValue>
+			<MarketValue>300</MarketValue>
 			<MaxHitPoints>250</MaxHitPoints>
 			<WorkToMake>5000</WorkToMake>
 			<Mass>0.5</Mass>
@@ -204,8 +201,7 @@
 	<!-- ==========================軍用服飾 -->
 
 	<!-- Cinder_Apparel_BulletproofEquipment -->
-	<ThingDef
-	  ParentName="Cinder_ApparelArmorBase">
+	<ThingDef ParentName="Cinder_ApparelArmorBase">
 		<defName>Cinder_Apparel_BulletproofEquipment</defName>
 		<label>bulletproof equipment</label>
 		<description>A lightweight bulletproof suit consisting of a bulletproof vest and a sturdy fabric outer garment, which will not affect daily work and movement, and can defend the whole body, but the armor is generally not as good as a flak vest.</description>
@@ -264,8 +260,7 @@
 	</ThingDef>
 
 	<!-- Cinder_Apparel_HeavyArmorDress -->
-	<ThingDef
-	  ParentName="Cinder_ApparelArmorBase">
+	<ThingDef ParentName="Cinder_ApparelArmorBase">
 		<defName>Cinder_Apparel_HeavyArmorDress</defName>
 		<label>heavy armor dress</label>
 		<description>Heavy armored equipment with additional plasteel chest armor and servo motor power frame, with astonishing defensive power and acceptable weight.</description>
@@ -276,7 +271,7 @@
 		</graphicData>
 		<recipeMaker>
 			<researchPrerequisites>
-			    <li>Bionics</li>
+				<li>Bionics</li>
 				<li>AdvancedFabrication</li>
 				<li>Cinder_HeavyArmor</li>
 			</researchPrerequisites>
@@ -341,18 +336,17 @@
 				<li>Cinder_Military_Heavy</li>
 			</tags>
 			<useDeflectMetalEffect>true</useDeflectMetalEffect>
-            <soundWear>Wear_PowerArmor</soundWear>
-            <soundRemove>Remove_PowerArmor</soundRemove>
+			<soundWear>Wear_PowerArmor</soundWear>
+			<soundRemove>Remove_PowerArmor</soundRemove>
 		</apparel>
 		<equippedStatOffsets>
 			<MoveSpeed>-0.5</MoveSpeed>
-			 <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
 		</equippedStatOffsets>
 	</ThingDef>
 
 	<!-- Cinder_Apparel_LowVisibilityDress -->
-	<ThingDef
-	  ParentName="Cinder_ApparelArmorBase">
+	<ThingDef ParentName="Cinder_ApparelArmorBase">
 		<defName>Cinder_Apparel_LowVisibilityDress</defName>
 		<label>low visibility dress</label>
 		<description>A piece of armor equipment using amorphous polymer as a bulletproof material, providing effective defense while protecting the user from psycast interference.</description>
@@ -416,7 +410,7 @@
 			<PainShockThreshold>0.20</PainShockThreshold>
 		</equippedStatOffsets>
 	</ThingDef>
-	
+
 	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_Ink</defName>
 		<label>Ink</label>
@@ -473,9 +467,9 @@
 			</drawData>
 		</apparel>
 	</ThingDef>
-	
-	 <!-- Cinder_Apparel_Ghost -->
-    <ThingDef ParentName="Cinder_ApparelBase">
+
+	<!-- Cinder_Apparel_Ghost -->
+	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_GhostUnderwear</defName>
 		<label>ghost</label>
 		<description>A strange hollow out skirt underwear, completely defenseless, but very capable of adorning the body.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido.</description>
@@ -489,7 +483,7 @@
 			</skillRequirements>
 		</recipeMaker>
 		<costList>
-		    <Steel>10</Steel>
+			<Steel>10</Steel>
 			<Cloth>60</Cloth>
 			<ComponentSpacer>1</ComponentSpacer>
 			<Neutroamine>10</Neutroamine>
@@ -525,18 +519,18 @@
 				<li>Worker</li>
 			</defaultOutfitTags>
 		</apparel>
-	<equippedStatOffsets>
-	    <PawnBeauty>1</PawnBeauty>
-        <SocialImpact>0.2</SocialImpact>
-    </equippedStatOffsets>
-	 <comps>
-      <li Class="CompProperties_CauseHediff_Apparel">
-        <hediff>Cinder_SrangeSolution</hediff>
-        <part />
-      </li>
-    </comps>
+		<equippedStatOffsets>
+			<PawnBeauty>1</PawnBeauty>
+			<SocialImpact>0.2</SocialImpact>
+		</equippedStatOffsets>
+		<comps>
+			<li Class="CompProperties_CauseHediff_Apparel">
+				<hediff>Cinder_SrangeSolution</hediff>
+				<part />
+			</li>
+		</comps>
 	</ThingDef>
-	
+
 	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_GhostCloak</defName>
 		<label>ghost clock</label>
@@ -590,9 +584,9 @@
 			</drawData>
 		</apparel>
 	</ThingDef>
-	
-    <!-- Cinder_Apparel_Exotic -->
-    <ThingDef ParentName="Cinder_ApparelBase">
+
+	<!-- Cinder_Apparel_Exotic -->
+	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_Exotic</defName>
 		<label>exotic</label>
 		<description>A exotic dancer costume, completely defenseless.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido.</description>
@@ -639,20 +633,20 @@
 				<li>Worker</li>
 			</defaultOutfitTags>
 		</apparel>
-	<equippedStatOffsets>
-	    <PawnBeauty>1</PawnBeauty>
-        <SocialImpact>0.2</SocialImpact>
-    </equippedStatOffsets>
-	 <comps>
-      <li Class="CompProperties_CauseHediff_Apparel">
-        <hediff>Cinder_SrangeSolution</hediff>
-        <part />
-      </li>
-    </comps>
+		<equippedStatOffsets>
+			<PawnBeauty>1</PawnBeauty>
+			<SocialImpact>0.2</SocialImpact>
+		</equippedStatOffsets>
+		<comps>
+			<li Class="CompProperties_CauseHediff_Apparel">
+				<hediff>Cinder_SrangeSolution</hediff>
+				<part />
+			</li>
+		</comps>
 	</ThingDef>
 
-  <!-- Cinder_Apparel_NightService -->
-    <ThingDef ParentName="Cinder_ApparelBase">
+	<!-- Cinder_Apparel_NightService -->
+	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_NightService</defName>
 		<label>night service</label>
 		<description>A silk tight fitting garment that covers the whole body, the touch alone makes one daydream, completely defenseless.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido.</description>
@@ -701,20 +695,20 @@
 				<li>Worker</li>
 			</defaultOutfitTags>
 		</apparel>
-	<equippedStatOffsets>
-	    <PawnBeauty>1</PawnBeauty>
-        <SocialImpact>0.2</SocialImpact>
-    </equippedStatOffsets>
-	 <comps>
-      <li Class="CompProperties_CauseHediff_Apparel">
-        <hediff>Cinder_SrangeSolution</hediff>
-        <part />
-      </li>
-    </comps>
+		<equippedStatOffsets>
+			<PawnBeauty>1</PawnBeauty>
+			<SocialImpact>0.2</SocialImpact>
+		</equippedStatOffsets>
+		<comps>
+			<li Class="CompProperties_CauseHediff_Apparel">
+				<hediff>Cinder_SrangeSolution</hediff>
+				<part />
+			</li>
+		</comps>
 	</ThingDef>
-	
-	  <!-- Cinder_Apparel_Maid -->
-    <ThingDef ParentName="Cinder_ApparelBase">
+
+	<!-- Cinder_Apparel_Maid -->
+	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_MaidCostume</defName>
 		<label>maid</label>
 		<description>A delicate special maid outfit, using very little fabric, completely defenseless.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido.</description>
@@ -761,20 +755,20 @@
 				<li>Worker</li>
 			</defaultOutfitTags>
 		</apparel>
-	<equippedStatOffsets>
-	    <PawnBeauty>1</PawnBeauty>
-        <SocialImpact>0.2</SocialImpact>
-    </equippedStatOffsets>
-	 <comps>
-      <li Class="CompProperties_CauseHediff_Apparel">
-        <hediff>Cinder_SrangeSolution</hediff>
-        <part />
-      </li>
-    </comps>
+		<equippedStatOffsets>
+			<PawnBeauty>1</PawnBeauty>
+			<SocialImpact>0.2</SocialImpact>
+		</equippedStatOffsets>
+		<comps>
+			<li Class="CompProperties_CauseHediff_Apparel">
+				<hediff>Cinder_SrangeSolution</hediff>
+				<part />
+			</li>
+		</comps>
 	</ThingDef>
-	
+
 	<!-- Cinder_Apparel_Projection -->
-    <ThingDef ParentName="Cinder_ApparelBase">
+	<ThingDef ParentName="Cinder_ApparelBase">
 		<defName>Cinder_Apparel_Projection</defName>
 		<label>projection</label>
 		<description>A futuristic projection costume, but strangely enough, the semi transparent projection doesn't seem to cover anything.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido.</description>
@@ -788,7 +782,7 @@
 			</skillRequirements>
 		</recipeMaker>
 		<costList>
-		    <Steel>10</Steel>
+			<Steel>10</Steel>
 			<Cloth>60</Cloth>
 			<ComponentSpacer>1</ComponentSpacer>
 			<Neutroamine>10</Neutroamine>
@@ -824,16 +818,753 @@
 				<li>Worker</li>
 			</defaultOutfitTags>
 		</apparel>
-	<equippedStatOffsets>
-	    <PawnBeauty>1</PawnBeauty>
-        <SocialImpact>0.2</SocialImpact>
-    </equippedStatOffsets>
-	 <comps>
-      <li Class="CompProperties_CauseHediff_Apparel">
-        <hediff>Cinder_SrangeSolution</hediff>
-        <part />
-      </li>
-    </comps>
+		<equippedStatOffsets>
+			<PawnBeauty>1</PawnBeauty>
+			<SocialImpact>0.2</SocialImpact>
+		</equippedStatOffsets>
+		<comps>
+			<li Class="CompProperties_CauseHediff_Apparel">
+				<hediff>Cinder_SrangeSolution</hediff>
+				<part />
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!--新增-->
+	<!-- Cinder_Apparel_WitchDress -->
+
+	
+		<ThingDef ParentName="Cinder_ApparelArmorBase">
+		<defName>Cinder_Apparel_WitchDress</defName>
+		<label>Witch dress</label>
+		<description>Heavy armored equipment with additional plasteel chest armor and artificial muscle frame, with astonishing defensive power and acceptable weight.</description>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/WitchDress/Icon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+		</graphicData>
+		<recipeMaker>
+			<researchPrerequisites>
+				<li>Cinder_TwistedPharmacology</li>
+				<li>Cinder_HeavyArmor</li>
+			</researchPrerequisites>
+			<skillRequirements>
+				<Crafting>8</Crafting>
+			</skillRequirements>
+			<defaultIngredientFilter>
+				<disallowedThingDefs>
+					<li>Silver</li>
+					<li>Gold</li>
+				</disallowedThingDefs>
+			</defaultIngredientFilter>
+		</recipeMaker>
+		<costList>
+			<Cloth>20</Cloth>
+			<Plasteel>50</Plasteel>
+			<ComponentSpacer>3</ComponentSpacer>
+			<Cinder_AmorphousPolymer>100</Cinder_AmorphousPolymer>
+			<Cinder_EmptyAgentBottle>1</Cinder_EmptyAgentBottle>
+		</costList>
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<costStuffCount>75</costStuffCount>
+		<statBases>
+			<MaxHitPoints>500</MaxHitPoints>
+			<WorkToMake>34000</WorkToMake>
+			<Mass>10</Mass>
+			<Flammability>0</Flammability>
+			<ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.9</ArmorRating_Heat>
+			<StuffEffectMultiplierArmor>0.85</StuffEffectMultiplierArmor>
+			<Insulation_Cold>64.4</Insulation_Cold>
+			<Insulation_Heat>23</Insulation_Heat>
+			<EquipDelay>8</EquipDelay>
+		</statBases>
+		<apparel>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/WitchDress/WitchDress</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>Hands</li>
+				<li>Feet</li>
+			</bodyPartGroups>
+			<layers>
+				<li>Middle</li>
+				<li>Shell</li>
+			</layers>
+			<defaultOutfitTags>
+				<li>Soldier</li>
+			</defaultOutfitTags>
+			<drawData>
+				<dataNorth>
+					<layer>51</layer>
+				</dataNorth>
+			</drawData>
+			<tags Inherit="false">
+				<li>Cinder_Military_Heavy</li>
+			</tags>
+			<useDeflectMetalEffect>true</useDeflectMetalEffect>
+			<soundWear>Wear_PowerArmor</soundWear>
+			<soundRemove>Remove_PowerArmor</soundRemove>
+		</apparel>
+		<equippedStatOffsets>
+			<MoveSpeed>-0.1</MoveSpeed>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.45</VacuumResistance>
+			<SocialImpact>0.2</SocialImpact>
+			<PawnBeauty>1</PawnBeauty>
+		</equippedStatOffsets>
+	</ThingDef>
+
+	<!--Cinder_Apparel_HellfireATGM-->
+	<ThingDef ParentName="ApparelNoQualityBase">
+		<defName>Cinder_HellfireATGM</defName>
+		<label>Hellfire ATGM</label>
+		<description>A Hellfire missile encapsulated in a launch tube</description>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_UI</texPath>
+			<drawSize>1.5</drawSize>
+			<onGroundRandomRotateAngle>15</onGroundRandomRotateAngle>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<randomizeRotationOnSpawn>true</randomizeRotationOnSpawn>
+		<!--TODO-->
+		<tradeTags>
+		</tradeTags>
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+		</thingSetMakerTags>
+		<stackLimit>1</stackLimit>
+		<statBases>
+			<Mass>18</Mass>
+			<EquipDelay>3</EquipDelay>
+			<MarketValue>1700</MarketValue>
+			<MaxHitPoints>100</MaxHitPoints>
+		</statBases>
+		<tickerType>Never</tickerType>
+		<thingCategories>
+			<li>ApparelUtility</li>
+		</thingCategories>
+
+		<apparel>
+			<countsAsClothingForNudity>false</countsAsClothingForNudity>
+			<scoreOffset>-10</scoreOffset>
+			<careIfWornByCorpse>false</careIfWornByCorpse>
+			<careIfDamaged>false</careIfDamaged>
+			<ignoredByNonViolent>true</ignoredByNonViolent>
+			<wearPerDay>0</wearPerDay>
+			<bodyPartGroups>
+				<li>Waist</li>
+			</bodyPartGroups>
+			<layers>
+				<li>Belt</li>
+			</layers>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM</wornGraphicPath>
+			<wornGraphicData>
+				<renderUtilityAsPack>true</renderUtilityAsPack>
+				<north>
+					<scale>1.1</scale>
+					<offset>(-0.1,0)</offset>
+					<hulk>
+						<offset>(-0.15,-0.10)</offset>
+					</hulk>
+					<fat>
+						<offset>(-0.15,-0.10)</offset>
+					</fat>
+				</north>
+				<south>
+					<scale>1.1</scale>
+					<offset>(0,0)</offset>
+					<hulk>
+						<offset>(0.15,0)</offset>
+					</hulk>
+					<fat>
+						<offset>(0.15,0)</offset>
+					</fat>
+				</south>
+				<east>
+					<offset>(-0.45,0)</offset>
+					<scale>1.1</scale>
+					<thin>
+						<offset>(0,0.1)</offset>
+					</thin>
+					<hulk>
+						<offset>(-0.15,0)</offset>
+					</hulk>
+					<fat>
+						<offset>(-0.15,0)</offset>
+					</fat>
+					<male>
+						<offset>(0,0.1)</offset>
+					</male>
+				</east>
+				<west>
+					<offset>(0.45,0)</offset>
+					<scale>1.1</scale>
+					<thin>
+						<offset>(0,0.1)</offset>
+					</thin>
+					<hulk>
+						<offset>(0.15,0)</offset>
+					</hulk>
+					<fat>
+						<offset>(0.15,0)</offset>
+					</fat>
+					<male>
+						<offset>(0,0.1)</offset>
+					</male>
+				</west>
+			</wornGraphicData>
+			<abilities>
+				<li>Cinder_HellfireATGM_Launch</li>
+			</abilities>
+		</apparel>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<smeltable>false</smeltable>
+		<burnableByRecipe>false</burnableByRecipe>
+		<verbs>
+			<li>
+				<commandIcon>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMLaunch</commandIcon>
+				<verbClass>Embergarden.Verb_HellfireATGM</verbClass>
+				<hasStandardCommand>false</hasStandardCommand>
+				<defaultProjectile>CinderBullet_Hellfire</defaultProjectile>
+				<minRange>9.9</minRange>
+				<range>34.9</range>
+				<warmupTime>8</warmupTime>
+				<burstShotCount>1</burstShotCount>
+				<soundCast>InfernoCannon_Fire</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>25</muzzleFlashScale>
+				<targetable>true</targetable>
+				<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+				<ai_IsWeapon>true</ai_IsWeapon>
+				<ai_AvoidFriendlyFireRadius>4</ai_AvoidFriendlyFireRadius>
+				<aimingLineMote>CinderMote_HellfireMissile_Aim</aimingLineMote>
+				<aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
+				<aimingTargetMote>CinderMote_HellfireMissile_Charge</aimingTargetMote>
+				<aimingTargetMote>CinderMote_HellfireMissile_Target</aimingTargetMote>
+				<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+					<canTargetBuildings>true</canTargetBuildings>
+					<canTargetPawns>true</canTargetPawns>
+					<neverTargetIncapacitated>true</neverTargetIncapacitated>
+				</targetParams>
+				<requireLineOfSight>true</requireLineOfSight>
+				<beamTargetsGround>true</beamTargetsGround>
+				<forcedMissRadius>0.01</forcedMissRadius>
+				<consumeFuelPerShot>1</consumeFuelPerShot>
+			</li>
+			<li>
+				<verbClass>Verb_LaunchProjectileStaticOneUse</verbClass>
+				<label>deploy turret</label>
+				<defaultProjectile>Cinder_Grenade_HellfireATGM</defaultProjectile>
+				<warmupTime>3</warmupTime>
+				<range>1.5</range>
+				<burstShotCount>1</burstShotCount>
+				<onlyManualCast>true</onlyManualCast>
+				<hasStandardCommand>true</hasStandardCommand>
+				<targetable>true</targetable>
+				<targetParams>
+					<canTargetPawns>false</canTargetPawns>
+					<canTargetBuildings>false</canTargetBuildings>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+				<soundCast>ThrowGrenade</soundCast>
+				<rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+				<canGoWild>false</canGoWild>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CompProperties_ApparelReloadable">
+				<maxCharges>1</maxCharges>
+				<destroyOnEmpty>true</destroyOnEmpty>
+				<hotKey>Misc4</hotKey>
+				<chargeNoun>charge</chargeNoun>
+				<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+			</li>
+			<li Class="CompProperties_Styleable"></li>
+			<li Class="Embergarden.CompProperties_HellfireLauncher">
+				<backblastFleck>Cinder_HellfireBackblastFlame</backblastFleck>
+				<backblastSmokeFleck>Cinder_HellfireBackblastSmoke</backblastSmokeFleck>
+				<emptyDropDef>Cinder_HellfireATGM_EmptyDrop</emptyDropDef>
+				<ejectionDelayTicks>15</ejectionDelayTicks>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseGrenadeProjectile">
+		<defName>Cinder_Grenade_HellfireATGM</defName>
+		<label>Hellfire ATGM</label>
+		<thingClass>Projectile_SpawnsThing</thingClass>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT_MenuIcon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.2</drawSize>
+		</graphicData>
+		<projectile>
+			<explosionRadius>39.9</explosionRadius>
+			<speed>41</speed>
+			<spawnsThingDef>Cinder_Turret_HellfireATGM</spawnsThingDef>
+			<tryAdjacentFreeSpaces>true</tryAdjacentFreeSpaces>
+		</projectile>
 	</ThingDef>
 	
+	
+	
+	<RecipeDef>
+		<defName>Make_Cinder_HellfireATGM</defName>
+		<label>Make Hellfire missiles</label>
+		<description>Make Hellfire missiles.</description>
+		<jobString>Makeing Hellfire missiles.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workAmount>6000</workAmount>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_AmorphousPolymer</li>
+					</thingDefs>
+				</filter>
+				<count>75</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Chemfuel</li>
+					</thingDefs>
+				</filter>
+				<count>80</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Gold</li>
+					</thingDefs>
+				</filter>
+				<count>0.5</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>3</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Cinder_AmorphousPolymer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Cinder_HellfireATGM>1</Cinder_HellfireATGM>
+		</products>
+		<recipeUsers>
+			<li>Cinder_AncientWorkstation</li>
+		</recipeUsers>
+		<researchPrerequisite>Cinder_HellfireMissile</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>8</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<displayPriority>0</displayPriority>
+	</RecipeDef>
+	
+	<RecipeDef>
+		<defName>Reinstall_Cinder_HellfireATGM</defName>
+		<label>Reinstall Hellfire missiles</label>
+		<description>Reinstall Hellfire missiles.</description>
+		<jobString>Reinstalling Hellfire missiles.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workAmount>6000</workAmount>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_AmorphousPolymer</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Chemfuel</li>
+					</thingDefs>
+				</filter>
+				<count>80</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_HellfireATGM_Empty</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Gold</li>
+					</thingDefs>
+				</filter>
+				<count>0.1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Cinder_AmorphousPolymer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Cinder_HellfireATGM>1</Cinder_HellfireATGM>
+		</products>
+		<recipeUsers>
+			<li>Cinder_AncientWorkstation</li>
+		</recipeUsers>
+		<researchPrerequisite>Cinder_HellfireMissile</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>4</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<displayPriority>0</displayPriority>
+	</RecipeDef>
+
+	<ThingDef ParentName="ResourceBase">
+		<defName>Cinder_HellfireATGM_Empty</defName>
+		<label>empty Hellfire launcher</label>
+		<description>An expended Hellfire launcher, discarded after firing.</description>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_east</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.65</drawSize>
+			<onGroundRandomRotateAngle>180</onGroundRandomRotateAngle>
+		</graphicData>
+		<statBases>
+			<Mass>8</Mass>
+			<MarketValue>10</MarketValue>
+			<MaxHitPoints>40</MaxHitPoints>
+		</statBases>
+		<thingCategories>
+			<li>Items</li>
+		</thingCategories>
+		<stackLimit>1</stackLimit>
+		<tickerType>Never</tickerType>
+		<useHitPoints>true</useHitPoints>
+		<rotatable>false</rotatable>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseGrenadeProjectile">
+		<defName>Cinder_HellfireATGM_EmptyDrop</defName>
+		<label>empty Hellfire launcher</label>
+		<thingClass>Embergarden.Projectile_HellfireEmptyDrop</thingClass>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_east</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.65,1.65)</drawSize>
+		</graphicData>
+		<projectile>
+			<speed>10</speed>
+			<arcHeightFactor>1.35</arcHeightFactor>
+			<spawnsThingDef>Cinder_HellfireATGM_Empty</spawnsThingDef>
+			<tryAdjacentFreeSpaces>true</tryAdjacentFreeSpaces>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>Cinder_Turret_HellfireATGM</defName>
+		<label>Hellfire ATGM</label>
+		<description>TODO</description>
+		<thingClass>Building_TurretGun</thingClass>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<uiIconPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT_MenuIcon</uiIconPath>
+		<uiIconScale>1.2</uiIconScale>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT_Base</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<damageData>
+				<rect>(0.2,0.2,0.2,0.2)</rect>
+			</damageData>
+			<shadowData>
+				<volume>(0.5,0.25,0.5)</volume>
+				<offset>(0,0,-0.2)</offset>
+			</shadowData>
+			<drawOffset>(0,0,-0.1)</drawOffset>
+			<drawSize>1.65</drawSize>
+		</graphicData>
+		<altitudeLayer>Building</altitudeLayer>
+		<stealable>false</stealable>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0.7</Flammability>
+			<WorkToBuild>1800</WorkToBuild>
+			<Mass>18</Mass>
+			<Beauty>-20</Beauty>
+			<ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+		</statBases>
+		<hasInteractionCell>True</hasInteractionCell>
+		<interactionCellOffset>(-1,0,0)</interactionCellOffset>
+		<tickerType>Normal</tickerType>
+		<comps>
+			<li Class="CompProperties_Explosive">
+				<compClass>CompExplosivePowered</compClass>
+				<wickTicks>240</wickTicks>
+				<explosiveRadius>3.9</explosiveRadius>
+				<explosiveDamageType>Bomb</explosiveDamageType>
+				<chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+			</li>
+			<li Class="CompProperties_Breakdownable" />
+			<li Class="CompProperties_Stunnable">
+				<affectedDamageDefs>
+					<li>Stun</li>
+					<li>EMP</li>
+				</affectedDamageDefs>
+				<adaptableDamageDefs>
+					<li>EMP</li>
+				</adaptableDamageDefs>
+			</li>
+			<li Class="CompProperties_Refuelable">
+				<fuelLabel>missile shots</fuelLabel>
+				<fuelGizmoLabel>loaded missile</fuelGizmoLabel>
+				<outOfFuelMessage>Cannot fire: Needs missile round.</outOfFuelMessage>
+				<fuelFilter>
+					<thingDefs>
+						<li>Cinder_HellfireATGM</li>
+					</thingDefs>
+				</fuelFilter>
+				<fuelIsMortarBarrel>false</fuelIsMortarBarrel>
+				<fuelCapacity>1</fuelCapacity>				<!-- 25 burst -->
+				<fuelMultiplier>1</fuelMultiplier>				<!-- 1 Barrel=25 ammo -->
+				<initialFuelPercent>1</initialFuelPercent>
+				<showFuelGizmo>true</showFuelGizmo>
+				<minimumFueledThreshold>1</minimumFueledThreshold>
+				<consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+				<initialAllowAutoRefuel>true</initialAllowAutoRefuel>
+				<targetFuelLevelConfigurable>false</targetFuelLevelConfigurable>
+				<initialConfigurableTargetFuelLevel>1</initialConfigurableTargetFuelLevel>
+				<autoRefuelPercent>1</autoRefuelPercent>
+				<fuelIconPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT_MenuIcon</fuelIconPath>
+			</li>
+			<li Class="Embergarden.CompProperties_Transformable">
+				<compClass>Embergarden.Comp_TurretTransformable</compClass>
+				<pawnKind>Cinder_Mech_WalkerHellfireATGM</pawnKind>
+				<idleSeconds>2</idleSeconds>
+				<defaultLabel>Change to walking mode</defaultLabel>
+				<defaultDesc>Order the turret to "stand up" and relocate.</defaultDesc>
+				<icon>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGM_UI</icon>
+			</li>
+			<li Class="CompProperties_Mannable">
+				<manWorkType>Violent</manWorkType>
+				<planetLayerWhitelist>
+					<li>Surface</li>
+				</planetLayerWhitelist>
+			</li>
+		</comps>
+		<passability>PassThroughOnly</passability>
+		<pathCost>50</pathCost>
+		<fillPercent>0.4</fillPercent>
+		<hasTooltip>true</hasTooltip>
+		<costList>
+			<Steel>40</Steel>
+		</costList>
+		<terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+		<building>
+			<combatPower>45</combatPower>			<!-- same as a scavenger -->
+			<ai_combatDangerous>true</ai_combatDangerous>
+			<turretGunDef>Cinder_Gun_HellfireATGM</turretGunDef>
+			<turretBurstWarmupTime>3.5</turretBurstWarmupTime>
+			<turretBurstCooldownTime>2.4</turretBurstCooldownTime>
+			<claimable>false</claimable>
+			<expandHomeArea>false</expandHomeArea>
+			<turretTopDrawSize>1.65</turretTopDrawSize>
+		</building>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+		<designationHotKey>Misc2</designationHotKey>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseWeaponTurret">
+		<defName>Cinder_Gun_HellfireATGM</defName>
+		<label>Hellfire ATGM</label>
+		<description>TODO</description>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<RangedWeapon_Cooldown>4.8</RangedWeapon_Cooldown>
+			<DeteriorationRate>0</DeteriorationRate>
+			<Mass>15</Mass>
+			<Flammability>0</Flammability>
+		</statBases>
+		<verbs>
+			<li>
+				<commandIcon>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMLaunch</commandIcon>
+				<verbClass>Verb_LaunchProjectile</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>CinderBullet_Hellfire</defaultProjectile>
+				<minRange>9.9</minRange>
+				<range>34.9</range>
+				<warmupTime>8</warmupTime>
+				<burstShotCount>1</burstShotCount>
+				<soundCast>InfernoCannon_Fire</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>25</muzzleFlashScale>
+				<targetable>true</targetable>
+				<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+				<ai_IsWeapon>false</ai_IsWeapon>
+				<ai_AvoidFriendlyFireRadius>4</ai_AvoidFriendlyFireRadius>
+				<aimingLineMote>CinderMote_HellfireMissile_Aim</aimingLineMote>
+				<aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
+				<aimingTargetMote>CinderMote_HellfireMissile_Charge</aimingTargetMote>
+				<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+					<canTargetBuildings>true</canTargetBuildings>
+					<canTargetPawns>true</canTargetPawns>
+					<neverTargetIncapacitated>true</neverTargetIncapacitated>
+				</targetParams>
+				<requireLineOfSight>true</requireLineOfSight>
+				<beamTargetsGround>true</beamTargetsGround>
+				<forcedMissRadius>0.01</forcedMissRadius>
+				<consumeFuelPerShot>1</consumeFuelPerShot>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<ThingDef ParentName="Cinder_BaseTurretWalker">
+		<defName>Cinder_Mech_WalkerHellfireATGM</defName>
+		<label>Hellfire ATGM walker</label>
+		<description>TODO</description>
+		<tools>
+			<li>
+				<label>Left tentacle</label>
+				<labelNoLocation>tentacle</labelNoLocation>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>15.0</power>
+				<cooldownTime>2</cooldownTime>
+				<linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+			</li>
+			<li>
+				<label>right tentacle</label>
+				<labelNoLocation>tentacle</labelNoLocation>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>15.0</power>
+				<cooldownTime>2</cooldownTime>
+				<linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+			</li>
+			<li>
+				<label>Front tentacle</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>15.5</power>
+				<cooldownTime>2</cooldownTime>
+				<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+				<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+				<chanceFactor>0.2</chanceFactor>
+			</li>
+		</tools>
+		<race>
+			<intelligence>ToolUser</intelligence>
+			<thinkTreeMain>Cinder_WalkerTurret</thinkTreeMain>
+			<body>Cinder_TurretWalker</body>
+			<baseHealthScale>1.6</baseHealthScale>
+		</race>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMechanoidKind">
+		<defName>Cinder_Mech_WalkerHellfireATGM</defName>
+		<label>Hellfire ATGM walker</label>
+		<race>Cinder_Mech_WalkerHellfireATGM</race>
+		<combatPower>300</combatPower>
+		<maxPerGroup>10</maxPerGroup>
+		<allowInMechClusters>false</allowInMechClusters>
+		<forceNoDeathNotification>true</forceNoDeathNotification>
+		<lifeStages>
+			<li MayRequire="Ludeon.RimWorld.Biotech">
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT</texPath>
+					<shaderType>CutoutComplex</shaderType>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(2.475,2.475)</drawSize>
+					<shadowData>
+						<volume>(1.5,0.35,1.4)</volume>
+					</shadowData>
+					<drawOffset>(0,0,-0.05)</drawOffset>
+				</bodyGraphicData>
+			</li>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Humanlike/Apparel/ATGMBackpack/ATGMT</texPath>
+					<shaderType>CutoutComplex</shaderType>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(2.475,2.475)</drawSize>
+					<shadowData>
+						<volume>(1.5,0.35,1.4)</volume>
+					</shadowData>
+					<drawOffset>(0,0,-0.05)</drawOffset>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<techHediffsChance>1</techHediffsChance>
+		<techHediffsMoney>9999~9999</techHediffsMoney>
+		<abilities>
+			<li>Ability_Transformation_Hellfire</li>
+		</abilities>
+	</PawnKindDef>
+
+	<AbilityDef>
+		<defName>Ability_Transformation_Hellfire</defName>
+		<label>Transformation</label>
+		<description>Transform to a turret.</description>
+		<iconPath>UI/Abilities/Transformation</iconPath>
+		<cooldownTicksRange>600</cooldownTicksRange>
+		<warmupStartSound></warmupStartSound>
+		<warmupEffecter></warmupEffecter>
+		<hostile>false</hostile>
+		<hotKey>Misc4</hotKey>
+		<aiCanUse>true</aiCanUse>
+		<groupAbility>true</groupAbility>
+		<targetRequired>false</targetRequired>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>2</warmupTime>
+			<soundCast></soundCast>
+			<range>25.9</range>
+			<targetable>false</targetable>
+			<violent>false</violent>
+			<targetParams>
+				<canTargetSelf>true</canTargetSelf>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="Embergarden.CompProperties_Transform">
+				<buildingDef>Cinder_Turret_HellfireATGM</buildingDef>
+			</li>
+		</comps>
+	</AbilityDef>
 </Defs>
