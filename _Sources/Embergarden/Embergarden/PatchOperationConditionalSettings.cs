@@ -1,4 +1,4 @@
-﻿using System.Xml;
+using System.Xml;
 using Verse;
 
 namespace Embergarden
@@ -34,9 +34,10 @@ namespace Embergarden
         protected bool GetSetting()
         {
             var fieldInfo = typeof(Setting).GetField(key);
-            if (fieldInfo != null)
+            if (fieldInfo == null)
             {
                 Log.Warning($"Key named {key} is not present in settings.");
+                return false;
             }
             return (bool)fieldInfo.GetValue(CinderMod.settings);
         }
