@@ -183,6 +183,8 @@
       <li>twisted</li>
     </traitAdjectives>
   </WeaponTraitDef>
+
+  
   
   <!-- Magistrate -->
   
@@ -545,6 +547,9 @@
     <description>This weapon fires 20% more shots in a single burst than normal.</description>
     <commonality>1</commonality>
     <weaponCategory>Cinder_BurstFire</weaponCategory>
+	<exclusionTags>
+      <li>EXtMag</li>
+    </exclusionTags>
     <burstShotCountMultiplier>1.2</burstShotCountMultiplier>
     <statOffsets>
       <MarketValue>60</MarketValue>
@@ -690,6 +695,105 @@
     <traitAdjectives>
       <li>heavy-duty</li>
       <li>high-powered</li>
+    </traitAdjectives>
+  </WeaponTraitDef>
+  
+    
+  <!-- AAMR -->
+  
+  <WeaponTraitDef ParentName="CinderWeaponTraitBase">
+    <defName>Cinder_AssaultGun</defName>
+    <label>assault gun</label>
+    <description>This weapon is equipped with an anti armor kit called the "Assault Gun", which includes a replacement ultra large caliber barrel and replaces the automatic mechanism with a bolt action, greatly improving the weapon's damage and armor piercing ability, but it can no longer fire automatically
+Launch 23mm, 20mm or 14.5mm bullets, depending on the batch.</description>
+    <commonality>2.5</commonality>
+	<exclusionTags>
+      <li>Receiver</li>
+	  <li>AmmoType</li>
+      <li>EXtMag</li>
+    </exclusionTags>
+    <weaponCategory>Cinder_AAMR</weaponCategory>
+	<burstShotSpeedMultiplier>0.5</burstShotSpeedMultiplier>
+	<burstShotCountMultiplier>0.5</burstShotCountMultiplier>
+    <statOffsets>
+      <MarketValue>80</MarketValue>
+      <RangedWeapon_ArmorPenetrationMultiplier>0.8</RangedWeapon_ArmorPenetrationMultiplier>
+	  <RangedWeapon_DamageMultiplier>2.5</RangedWeapon_DamageMultiplier>
+	  <RangedWeapon_WarmupMultiplier>0.5</RangedWeapon_WarmupMultiplier>
+    </statOffsets>
+	<statFactors>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+      <AccuracyShort>0.95</AccuracyShort>
+    </statFactors>
+    <traitAdjectives>
+      <li>extra</li>
+      <li>extra-large</li>
+    </traitAdjectives>
+  </WeaponTraitDef>
+  
+  <WeaponTraitDef ParentName="CinderWeaponTraitBase">
+    <defName>Cinder_LeviathanButcher</defName>
+    <label>leviathan butcher</label>
+    <description>This weapon is equipped with an anti monster kit called the 'Leviathan Butcher', which fires large caliber air pointed bullets with huge damage, but sacrifices armor piercing and automatic shooting capabilities.</description>
+    <commonality>2.5</commonality>
+	<exclusionTags>
+      <li>Receiver</li>
+	  <li>AmmoType</li>
+	   <li>EXtMag</li>
+    </exclusionTags>
+    <weaponCategory>Cinder_AAMR</weaponCategory>
+	<burstShotSpeedMultiplier>0.5</burstShotSpeedMultiplier>
+	<burstShotCountMultiplier>0.5</burstShotCountMultiplier>
+    <statOffsets>
+      <MarketValue>80</MarketValue>
+      <RangedWeapon_ArmorPenetrationMultiplier>-0.95</RangedWeapon_ArmorPenetrationMultiplier>
+	  <RangedWeapon_DamageMultiplier>2.8</RangedWeapon_DamageMultiplier>
+    </statOffsets>
+	<statFactors>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+      <AccuracyShort>0.95</AccuracyShort>
+    </statFactors>
+	 <extraDamages>
+      <li>
+        <def>Cinder_ExtraBullet</def>
+        <amount>10</amount>
+      </li>
+    </extraDamages>
+    <traitAdjectives>
+      <li>the butcher's</li>
+      <li>the slayer's</li>
+    </traitAdjectives>
+  </WeaponTraitDef>
+  
+  <WeaponTraitDef ParentName="CinderWeaponTraitBase">
+    <defName>Cinder_BatteringRam</defName>
+    <label>battering ram</label>
+    <description>This weapon is equipped with a modified set of "breaking hammer", which fires special adhesive explosive large caliber bullets for rapid dismantling of equipment, at the cost of significantly reducing direct hit damage and firing rate</description>
+    <commonality>2</commonality>
+	<exclusionTags>
+      <li>Receiver</li>
+	  <li>AmmoType</li>
+	   <li>EXtMag</li>
+    </exclusionTags>
+    <weaponCategory>Cinder_AAMR</weaponCategory>
+	<burstShotSpeedMultiplier>0.3</burstShotSpeedMultiplier>
+    <statOffsets>
+      <MarketValue>80</MarketValue>
+	  <RangedWeapon_DamageMultiplier>-0.8</RangedWeapon_DamageMultiplier>
+    </statOffsets>
+	<statFactors>
+      <RangedWeapon_Cooldown>0.8</RangedWeapon_Cooldown>
+      <AccuracyShort>0.95</AccuracyShort>
+    </statFactors>
+	<extraDamages>
+      <li>
+        <def>Demolish</def>
+        <amount>20</amount>
+      </li>
+    </extraDamages>
+    <traitAdjectives>
+      <li>destructive</li>
+      <li>Demolished</li>
     </traitAdjectives>
   </WeaponTraitDef>
 

@@ -7,7 +7,7 @@
   <!-- EN: fume greatsword -->
   <Cinder_FumeGreatsword.label>漫烟大剑</Cinder_FumeGreatsword.label>
   <!-- EN: A comprehensive weapon platform designed for combat in space environments. It utilizes specialized caseless ammunition and features a rudimentary targeting system within the weapon body, driven by amorphous polymer, which automatically aligns the weapon with targets. Tentacles near the muzzle can activate to transform the entire weapon into a large sword for use. -->
-  <Cinder_FumeGreatsword.description>一种用于太空环境作战的综合性武器平台。使用特殊的无壳弹，在枪身内部有一个由无定形聚合物驱动的简易瞄准装置，会自动将武器指向目标。枪口处的触手可以激活以将整把枪变成大剑使用。</Cinder_FumeGreatsword.description>
+  <Cinder_FumeGreatsword.description>一种用于太空环境作战的综合性武器平台。使用特殊的无壳弹，在枪身内部有一个由无定形聚合物驱动的简易瞄准装置，会自动将武器指向目标。枪口处的触手可以激活以将整把枪变成大剑使用。提灯舰队计划用它取代衔尾蛇步枪的位置，作为卡宾枪使用。</Cinder_FumeGreatsword.description>
   <!-- EN: greatsword -->
   <Cinder_FumeGreatsword.comps.CompUniqueWeapon.namerLabels.0>巨剑</Cinder_FumeGreatsword.comps.CompUniqueWeapon.namerLabels.0>
   <!-- EN: fume -->

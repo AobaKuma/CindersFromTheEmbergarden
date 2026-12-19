@@ -257,7 +257,7 @@
       <texPath>Things/Weapons/Flint50/Flint50A</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			 <shaderType>CutoutComplex</shaderType>
-	 <drawSize>1.24</drawSize>
+	 <drawSize>1.43</drawSize>
     </graphicData>
 	<uiIconPath>Things/Weapons/Flint50/Flint50UI</uiIconPath>
 	 
@@ -269,7 +269,7 @@
       <texPath>Things/Weapons/Flint50/Flint50B</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			 <shaderType>CutoutComplex</shaderType>
-	 <drawSize>1.24</drawSize>
+	 <drawSize>1.43</drawSize>
     </graphicData>
 	<uiIconPath>Things/Weapons/Flint50/Flint50UI</uiIconPath>
 	 
@@ -281,7 +281,7 @@
       <texPath>Things/Weapons/Flint50/Flint50C</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			 <shaderType>CutoutComplex</shaderType>
-	 <drawSize>1.24</drawSize>
+	 <drawSize>1.43</drawSize>
     </graphicData>
 	<uiIconPath>Things/Weapons/Flint50/Flint50UI</uiIconPath>
 	 
@@ -293,7 +293,30 @@
       <texPath>Things/Weapons/Flint50/Flint50D</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			 <shaderType>CutoutComplex</shaderType>
-	 <drawSize>1.24</drawSize>
+	 <drawSize>1.43</drawSize>
+    </graphicData>
+	<uiIconPath>Things/Weapons/Flint50/Flint50UI</uiIconPath>
+	 
+  </ThingStyleDef>
+  
+   <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
+    <defName>CinderStyle_Flint50E</defName>
+    <graphicData>
+      <texPath>Things/Weapons/Flint50/Flint50E</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			 <shaderType>CutoutComplex</shaderType>
+	 <drawSize>1.43</drawSize>
+    </graphicData>
+	<uiIconPath>Things/Weapons/Flint50/Flint50UI</uiIconPath>	
+	  </ThingStyleDef>
+	
+	 <ThingStyleDef ParentName="CinderStyle_RotateWeapons">
+    <defName>CinderStyle_Flint50F</defName>
+    <graphicData>
+      <texPath>Things/Weapons/Flint50/Flint50F</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			 <shaderType>CutoutComplex</shaderType>
+	 <drawSize>1.43</drawSize>
     </graphicData>
 	<uiIconPath>Things/Weapons/Flint50/Flint50UI</uiIconPath>
 	 

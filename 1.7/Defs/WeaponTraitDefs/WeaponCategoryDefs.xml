@@ -56,4 +56,8 @@
   <WeaponCategoryDef>
     <defName>Cinder_Spell</defName>
   </WeaponCategoryDef>
+  
+  <WeaponCategoryDef>
+    <defName>Cinder_AAMR</defName>
+  </WeaponCategoryDef>
 </Defs>

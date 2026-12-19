@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
   <!-- EN: pyroblast -->
@@ -18,5 +18,32 @@
   <Cinder_Radiance.traitAdjectives.0>光耀</Cinder_Radiance.traitAdjectives.0>
   <!-- EN: bright -->
   <Cinder_Radiance.traitAdjectives.1>明亮</Cinder_Radiance.traitAdjectives.1>
-  
+
+  <!-- EN: assault gun -->
+  <Cinder_AssaultGun.label>突击炮</Cinder_AssaultGun.label>
+  <!-- EN: This weapon is equipped with an anti armor kit called the "Assault Gun", which includes a replacement ultra large caliber barrel and replaces the automatic mechanism with a bolt action, greatly improving the weapon's damage and armor piercing ability, but it can no longer fire automatically Launch 23mm, 20mm or 14.5mm bullets, depending on the batch. -->
+  <Cinder_AssaultGun.description>这把武器配备了名为“突击炮”的反装甲套件，包含替换用的超大口径枪管，并把自动机构改成栓动式，大幅提升武器的伤害和穿甲能力，但无法再自动射击。根据批次不同，可发射23mm、20mm或14.5mm子弹。</Cinder_AssaultGun.description>
+  <!-- EN: extra -->
+  <Cinder_AssaultGun.traitAdjectives.0>特大</Cinder_AssaultGun.traitAdjectives.0>
+  <!-- EN: extra-large -->
+  <Cinder_AssaultGun.traitAdjectives.1>巨大</Cinder_AssaultGun.traitAdjectives.1>
+
+  <!-- EN: leviathan butcher -->
+  <Cinder_LeviathanButcher.label>海怪屠夫</Cinder_LeviathanButcher.label>
+  <!-- EN: This weapon is equipped with an anti monster kit called the 'Leviathan Butcher', which fires large caliber air pointed bullets with huge damage, but sacrifices armor piercing and automatic shooting capabilities. -->
+  <Cinder_LeviathanButcher.description>这把武器配备了名为“海怪屠夫”的反怪物套件，可发射大口径尖头弹，威力巨大，但牺牲了穿甲能力和自动射击能力。</Cinder_LeviathanButcher.description>
+  <!-- EN: the butcher's -->
+  <Cinder_LeviathanButcher.traitAdjectives.0>屠夫的</Cinder_LeviathanButcher.traitAdjectives.0>
+  <!-- EN: the slayer's -->
+  <Cinder_LeviathanButcher.traitAdjectives.1>屠戮者的</Cinder_LeviathanButcher.traitAdjectives.1>
+
+  <!-- EN: battering ram -->
+  <Cinder_BatteringRam.label>破城槌</Cinder_BatteringRam.label>
+  <!-- EN: This weapon is equipped with a modified set of "breaking hammer", which fires special adhesive explosive large caliber bullets for rapid dismantling of equipment, at the cost of significantly reducing direct hit damage and firing rate -->
+  <Cinder_BatteringRam.description>这把武器配备了一套改装的“破城槌”，可发射特殊的黏性爆炸大口径子弹，用于快速拆解建筑，但代价是显著降低直击伤害和射速。</Cinder_BatteringRam.description>
+  <!-- EN: destructive -->
+  <Cinder_BatteringRam.traitAdjectives.0>破坏性</Cinder_BatteringRam.traitAdjectives.0>
+  <!-- EN: Demolished -->
+  <Cinder_BatteringRam.traitAdjectives.1>被毁的</Cinder_BatteringRam.traitAdjectives.1>
+
 </LanguageData>
