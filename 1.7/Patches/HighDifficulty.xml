@@ -604,13 +604,7 @@
 					</value>
 				</li>
 				
-			<!-- 爆裂魔杖霰弹齐射原版平衡冷却 -->
-				<li Class="PatchOperationReplace">
-					<xpath>Defs/AbilityDef[defName="Cinder_2A72A_CanisterShot"]/cooldownTicksRange</xpath>
-					<value>
-						<cooldownTicksRange>12000</cooldownTicksRange>
-					</value>
-				</li>
+
 				
 			<!-- 地狱火反坦克导弹高难度成本调整 -->
 				<li Class="PatchOperationReplace">

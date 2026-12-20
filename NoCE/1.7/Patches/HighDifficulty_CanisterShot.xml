@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 爆裂魔杖霰弹齐射原版平衡冷却；CE 环境下由 LoadFolders 整体排除，不启用 CE 时仍受 Nerf 设置控制。 -->
+	<Operation Class="Embergarden.PatchOperationConditionalSettings">
+		<key>Nerf</key>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/AbilityDef[defName="Cinder_2A72A_CanisterShot"]/cooldownTicksRange</xpath>
+					<value>
+						<cooldownTicksRange>12000</cooldownTicksRange>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

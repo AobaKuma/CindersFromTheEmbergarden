@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 
 <loadFolders>
 	<v1.5>
@@ -18,6 +18,8 @@
 	<v1.6>
 		<li>/</li>
 		<li>1.6</li>
+		<!-- The CanisterShot balance patch is incompatible with Combat Extended; load it only when CE is absent. -->
+		<li IfModNotActive="CETeam.CombatExtended,CETeam.CombatExtended_steam">NoCE/1.6</li>
 		<li IfModActive="Ludeon.RimWorld.Royalty">1.6/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Biotech">1.6/Biotech</li>
 		<li IfModActive="IssacZhuang.PLA.Armory">1.6/CE/PLA</li>
@@ -37,6 +39,8 @@
 	<v1.7>
 		<li>/</li>
 		<li>1.7</li>
+		<!-- The CanisterShot balance patch is incompatible with Combat Extended; load it only when CE is absent. -->
+		<li IfModNotActive="CETeam.CombatExtended,CETeam.CombatExtended_steam">NoCE/1.7</li>
 		<li IfModActive="Ludeon.RimWorld.Royalty">1.7/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Biotech">1.7/Biotech</li>
 		<li IfModActive="IssacZhuang.PLA.Armory">1.7/CE/PLA</li>
