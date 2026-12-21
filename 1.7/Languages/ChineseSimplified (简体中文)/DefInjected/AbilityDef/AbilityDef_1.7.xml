@@ -29,7 +29,7 @@
   <!-- EN: Demolition bombing -->
   <Cinder_DemolitionBombing.label>破拆炸弹</Cinder_DemolitionBombing.label>
   <!-- EN: Launch a rolling demolition bomb that travels along the ground and detonates 1 second after stopping, dealing massive demolish and erosion damage. -->
-  <Cinder_DemolitionBombing.description>发射一枚沿地面滚动前进的破拆炸弹，抵达目标或遇阻停止1秒后引爆，造成大范围巨额破拆与侵蚀伤害。</Cinder_DemolitionBombing.description>
+  <Cinder_DemolitionBombing.description>发射一枚沿地面滚动前进的16kg装药破拆炸弹，抵达目标或遇阻停止2秒后引爆，造成大范围巨额破拆与侵蚀伤害。</Cinder_DemolitionBombing.description>
   
   <!-- EN: Super-heavy jump -->
   <Cinder_SuperHeavyJump.label>超重型跳跃</Cinder_SuperHeavyJump.label>

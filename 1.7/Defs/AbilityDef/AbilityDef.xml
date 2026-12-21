@@ -642,7 +642,7 @@
 			<li Class="Embergarden.CompProperties_AbilityRocketBarrage">
 				<projectileDef>CinderProj_ArmorPiercingRocket</projectileDef>
 				<rocketCount>12</rocketCount>
-				<scatterRadius>7.5</scatterRadius>
+				<scatterRadius>6</scatterRadius>
 				<ticksBetweenRockets>4</ticksBetweenRockets>
 				<soundPerRocket>RocketswarmLauncher_Fire</soundPerRocket>
 				<launchOffsetsSouth>
@@ -704,7 +704,7 @@
 			<li Class="Embergarden.CompProperties_AbilityRocketBarrage">
 				<projectileDef>CinderProj_IncendiaryRocket</projectileDef>
 				<rocketCount>16</rocketCount>
-				<scatterRadius>10</scatterRadius>
+				<scatterRadius>8</scatterRadius>
 				<ticksBetweenRockets>4</ticksBetweenRockets>
 				<soundPerRocket>RocketswarmLauncher_Fire</soundPerRocket>
 				<launchOffsetsSouth>
@@ -734,7 +734,7 @@
 	<AbilityDef>
 		<defName>Cinder_DemolitionBombing</defName>
 		<label>Demolition bombing</label>
-		<description>Launch a rolling demolition bomb that travels along the ground and detonates 1 second after stopping, dealing massive demolish and erosion damage.</description>
+		<description>Launch a rolling demolition bomb that travels along the ground and detonates 2 second after stopping, dealing massive demolish and erosion damage.</description>
 		<canUseAoeToGetTargets>false</canUseAoeToGetTargets>
 		<iconPath>UI/Abilities/DemolitionBombing</iconPath>
 		<charges>2</charges>
@@ -918,8 +918,8 @@
 			<damageDef>Cinder_DemolishBomb</damageDef>
 			<damageAmountBase>800</damageAmountBase>
 			<armorPenetrationBase>1.0</armorPenetrationBase>
-			<explosionRadius>4</explosionRadius>
-			<explosionDelay>60</explosionDelay>
+			<explosionRadius>3.5</explosionRadius>
+			<explosionDelay>120</explosionDelay>
 			<speed>7.17</speed>
 			<arcHeightFactor>0</arcHeightFactor>
 			<soundExplode>Explosion_GiantBomb</soundExplode>
@@ -928,7 +928,7 @@
 		<modExtensions>
 			<li Class="Embergarden.DefModExtension_RollingBomb">
 				<spinDegreesPerCell>131.5</spinDegreesPerCell>
-				<secondaryExplosionRadius>4</secondaryExplosionRadius>
+				<secondaryExplosionRadius>3.5</secondaryExplosionRadius>
 				<secondaryDamageDef>Cinder_BombB_FullRadius</secondaryDamageDef>
 				<secondaryDamageAmount>400</secondaryDamageAmount>
 				<secondaryArmorPenetration>1.5</secondaryArmorPenetration>
