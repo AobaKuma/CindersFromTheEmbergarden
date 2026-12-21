@@ -633,7 +633,7 @@
 			<beamTargetsGround>true</beamTargetsGround>
 			<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
 			<targetParams>
-				<canTargetPawns>true</canTargetPawns>
+				<canTargetPawns>false</canTargetPawns>
 				<canTargetLocations>true</canTargetLocations>
 				<canTargetBuildings>true</canTargetBuildings>
 			</targetParams>
@@ -695,7 +695,7 @@
 			<beamTargetsGround>true</beamTargetsGround>
 			<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
 			<targetParams>
-				<canTargetPawns>true</canTargetPawns>
+				<canTargetPawns>false</canTargetPawns>
 				<canTargetLocations>true</canTargetLocations>
 				<canTargetBuildings>true</canTargetBuildings>
 			</targetParams>
@@ -735,6 +735,7 @@
 		<defName>Cinder_DemolitionBombing</defName>
 		<label>Demolition bombing</label>
 		<description>Launch a rolling demolition bomb that travels along the ground and detonates 1 second after stopping, dealing massive demolish and erosion damage.</description>
+		<canUseAoeToGetTargets>false</canUseAoeToGetTargets>
 		<iconPath>UI/Abilities/DemolitionBombing</iconPath>
 		<charges>2</charges>
 		<cooldownPerCharge>true</cooldownPerCharge>
