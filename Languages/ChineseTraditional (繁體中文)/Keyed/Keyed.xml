@@ -11,6 +11,9 @@
   <Cinder_NerfLabel>原版平衡模式</Cinder_NerfLabel>
   
   <Cinder_NerfDesc>完全平衡了所有數值與機制，你可以享受類原版環境的對抗體驗（不再有高難度與高回報，需要重啟遊戲）</Cinder_NerfDesc>
+
+  <Cinder_DamageScaleLabel>武器與技能傷害</Cinder_DamageScaleLabel>
+  <Cinder_DamageScaleDesc>調整本模組所有武器與技能的傷害倍率（50%～100%，預設80%）。\n此選項不影響 Combat Extended（CE）環境。</Cinder_DamageScaleDesc>
   
   <!-- EN: People with amorphous regeneration ability are required to use it -->
   <Cinder_NeedResurrectOrRegen>需要具有無定形再生能力的人使用</Cinder_NeedResurrectOrRegen>

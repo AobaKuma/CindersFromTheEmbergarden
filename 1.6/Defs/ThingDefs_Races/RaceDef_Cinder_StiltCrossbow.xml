@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="Cinder_BaseMechaWalker" Name="Cinder_BaseStiltCrossbow">
+    <defName>Cinder_Mech_StiltCrossbow</defName>
+	<thingClass>Pawn</thingClass>
+    <label>Stilt crossbow</label>
+    <description>A towering ultra-heavy walker built on long stilt-like legs, mounting a twin 2A42A autocannon and a 40mm shotgun pod. It supports friendly forces with rocket barrages, demolition bombing and crushing jumps, dominating the battlefield from a distance.\n\nIts design can be traced back to before the Europa conflict, as an application of the amorphous polymer muscle drive system developed by the Eurasian Community Agreement. It abandoned carrying a long barreled main gun and its weight was used in armored systems, making it extremely dangerous in urban warfare.</description>
+    <statBases>
+      <MoveSpeed>4</MoveSpeed>
+      <ArmorRating_Sharp>1.6</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.9</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.5</ArmorRating_Heat>
+      <StaggerDurationFactor>0</StaggerDurationFactor>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+      <BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">12</BandwidthCost>
+      <WastepacksPerRecharge MayRequire="Ludeon.Rimworld.Biotech">8</WastepacksPerRecharge>
+    </statBases>
+    <damageMultipliers Inherit="false">
+      <li>
+        <damageDef>EMP</damageDef>
+        <multiplier>0.40</multiplier>
+      </li>
+	  <li>
+				<damageDef>Arrow</damageDef>
+				<multiplier>0.20</multiplier>
+			</li>
+			<li>
+				<damageDef>Cut</damageDef>
+				<multiplier>0.70</multiplier>
+			</li>
+			<li>
+				<damageDef>Bomb</damageDef>
+				<multiplier>0.75</multiplier>
+			</li>
+			<li>
+				<damageDef>Stab</damageDef>
+				<multiplier>0.70</multiplier>
+			</li>
+			<li>
+				<damageDef>Poke</damageDef>
+				<multiplier>0.70</multiplier>
+			</li>
+			<li>
+				<damageDef>Bite</damageDef>
+				<multiplier>0.1</multiplier>
+			</li>
+			<li>
+				<damageDef>ArrowHighVelocity</damageDef>
+				<multiplier>0.2</multiplier>
+			</li>
+			<li>
+				<damageDef>RangedStab</damageDef>
+				<multiplier>0.2</multiplier>
+			</li>
+			<li>
+				<damageDef>Stun</damageDef>
+				<multiplier>0</multiplier>
+			</li>
+			<li>
+				<damageDef>Cinder_BombB</damageDef>
+				<multiplier>0.75</multiplier>
+			</li>
+    </damageMultipliers>
+    <race>
+      <mechFixedSkillLevel>12</mechFixedSkillLevel>
+	  <thinkTreeMain>Mechanoid</thinkTreeMain>
+      <body>Cinder_StiltCrossbow</body>
+      <baseBodySize>6</baseBodySize>
+      <baseHealthScale>8</baseHealthScale>
+      <mechWeightClass>UltraHeavy</mechWeightClass>
+      <detritusLeavings>
+        <li>
+          <def>Cinder_ChunkSlag</def>
+          <texOverrideIndex>7</texOverrideIndex>
+          <spawnChance>0.4</spawnChance>
+        </li>
+        <li>
+          <def>Cinder_ChunkSlag</def>
+          <texOverrideIndex>4</texOverrideIndex>
+          <spawnChance>0.4</spawnChance>
+        </li>
+      </detritusLeavings>
+    </race>
+    <comps>
+      <li Class="Embergarden.CompProperties_AddHediff">
+        <hediffDefs>
+          <li>Cinder_Regen</li>
+          <li>Cinder_Crush</li>
+		  <li>Cinder_RegeneratedArmorPlate</li>
+        </hediffDefs>
+        <unlockedHediffs>
+          <li>Cinder_Regen</li>
+        </unlockedHediffs>
+      </li>
+      <li Class="Embergarden.CompProperties_VehicleWeapon">
+        <defaultWeapon>Cinder_MechGun_Twin2A42A</defaultWeapon>
+        <drawData>
+          <dataEast>
+            <offset>(-0.26,0,2.29)</offset>
+            <layer>15</layer>
+          </dataEast>
+          <dataWest>
+            <offset>(0.26,0,2.29)</offset>
+            <layer>15</layer>
+          </dataWest>
+          <dataSouth>
+            <offset>(0,0,2.15)</offset>
+            <layer>15</layer>
+          </dataSouth>
+          <dataNorth>
+            <offset>(0,0,1.95)</offset>
+            <layer>15</layer>
+          </dataNorth>
+        </drawData>
+        <muzzleOffset>2.38</muzzleOffset>
+        <dualBarrelSpacing>0.28</dualBarrelSpacing>
+        <turretRotationFollowPawn>true</turretRotationFollowPawn>
+        <rotationSmoothTime>0.12</rotationSmoothTime>
+      </li>
+      <li Class="Embergarden.CompProperties_MultipleTurretGun">
+        <subTurrets>
+          <li>
+            <ID>40mm shotgun pod</ID>
+            <turret>Cinder_Mounted_40mmShotgunPod</turret>
+            <autoAttack>true</autoAttack>
+            <warmingTime>0.5</warmingTime>
+            <angleOffset>-90</angleOffset>
+            <renderNodeProperties>
+              <li>
+                <nodeClass>Embergarden.PawnRenderNode_SubTurretGun</nodeClass>
+                <workerClass>Embergarden.PawnRenderNodeWorker_SubTurretGun</workerClass>
+                <parentTagDef>Body</parentTagDef>
+                <drawSize>1.20</drawSize>
+                <baseLayer>20</baseLayer>
+                <pawnType>Any</pawnType>
+                <drawData>
+                  <dataEast>
+                    <offset>(-0.80,0,1.50)</offset>
+                  </dataEast>
+                  <dataWest>
+                    <offset>(0.80,0,1.50)</offset>
+                    <rotationOffset>180</rotationOffset>
+                  </dataWest>
+                  <dataSouth>
+                    <offset>(-0.99,0,2.72)</offset>
+                    <rotationOffset>0</rotationOffset>
+                  </dataSouth>
+                  <dataNorth>
+                    <offset>(0.99,0,1.40)</offset>
+                    <rotationOffset>0</rotationOffset>
+                  </dataNorth>
+                </drawData>
+              </li>
+            </renderNodeProperties>
+          </li>
+        </subTurrets>
+       </li>
+    </comps>
+    <modExtensions>
+      <li Class="Embergarden.DefModExtension_MeleeConeAOE">
+        <HalfAngel>60</HalfAngel>
+        <radius>2.5</radius>
+        <damageDef>Bomb</damageDef>
+        <damageAmount>20</damageAmount>
+        <armorPenetration>0.5</armorPenetration>
+        <stunTicks>60</stunTicks>
+        <knockbackDistance>2</knockbackDistance>
+        <knockbackDistanceMax>3</knockbackDistanceMax>
+        <screenShakeFactor>0</screenShakeFactor>
+        <doSoundEffects>false</doSoundEffects>
+      </li>
+      <li Class="Embergarden.DefModExtension_SelectionBracket">
+        <!-- 0=自动计算 -->
+        <visualSize>0</visualSize>
+        <visualOffsetZ>0</visualOffsetZ>
+        <size>(3.8, 5.5)</size>
+        <sizeEastWest>(3.9, 5.8)</sizeEastWest>
+        <offsetNorth>(0, 1.90)</offsetNorth>
+        <offsetSouth>(0, 2)</offsetSouth>
+        <offsetEast>(-0.10, 1.80)</offsetEast>
+        <bracketScale>1.35</bracketScale>
+      </li>
+    </modExtensions>
+    <tools Inherit="False">
+      <li>
+        <label>crash</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>55</power>
+        <cooldownTime>2.5</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.08</chanceFactor>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>20</amount>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+      <li>
+        <label>Left tentacle</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>24</power>
+        <cooldownTime>4</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        <chanceFactor>0.2</chanceFactor>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>15</amount>
+            </li>
+            <li>
+              <def>Cider_CutB</def>
+              <amount>5</amount>
+              <chance>1</chance>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+      <li>
+        <label>Right tentacle</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>24</power>
+        <cooldownTime>4</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        <chanceFactor>0.2</chanceFactor>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>15</amount>
+            </li>
+            <li>
+              <def>Cider_CutB</def>
+              <amount>5</amount>
+              <chance>1</chance>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+    </tools>
+    <butcherProducts>
+      <Steel>200</Steel>
+      <Cinder_ChunkSlag>10</Cinder_ChunkSlag>
+    </butcherProducts>
+    <killedLeavingsPlayerHostile>
+      <Cinder_AmorphousNeuralSpine>1</Cinder_AmorphousNeuralSpine>
+    </killedLeavingsPlayerHostile>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+  </ThingDef>
+  
+  
+  <PawnKindDef ParentName="BaseMechanoidKind">
+    <defName>Cinder_Mech_StiltCrossbow</defName>
+    <label>Stilt crossbow</label>
+    <allowInMechClusters>false</allowInMechClusters>
+    <race>Cinder_Mech_StiltCrossbow</race>
+    <isFighter>true</isFighter>
+    <combatPower>2200</combatPower>                                               <!--威脅點數-->
+    <maxPerGroup>1</maxPerGroup>                                                 <!--單個集群內的數量-->
+    <isBoss>true</isBoss>
+    <lifeStages>                                                                 <!--身體圖片-->
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mech/StiltCrossbow</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>7.7</drawSize>
+          <shadowData>
+            <volume>(1.25,1,1.25)</volume>
+            <offset>(0,0,-0.5)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Biotech">
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mech/StiltCrossbow</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>7.7</drawSize>
+          <shadowData>
+            <volume>(1.25,1,1.25)</volume>
+            <offset>(0,0,-0.5)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponMoney>9999~9999</weaponMoney>
+    <weaponTags>
+      <li>Cinder_MechGun_Twin2A42A</li>
+    </weaponTags>
+    <techHediffsChance>1</techHediffsChance>
+    <techHediffsMoney>9999~9999</techHediffsMoney>
+    <abilities>
+      <li>Cinder_ArmorPiercingRocketBarrage</li>
+      <li>Cinder_IncendiaryRocketBarrage</li>
+      <li>Cinder_DemolitionBombing</li>
+      <li>Cinder_SuperHeavyJump</li>
+    </abilities>
+	
+	<startingHediffs>
+			<li>
+				<def>Cinder_PolymerActivation</def>
+				<chance>1</chance>
+			</li>
+			<li>
+				<def>Cinder_IntrinsicPropertiesOfPolymers</def>
+				<chance>1</chance>
+			</li>
+		</startingHediffs>
+  </PawnKindDef>
+  
+ 
+</Defs>

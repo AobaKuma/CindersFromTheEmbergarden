@@ -7,6 +7,9 @@
   
   <Cinder_NerfLabel>Vanilla style rebalance</Cinder_NerfLabel>
   <Cinder_NerfDesc>Completely balancing all values and mechanisms, you can enjoy a competitive experience similar to the original environment (no longer high difficulty and high reward)</Cinder_NerfDesc>
+  <!-- EN: Adjusts the damage of all weapons and abilities from this mod between 50% and 100%. The default is 80%.\nThis option does not affect Combat Extended (CE) environments. -->
+  <Cinder_DamageScaleLabel>Weapon/ability damage</Cinder_DamageScaleLabel>
+  <Cinder_DamageScaleDesc>Adjusts the damage of all weapons and abilities from this mod between 50% and 100%. The default is 80%.\nThis option does not affect Combat Extended (CE) environments.</Cinder_DamageScaleDesc>
   
   <Cinder_NeedResurrectOrRegen>People with amorphous regeneration ability are required to use it</Cinder_NeedResurrectOrRegen>
   <Cinder_AllAbilityGained>Already acquired all abilities</Cinder_AllAbilityGained>

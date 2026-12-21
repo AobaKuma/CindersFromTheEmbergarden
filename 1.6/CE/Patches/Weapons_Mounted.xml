@@ -120,4 +120,49 @@
 			<aimedBurstShotCount>6</aimedBurstShotCount>
 		</FireModes>
 	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="CinderBullet_40mmShotgunPod"]</xpath>
+		<value>
+			<thingClass>CombatExtended.BulletCE</thingClass>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="CinderBullet_40mmShotgunPod"]/projectile</xpath>
+		<value>
+			<projectile Class="CombatExtended.ProjectilePropertiesCE">
+				<damageDef>Bullet</damageDef>
+				<speed>95</speed>
+				<damageAmountBase>14</damageAmountBase>
+				<pelletCount>16</pelletCount>
+				<armorPenetrationSharp>11.5</armorPenetrationSharp>
+				<armorPenetrationBlunt>18.5</armorPenetrationBlunt>
+				<spreadMult>7.5</spreadMult>
+				<suppressionFactor>1.5</suppressionFactor>
+			</projectile>
+		</value>
+	</Operation>
+
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+		<defName>Cinder_Mounted_40mmShotgunPod</defName>
+		<statBases>
+			<RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
+			<ShotSpread>0.14</ShotSpread>
+			<SwayFactor>1.31</SwayFactor>
+			<Bulk>12.0</Bulk>
+			<SightsEfficiency>1</SightsEfficiency>
+		</statBases>
+		<Properties>
+			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+			<defaultProjectile>CinderBullet_40mmShotgunPod</defaultProjectile>
+			<warmupTime>0</warmupTime>
+			<defaultCooldownTime>1.25</defaultCooldownTime>
+			<range>16</range>
+			<burstShotCount>1</burstShotCount>
+			<soundCast>Shot_Shotgun</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>9</muzzleFlashScale>
+		</Properties>
+	</Operation>
 </Patch>

@@ -186,4 +186,41 @@
 			</operations>
 		</match>
 	</Operation>
+
+	<!-- ========== Twin 2A42A autocannon ========== -->
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+		<defName>Cinder_MechGun_Twin2A42A</defName>
+		<statBases>
+			<Mass>120</Mass>
+			<Bulk>45</Bulk>
+			<RangedWeapon_Cooldown>0.72</RangedWeapon_Cooldown>
+			<SightsEfficiency>1.0</SightsEfficiency>
+			<ShotSpread>0.09</ShotSpread>
+			<SwayFactor>1.43</SwayFactor>
+		</statBases>
+		<Properties>
+			<recoilAmount>1.35</recoilAmount>
+			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+			<hasStandardCommand>true</hasStandardCommand>
+			<defaultProjectile>Bullet_30x165mm_AP</defaultProjectile>
+			<warmupTime>1.65</warmupTime>
+			<range>65</range>
+			<burstShotCount>5</burstShotCount>
+			<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+			<soundCast>Cinder_Shot_2A72A</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>14</muzzleFlashScale>
+			<recoilPattern>Mounted</recoilPattern>
+		</Properties>
+		<AmmoUser>
+			<magazineSize>40</magazineSize>
+			<reloadTime>7.8</reloadTime>
+			<ammoSet>AmmoSet_30x165mm</ammoSet>
+		</AmmoUser>
+		<FireModes>
+			<aimedBurstShotCount>5</aimedBurstShotCount>
+			<aiUseBurstMode>TRUE</aiUseBurstMode>
+			<aiAimMode>AimedShot</aiAimMode>
+		</FireModes>
+	</Operation>
 </Patch>
