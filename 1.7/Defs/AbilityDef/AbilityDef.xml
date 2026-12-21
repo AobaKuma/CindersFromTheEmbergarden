@@ -920,7 +920,7 @@
 			<armorPenetrationBase>1.0</armorPenetrationBase>
 			<explosionRadius>3.5</explosionRadius>
 			<explosionDelay>120</explosionDelay>
-			<speed>7.17</speed>
+			<speed>5</speed>
 			<arcHeightFactor>0</arcHeightFactor>
 			<soundExplode>Explosion_GiantBomb</soundExplode>
 			<screenShakeFactor>1.5</screenShakeFactor>

@@ -371,6 +371,31 @@
 				</li>
 				
 				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow"]/race/baseHealthScale</xpath>
+					<value>
+                        <baseHealthScale>6</baseHealthScale>
+					</value>
+				</li>
+				
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/PawnKindDef[defName="Cinder_Mech_StiltCrossbow"]/abilities</xpath>
+					<value>
+                        <abilities>
+                          <li>Cinder_IncendiaryRocketBarrage</li>
+                          <li>Cinder_DemolitionBombing</li>
+                          <li>Cinder_SuperHeavyJump</li>
+                         </abilities>
+					</value>
+				</li>
+				
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/PawnKindDef[defName="Cinder_Mech_StiltCrossbow"]/startingHediffs</xpath>
+					<value>
+                        <startingHediffs />
+					</value>
+				</li>
+				
+				<li Class="PatchOperationReplace">
 					<xpath>Defs/ThingDef[defName="Cinder_Mech_ErodedEXO"]/race/baseHealthScale</xpath>
 					<value>
                         <baseHealthScale>3.5</baseHealthScale>

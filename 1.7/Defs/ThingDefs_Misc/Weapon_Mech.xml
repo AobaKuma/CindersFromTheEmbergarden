@@ -448,7 +448,7 @@
 			<texPath>Things/Pawn/Mech/2A42A</texPath>
 			<drawSize>4.80</drawSize>
 		</graphicData>
-		<uiIconPath>Things/Pawn/Mech/2A42A</uiIconPath>
+		<uiIconPath>Things/Pawn/Mech/2A42A_Icon</uiIconPath>
 		<uiIconScale>2</uiIconScale>
 		<weaponTags>
 			<li>Cinder_MechGun_Twin2A42A</li>
@@ -488,14 +488,14 @@
 		</graphicData>
 		<projectile>
 			<damageDef>Bullet</damageDef>
-			<damageAmountBase>36</damageAmountBase>
+			<damageAmountBase>34</damageAmountBase>
 			<armorPenetrationBase>0.82</armorPenetrationBase>
 			<stoppingPower>4</stoppingPower>
 			<speed>75</speed>
 			<extraDamages>
 				<li>
 					<def>Cider_ErosionBullet</def>
-					<amount>4</amount>
+					<amount>3</amount>
 					<armorPenetration>0.82</armorPenetration>
 				</li>
 			</extraDamages>
