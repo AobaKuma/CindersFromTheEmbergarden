@@ -92,7 +92,7 @@
         <li>(200, 100)</li>
 		<li>(2300, 120)</li>
 		<li>(3000,600)</li>
-		<li>(8000,2000)</li>
+		<li>(6000,2000)</li>
         <li>(100000, 10000)</li>
       </points>
     </maxPawnCostPerTotalPointsCurve>
@@ -112,6 +112,7 @@
           <Cinder_OutlanderElite>1</Cinder_OutlanderElite>
           <Cinder_Mech_WalkerSniper>12</Cinder_Mech_WalkerSniper>
 		  <Cinder_Mech_Tombstone>1200</Cinder_Mech_Tombstone>
+		  <Cinder_Mech_StiltCrossbow>1200</Cinder_Mech_StiltCrossbow>
         </options>
       </li>
       <li>
@@ -126,6 +127,7 @@
 		  <Cinder_OutlanderElite>1</Cinder_OutlanderElite>
           <Cinder_Mech_WalkerAutoCannon>12</Cinder_Mech_WalkerAutoCannon>
 		  <Cinder_Mech_WalkerSniper>12</Cinder_Mech_WalkerSniper>
+		   <Cinder_Mech_Tombstone>1200</Cinder_Mech_Tombstone>
 		  <Cinder_Mech_StiltCrossbow>1200</Cinder_Mech_StiltCrossbow>
         </options>
       </li>
@@ -143,6 +145,8 @@
           <Cinder_OutlanderElite>1</Cinder_OutlanderElite>
           <Cinder_Mech_MiniTurretWalker>60</Cinder_Mech_MiniTurretWalker>
 		  <Cinder_Mech_Krepost>1200</Cinder_Mech_Krepost>
+		   <Cinder_Mech_Tombstone>1200</Cinder_Mech_Tombstone>
+		  <Cinder_Mech_StiltCrossbow>1200</Cinder_Mech_StiltCrossbow>
         </options>
       </li>
 	   <li>
@@ -158,6 +162,7 @@
           <Cinder_Mech_WalkerSniper>12</Cinder_Mech_WalkerSniper>
 		  <Cinder_Mech_MiniTurretWalker>40</Cinder_Mech_MiniTurretWalker>
 		  <Cinder_Mech_WalkerAutoCannon>5</Cinder_Mech_WalkerAutoCannon>
+		   <Cinder_Mech_Tombstone>1200</Cinder_Mech_Tombstone>
         </options>
       </li>
       <li>
@@ -329,8 +334,8 @@
         <li>(2000,205)</li>
 		<li>(3000,400)</li>
 		<li>(5000,600)</li>
-		<li>(7000,1200)</li>
-		<li>(8000,2000)</li>
+		<li>(7000,2000)</li>
+		<li>(8000,2200)</li>
 		<li>(9000,2500)</li>
         <li>(100000,10000)</li>
       </points>
@@ -384,6 +389,7 @@
           <Cinder_Mech_ErodedEXO>1000</Cinder_Mech_ErodedEXO>
 		  <Cinder_Mech_WarSweeper>1000</Cinder_Mech_WarSweeper>
 		  <Cinder_Mech_MPTombstone>1200</Cinder_Mech_MPTombstone>
+		  <Cinder_Mech_StiltCrossbow>1200</Cinder_Mech_StiltCrossbow>
         </options>
       </li>		
 	  <li>
@@ -400,6 +406,7 @@
 		  <Cinder_Mech_MiniTurretWalker>40</Cinder_Mech_MiniTurretWalker>
 		  <Cinder_Mech_WalkerAutoCannon>5</Cinder_Mech_WalkerAutoCannon>
 		  <Cinder_Mech_MPTombstone>800</Cinder_Mech_MPTombstone>
+		  <Cinder_Mech_StiltCrossbow>1200</Cinder_Mech_StiltCrossbow>
         </options>
       </li>
 	  <li>
