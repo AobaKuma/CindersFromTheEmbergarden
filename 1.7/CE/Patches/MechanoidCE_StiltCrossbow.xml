@@ -247,12 +247,7 @@
 		</value>
 	</Operation>
 
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="CinderProj_IncendiaryRocket"]/projectile/armorPenetrationBase</xpath>
-		<value>
-			<armorPenetrationBase>2.0</armorPenetrationBase>
-		</value>
-	</Operation>
+	<!-- CE 下 Flame 走环境伤害，忽略投射物 armorPenetrationBase，主要靠点火生效 -->
 
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="CinderProj_RollingDemolitionBomb"]/projectile/armorPenetrationBase</xpath>
@@ -264,7 +259,21 @@
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="CinderProj_RollingDemolitionBomb"]/modExtensions/li[@Class="Embergarden.DefModExtension_RollingBomb"]/secondaryArmorPenetration</xpath>
 		<value>
-			<secondaryArmorPenetration>10</secondaryArmorPenetration>
+			<secondaryArmorPenetration>120</secondaryArmorPenetration>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_PawnFlyer_SuperHeavyJump"]/modExtensions/li[@Class="Embergarden.DefModExtension_SuperHeavyJump"]/impactArmorPenetration</xpath>
+		<value>
+			<impactArmorPenetration>30</impactArmorPenetration>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_PawnFlyer_SuperHeavyJump"]/modExtensions/li[@Class="Embergarden.DefModExtension_SuperHeavyJump"]/impactDamageAmount</xpath>
+		<value>
+			<impactDamageAmount>35</impactDamageAmount>
 		</value>
 	</Operation>
 </Patch>
