@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Utility;
@@ -30,12 +32,6 @@ namespace Embergarden
             return CanCast && base.CanApplyOn(target, dest);
         }
 
-        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
-        {
-            base.Apply(target, dest);
-            nextAllowedTick = Find.TickManager.TicksGame + Mathf.Max(0, Props.cooldownTicks);
-        }
-
         public override bool GizmoDisabled(out string reason)
         {
             int currentTick = Find.TickManager.TicksGame;
@@ -52,6 +48,47 @@ namespace Embergarden
         {
             base.PostExposeData();
             Scribe_Values.Look(ref nextAllowedTick, "nextAllowedTick");
+        }
+
+        [HarmonyPatch(typeof(Ability), nameof(Ability.Activate), typeof(LocalTargetInfo), typeof(LocalTargetInfo))]
+        private static class Patch_Activate
+        {
+            private static bool Prefix(Ability __instance, ref bool __result)
+            {
+                var interval = __instance.CompOfType<CompAbilityEffect_CastInterval>();
+                if (interval == null) return true;
+
+                if (!__instance.CanCast)
+                {
+                    __result = false;
+                    return false;
+                }
+
+                interval.nextAllowedTick = Find.TickManager.TicksGame + Mathf.Max(0, interval.Props.cooldownTicks);
+                return true;
+            }
+        }
+
+        [HarmonyPatch]
+        private static class Patch_DevResetCooldown
+        {
+            private static MethodBase TargetMethod()
+            {
+                // 匹配开发者按钮的实例回调
+                return AccessTools.GetDeclaredMethods(typeof(Ability)).Find(method =>
+                    method.Name.StartsWith("<GetGizmos>b__", StringComparison.Ordinal)
+                    && !method.IsStatic && method.ReturnType == typeof(void) && method.GetParameters().Length == 0);
+            }
+
+#if !RW_1_7
+            private static bool Prepare() => TargetMethod() != null;
+#endif
+
+            private static void Postfix(Ability __instance)
+            {
+                var interval = __instance.CompOfType<CompAbilityEffect_CastInterval>();
+                if (interval != null) interval.nextAllowedTick = 0;
+            }
         }
     }
 
