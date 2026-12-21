@@ -272,7 +272,7 @@
             <clipPath>Weapons/2A72A</clipPath>
           </li>
         </grains>
-        <volumeRange>30~38</volumeRange>
+        <volumeRange>25~35</volumeRange>
         <pitchRange>0.97~1.03</pitchRange>
         <sustainLoop>false</sustainLoop>
       </li>

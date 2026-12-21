@@ -34,6 +34,6 @@
   <!-- EN: Super-heavy jump -->
   <Cinder_SuperHeavyJump.label>超重型跳跃</Cinder_SuperHeavyJump.label>
   <!-- EN: Leap toward a target location with heavy thrusters, crushing, knocking back and stunning all surrounding units on landing. -->
-  <Cinder_SuperHeavyJump.description>借助重型推进器跃向目标位置，落地时对周围所有单位造成碾压伤害，并将其击退与击晕3秒。</Cinder_SuperHeavyJump.description>
+  <Cinder_SuperHeavyJump.description>借助重型步足跃向目标位置，落地时对周围所有单位造成碾压伤害，并将其击退与击晕3秒。</Cinder_SuperHeavyJump.description>
   
 </LanguageData>
