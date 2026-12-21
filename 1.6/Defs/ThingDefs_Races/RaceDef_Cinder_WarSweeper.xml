@@ -67,6 +67,16 @@
 				<screenShakeFactor>0</screenShakeFactor>
 				<doSoundEffects>false</doSoundEffects>
 			</li>
+			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<size>(2.3, 2.2)</size>
+				<sizeNorth>(2.3, 2.6)</sizeNorth>
+				<sizeSouth>(2.3, 2.0)</sizeSouth>
+				<sizeEastWest>(2.3, 2.4)</sizeEastWest>
+				<offsetNorth>(0.08, 0.35)</offsetNorth>
+				<offsetSouth>(0, 0)</offsetSouth>
+				<offsetEast>(0.32, 0.20)</offsetEast>
+				<bracketScale>1.05</bracketScale>
+			</li>
 		</modExtensions>
 		<description>A heavy armored anti-aircraft walking machine on the order of three meters high, equipped with anti-aircraft firepower of different calibers and abundant ammunition to accompany infantry in anti-aircraft operations.</description>
 		<tools>

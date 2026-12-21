@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/PawnKindDef[defName="Cinder_Mech_StiltCrossbow"]</xpath>
+		<value>
+			<li Class="CombatExtended.LoadoutPropertiesExtension">
+				<primaryMagazineCount>
+					<min>4</min>
+					<max>6</max>
+				</primaryMagazineCount>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow"]/statBases/ShootingAccuracyPawn</xpath>
+		<value>
+			<CarryWeight>450</CarryWeight>
+			<CarryBulk>300</CarryBulk>
+			<AimingAccuracy>1.2</AimingAccuracy>
+			<ShootingAccuracyPawn>1.5</ShootingAccuracyPawn>
+			<MeleeDodgeChance>0.04</MeleeDodgeChance>
+			<MeleeCritChance>0.46</MeleeCritChance>
+			<MeleeParryChance>0.34</MeleeParryChance>
+			<MaxHitPoints>730</MaxHitPoints>
+			<NightVisionEfficiency>2.0</NightVisionEfficiency>
+			<ReloadSpeed>1.25</ReloadSpeed>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow"]/tools</xpath>
+		<value>
+			<tools>
+				<li Class="CombatExtended.ToolCE">
+					<label>crash</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>50.0</power>
+					<cooldownTime>1.5</cooldownTime>
+					<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+					<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+					<chanceFactor>0.08</chanceFactor>
+					<armorPenetrationBlunt>65</armorPenetrationBlunt>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>Left tentacle</label>
+					<labelNoLocation>tentacle</labelNoLocation>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>40.0</power>
+					<cooldownTime>1</cooldownTime>
+					<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+					<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+					<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+					<armorPenetrationBlunt>50</armorPenetrationBlunt>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>Right tentacle</label>
+					<labelNoLocation>tentacle</labelNoLocation>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>40.0</power>
+					<cooldownTime>1</cooldownTime>
+					<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+					<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+					<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+					<armorPenetrationBlunt>50</armorPenetrationBlunt>
+				</li>
+			</tools>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow"]/statBases/ArmorRating_Blunt</xpath>
+		<value>
+			<ArmorRating_Blunt>370</ArmorRating_Blunt>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow"]/statBases/ArmorRating_Sharp</xpath>
+		<value>
+			<ArmorRating_Sharp>79</ArmorRating_Sharp>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow"]/statBases/ArmorRating_Heat</xpath>
+		<value>
+			<ArmorRating_Heat>1.2</ArmorRating_Heat>
+			<ArmorRating_Electric>1.5</ArmorRating_Electric>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow"]/comps</xpath>
+		<value>
+			<li Class="CombatExtended.CompProperties_ArmorDurability">
+				<Durability>6800</Durability>
+				<Regenerates>true</Regenerates>
+				<RegenInterval>1250</RegenInterval>
+				<RegenValue>7</RegenValue>
+				<Repairable>true</Repairable>
+				<RepairIngredients>
+					<Steel>5</Steel>
+					<Plasteel>5</Plasteel>
+				</RepairIngredients>
+				<RepairTime>300</RepairTime>
+				<RepairValue>200</RepairValue>
+				<CanOverHeal>true</CanOverHeal>
+				<MaxOverHeal>650</MaxOverHeal>
+				<MinArmorPct>0.8</MinArmorPct>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow"]</xpath>
+		<value>
+			<li Class="CombatExtended.PartialArmorExt">
+				<stats>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Sharp>0.06</ArmorRating_Sharp>
+						<parts>
+							<li>SightSensor</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Blunt>0.02</ArmorRating_Blunt>
+						<parts>
+							<li>SightSensor</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Sharp>0.06</ArmorRating_Sharp>
+						<parts>
+							<li>HearingSensor</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Blunt>0.02</ArmorRating_Blunt>
+						<parts>
+							<li>HearingSensor</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Sharp>0.06</ArmorRating_Sharp>
+						<parts>
+							<li>SmellSensor</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Blunt>0.02</ArmorRating_Blunt>
+						<parts>
+							<li>SmellSensor</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Sharp>2</ArmorRating_Sharp>
+						<parts>
+							<li>Cinder_ArmourPlate</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Blunt>2.5</ArmorRating_Blunt>
+						<parts>
+							<li>Cinder_ArmourPlate</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Sharp>2</ArmorRating_Sharp>
+						<parts>
+							<li>Cinder_TentacleLeg</li>
+						</parts>
+					</li>
+					<li>
+						<useStatic>false</useStatic>
+						<ArmorRating_Blunt>2</ArmorRating_Blunt>
+						<parts>
+							<li>Cinder_TentacleLeg</li>
+						</parts>
+					</li>
+				</stats>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Cinder_ArmorPiercingRocketBarrage"]/verbProperties/range</xpath>
+		<value>
+			<range>82</range>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Cinder_ArmorPiercingRocketBarrage"]/verbProperties/minRange</xpath>
+		<value>
+			<minRange>14</minRange>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Cinder_IncendiaryRocketBarrage"]/verbProperties/range</xpath>
+		<value>
+			<range>82</range>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Cinder_IncendiaryRocketBarrage"]/verbProperties/minRange</xpath>
+		<value>
+			<minRange>14</minRange>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Cinder_DemolitionBombing"]/verbProperties/range</xpath>
+		<value>
+			<range>52</range>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Cinder_DemolitionBombing"]/verbProperties/minRange</xpath>
+		<value>
+			<minRange>10</minRange>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="CinderProj_ArmorPiercingRocket"]/projectile/armorPenetrationBase</xpath>
+		<value>
+			<armorPenetrationBase>10</armorPenetrationBase>
+		</value>
+	</Operation>
+
+	<!-- CE 下 Flame 走环境伤害，忽略投射物 armorPenetrationBase，主要靠点火生效 -->
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="CinderProj_RollingDemolitionBomb"]/projectile/armorPenetrationBase</xpath>
+		<value>
+			<armorPenetrationBase>250</armorPenetrationBase>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="CinderProj_RollingDemolitionBomb"]/modExtensions/li[@Class="Embergarden.DefModExtension_RollingBomb"]/secondaryArmorPenetration</xpath>
+		<value>
+			<secondaryArmorPenetration>120</secondaryArmorPenetration>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_PawnFlyer_SuperHeavyJump"]/modExtensions/li[@Class="Embergarden.DefModExtension_SuperHeavyJump"]/impactArmorPenetration</xpath>
+		<value>
+			<impactArmorPenetration>30</impactArmorPenetration>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_PawnFlyer_SuperHeavyJump"]/modExtensions/li[@Class="Embergarden.DefModExtension_SuperHeavyJump"]/impactDamageAmount</xpath>
+		<value>
+			<impactDamageAmount>35</impactDamageAmount>
+		</value>
+	</Operation>
+</Patch>

@@ -37,6 +37,7 @@
         <li>Corpse_Cinder_Mech_WarSweeper</li>
         <li>Corpse_Cinder_Mech_WarAttacker</li>
 		<li>Corpse_Cinder_Mech_Krepost</li>
+		<li>Corpse_Cinder_Mech_StiltCrossbow</li>
       </thingDefs>
     </fixedIngredientFilter>
   </RecipeDef>

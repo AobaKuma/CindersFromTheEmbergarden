@@ -45,6 +45,15 @@
 			<body>Cinder_TurretWalker</body>
 			<baseHealthScale>1.6</baseHealthScale>
 		</race>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<size>(1.9, 2.1)</size>
+				<sizeEastWest>(2.1, 1.9)</sizeEastWest>
+				<offsetNorth>(0, 0.14)</offsetNorth>
+				<offsetSouth>(0, -0.20)</offsetSouth>
+				<offsetEast>(0.15, -0.06)</offsetEast>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<PawnKindDef ParentName="BaseMechanoidKind">
@@ -134,6 +143,14 @@
 			<body>Cinder_TurretWalker</body>
 			<baseHealthScale>1.2</baseHealthScale>
 		</race>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<size>(1.9, 1.9)</size>
+				<offsetNorth>(0, -0.03)</offsetNorth>
+				<offsetSouth>(0, -0.06)</offsetSouth>
+				<offsetEast>(0, -0.07)</offsetEast>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<PawnKindDef ParentName="BaseMechanoidKind">
@@ -221,6 +238,15 @@
 			<body>Cinder_TurretWalker</body>
 			<baseHealthScale>1.6</baseHealthScale>
 		</race>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<size>(1.9, 2.4)</size>
+				<sizeEastWest>(2.4, 1.9)</sizeEastWest>
+				<offsetNorth>(0, 0.12)</offsetNorth>
+				<offsetSouth>(0, -0.15)</offsetSouth>
+				<offsetEast>(0.14, -0.06)</offsetEast>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<PawnKindDef ParentName="BaseMechanoidKind">

@@ -272,6 +272,63 @@
 		</comps>
 	</ThingDef>
 
+	<ThingDef ParentName="Cinder_NonfunctionalBuilding_Impassable">
+		<defName>Cinder_StiltCrossbowBuilding</defName>
+		<label>stilt crossbow (Not Started)</label>
+		<description>A towering ultra-heavy walker held aloft by long stilt-like legs, armed with a twin 2A42A autocannon, a 40mm shotgun pod and rocket barrage abilities. A dormant frame awaiting a mechanitor's activation.\n\nNeed a Mechanitor to activate it.</description>
+		<rotatable>true</rotatable>
+		<graphicData>
+			<texPath>Things/Pawn/Mech/StiltCrossbow</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>7.7</drawSize>
+			<shadowData>
+				<volume>(1.25, 1.0, 1.25)</volume>
+				<offset>(0,0,-0.5)</offset>
+			</shadowData>
+		</graphicData>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<uiIconPath>Things/Pawn/Mech/StiltCrossbow_south</uiIconPath>
+		<uiIconScale>1.75</uiIconScale>
+		<size>(3,3)</size>
+		<costList>
+			<Steel>480</Steel>
+			<Cinder_AmorphousPolymer>800</Cinder_AmorphousPolymer>
+			<Uranium>180</Uranium>
+			<ComponentSpacer>20</ComponentSpacer>
+			<Cinder_ErodedMechComponent>8</Cinder_ErodedMechComponent>
+			<Cinder_AmorphousNeuralSpine>4</Cinder_AmorphousNeuralSpine>
+		</costList>
+		<researchPrerequisites>
+			<li>Cinder_MainBattleWalker</li>
+		</researchPrerequisites>
+		<statBases>
+			<MarketValue>1000</MarketValue>
+			<WorkToBuild>340000</WorkToBuild>
+			<MaxHitPoints>25000</MaxHitPoints>
+			<Mass>200</Mass>
+		</statBases>
+		<killedLeavingsRanges>
+			<Cinder_ChunkSlag>4~8</Cinder_ChunkSlag>
+			<Cinder_ErodedMechComponent>2</Cinder_ErodedMechComponent>
+			<Cinder_AmorphousNeuralSpine>2</Cinder_AmorphousNeuralSpine>
+		</killedLeavingsRanges>
+		<designationCategory MayRequire="Ludeon.RimWorld.Biotech">Biotech</designationCategory>
+		<comps>
+			<li Class="CompProperties_Usable" MayRequire="Ludeon.RimWorld.Biotech">
+				<useJob>TriggerObject</useJob>
+				<useLabel>Activate the unit</useLabel>
+			</li>
+			<li Class="Embergarden.CompProperties_UseEffect_ActivateMech" MayRequire="Ludeon.RimWorld.Biotech">
+				<compClass>Embergarden.CompUseEffect_ActivateMech</compClass>
+				<pawnKindDef>Cinder_Mech_StiltCrossbow</pawnKindDef>
+			</li>
+			<li Class="CompProperties_UseEffectDestroySelf" MayRequire="Ludeon.RimWorld.Biotech">
+				<delayTicks>120</delayTicks>
+				<spawnKilledLeavings>false</spawnKilledLeavings>
+			</li>
+		</comps>
+	</ThingDef>
+
 	<ThingDef Name="Cinder_TrapIEDBase" ParentName="BuildingBase" Abstract="True">
 		<thingClass>Embergarden.Building_TrapExplosive_Rechargeable</thingClass>
 		<graphicData>

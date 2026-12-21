@@ -11,6 +11,37 @@ namespace Embergarden
         internal static void Explode(Pawn attacker, Map map, IntVec3 origin, IntVec3 direction,
             Thing intendedTarget, ThingDef weapon, DefModExtension_MeleeConeAOE settings)
         {
+            List<IntVec3> cells = CollectConeCells(map, origin, direction, settings);
+            if (cells.Count == 0) return;
+
+            List<Thing> ignoredThings = new List<Thing> { attacker };
+            foreach (Thing thing in map.listerThings.AllThings)
+            {
+                if (thing != attacker && !thing.HostileTo(attacker)) ignoredThings.Add(thing);
+            }
+
+            GenExplosion.DoExplosion(origin, map, settings.radius, settings.damageDef, attacker,
+                damAmount: settings.damageAmount, armorPenetration: settings.armorPenetration,
+                weapon: weapon, intendedTarget: intendedTarget, damageFalloff: false,
+                ignoredThings: ignoredThings, doSoundEffects: settings.doSoundEffects,
+                screenShakeFactor: settings.screenShakeFactor, overrideCells: cells);
+
+            if (settings.stunTicks <= 0 && settings.knockbackDistance <= 0 && settings.knockbackDistanceMax <= 0) return;
+
+            List<Pawn> victims = CinderKnockbackUtility.CollectPawns(map, cells, attacker, hostileOnly: true);
+            foreach (Pawn victim in victims)
+            {
+                int distance = settings.knockbackDistanceMax > settings.knockbackDistance
+                    ? Rand.RangeInclusive(settings.knockbackDistance, settings.knockbackDistanceMax)
+                    : settings.knockbackDistance;
+                CinderKnockbackUtility.ApplyKnockbackAndStun(victim, origin, attacker, settings.stunTicks,
+                    distance, settings.knockbackMaxBodySize);
+            }
+        }
+
+        private static List<IntVec3> CollectConeCells(Map map, IntVec3 origin, IntVec3 direction,
+            DefModExtension_MeleeConeAOE settings)
+        {
             List<IntVec3> cells = new List<IntVec3>();
             int reach = (int)Math.Ceiling(Math.Min(settings.radius, Math.Max(map.Size.x, map.Size.z)));
             for (int x = Math.Max(0, origin.x - reach); x <= Math.Min(map.Size.x - 1, origin.x + reach); x++)
@@ -25,19 +56,7 @@ namespace Embergarden
                 }
             }
 
-            if (cells.Count == 0) return;
-
-            List<Thing> ignoredThings = new List<Thing> { attacker };
-            foreach (Thing thing in map.listerThings.AllThings)
-            {
-                if (thing != attacker && !thing.HostileTo(attacker)) ignoredThings.Add(thing);
-            }
-
-            GenExplosion.DoExplosion(origin, map, settings.radius, settings.damageDef, attacker,
-                damAmount: settings.damageAmount, armorPenetration: settings.armorPenetration,
-                weapon: weapon, intendedTarget: intendedTarget, damageFalloff: false,
-                ignoredThings: ignoredThings, doSoundEffects: settings.doSoundEffects,
-                screenShakeFactor: settings.screenShakeFactor, overrideCells: cells);
+            return cells;
         }
     }
 

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
 	<ThingDef ParentName="AnimalThingBase">
@@ -108,6 +108,16 @@
 				<chanceFactor>0.2</chanceFactor>
 			</li>
 		</tools>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<size>(2.2, 2.9)</size>
+				<sizeEastWest>(2.7, 2.2)</sizeEastWest>
+				<offsetNorth>(0, -0.02)</offsetNorth>
+				<offsetSouth>(0, -0.02)</offsetSouth>
+				<offsetEast>(0.02, -0.02)</offsetEast>
+				<bracketScale>1.1</bracketScale>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<PawnKindDef ParentName="AnimalKindBase">
