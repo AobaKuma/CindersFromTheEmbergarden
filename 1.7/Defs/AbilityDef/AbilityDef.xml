@@ -633,7 +633,7 @@
 			<beamTargetsGround>true</beamTargetsGround>
 			<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
 			<targetParams>
-				<canTargetPawns>true</canTargetPawns>
+				<canTargetPawns>false</canTargetPawns>
 				<canTargetLocations>true</canTargetLocations>
 				<canTargetBuildings>true</canTargetBuildings>
 			</targetParams>
@@ -695,7 +695,7 @@
 			<beamTargetsGround>true</beamTargetsGround>
 			<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
 			<targetParams>
-				<canTargetPawns>true</canTargetPawns>
+				<canTargetPawns>false</canTargetPawns>
 				<canTargetLocations>true</canTargetLocations>
 				<canTargetBuildings>true</canTargetBuildings>
 			</targetParams>

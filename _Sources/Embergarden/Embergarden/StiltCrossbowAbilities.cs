@@ -247,6 +247,19 @@ namespace Embergarden
             Scribe_Values.Look(ref hasLockedRotation, "hasLockedRotation");
         }
 
+        // 双版施法任务入口
+        [HarmonyPatch(typeof(Ability), nameof(Ability.GetJob), typeof(LocalTargetInfo), typeof(LocalTargetInfo))]
+        private static class Patch_RocketBarrageJobTarget
+        {
+            private static void Prefix(Ability __instance, ref LocalTargetInfo target, ref LocalTargetInfo destination)
+            {
+                if (!target.HasThing || __instance.CompOfType<CompAbilityEffect_RocketBarrage>() == null) return;
+
+                if (destination == target) destination = target.Cell;
+                target = target.Cell;
+            }
+        }
+
         [HarmonyPatch(typeof(Pawn_RotationTracker), nameof(Pawn_RotationTracker.UpdateRotation))]
         private static class Patch_RocketBarrageRotation
         {
