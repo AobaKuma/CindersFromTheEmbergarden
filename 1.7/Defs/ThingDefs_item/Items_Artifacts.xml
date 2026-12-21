@@ -737,13 +737,14 @@
 			<RecipeDef>Make_Cinder_RegeneratedArmorPlate</RecipeDef>
 			<ThingDef>Cinder_AncientWorkstation</ThingDef>
 		</descriptionHyperlinks>
+		<tradeability>None</tradeability>
 		<graphicData>
 			<texPath>Things/Item/RegeneratedArmorPlate</texPath>
 			<graphicClass>Graphic_Stackcount</graphicClass>
 		</graphicData>
 		<statBases>
 			<MaxHitPoints>460</MaxHitPoints>
-			<MarketValue>120</MarketValue>
+			<MarketValue>4000</MarketValue>
 			<Mass>0.5</Mass>
 			<Flammability>0.7</Flammability>
 		</statBases>
