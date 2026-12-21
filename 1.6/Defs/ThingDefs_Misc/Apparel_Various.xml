@@ -1496,6 +1496,9 @@
 		</race>
 		<modExtensions>
 			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<!-- 0=自动计算 -->
+				<visualSize>0</visualSize>
+				<visualOffsetZ>0</visualOffsetZ>
 				<size>(1.5, 1.7)</size>
 				<sizeEastWest>(1.7, 1.5)</sizeEastWest>
 				<offsetNorth>(0, -0.05)</offsetNorth>
