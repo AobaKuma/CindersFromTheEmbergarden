@@ -5,7 +5,7 @@
     <defName>Cinder_Mech_StiltCrossbow</defName>
 	<thingClass>Pawn</thingClass>
     <label>Stilt crossbow</label>
-    <description>A towering ultra-heavy walker built on long stilt-like legs, mounting a twin 2A42A autocannon and a 40mm shotgun pod. It supports friendly forces with rocket barrages, demolition bombing and crushing jumps, dominating the battlefield from a distance.</description>
+    <description>A towering ultra-heavy walker built on long stilt-like legs, mounting a twin 2A42A autocannon and a 40mm shotgun pod. It supports friendly forces with rocket barrages, demolition bombing and crushing jumps, dominating the battlefield from a distance.\n\nIts design can be traced back to before the Europa conflict, as an application of the amorphous polymer muscle drive system developed by the Eurasian Community Agreement. It abandoned carrying a long barreled main gun and its weight was used in armored systems, making it extremely dangerous in urban warfare.</description>
     <statBases>
       <MoveSpeed>4</MoveSpeed>
       <ArmorRating_Sharp>1.6</ArmorRating_Sharp>

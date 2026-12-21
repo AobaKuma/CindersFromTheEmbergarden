@@ -456,6 +456,7 @@
 			<li>DMS_MechWeaponUltraHeavy</li>
 		</weaponTags>
 		<statBases>
+		    <Mass>95</Mass>
 			<AccuracyTouch>1</AccuracyTouch>
 			<AccuracyShort>0.85</AccuracyShort>
 			<AccuracyMedium>0.65</AccuracyMedium>
@@ -494,7 +495,7 @@
 			<extraDamages>
 				<li>
 					<def>Cider_ErosionBullet</def>
-					<amount>10</amount>
+					<amount>4</amount>
 					<armorPenetration>0.82</armorPenetration>
 				</li>
 			</extraDamages>

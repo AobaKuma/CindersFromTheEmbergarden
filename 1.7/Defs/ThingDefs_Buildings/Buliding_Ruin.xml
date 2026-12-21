@@ -275,7 +275,7 @@
 	<ThingDef ParentName="Cinder_NonfunctionalBuilding_Impassable">
 		<defName>Cinder_StiltCrossbowBuilding</defName>
 		<label>stilt crossbow (Not Started)</label>
-		<description>A towering ultra-heavy walker held aloft by long stilt-like legs, armed with a twin 2A42A autocannon, a 40mm shotgun pod and rocket barrage abilities. A dormant frame awaiting a mechanitor's activation.\n\nNeed a Mechanitor to activate it.</description>
+		<description>A towering ultra-heavy walker held aloft by long stilt-like legs, armed with a twin 2A42A autocannon, a 40mm shotgun pod and rocket barrage abilities. A dormant frame awaiting a mechanitor's activation.\n\nIts design can be traced back to before the Europa conflict, as an application of the amorphous polymer muscle drive system developed by the Eurasian Community Agreement. It abandoned carrying a long barreled main gun and its weight was used in armored systems, making it extremely dangerous in urban warfare.\n\nNeed a Mechanitor to activate it，Requires 12 bandwidths.</description>
 		<rotatable>true</rotatable>
 		<graphicData>
 			<texPath>Things/Pawn/Mech/StiltCrossbow</texPath>
