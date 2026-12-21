@@ -110,6 +110,9 @@
 		</tools>
 		<modExtensions>
 			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<!-- 0=自动计算 -->
+				<visualSize>0</visualSize>
+				<visualOffsetZ>0</visualOffsetZ>
 				<size>(2.2, 2.9)</size>
 				<sizeEastWest>(2.7, 2.2)</sizeEastWest>
 				<offsetNorth>(0, -0.02)</offsetNorth>

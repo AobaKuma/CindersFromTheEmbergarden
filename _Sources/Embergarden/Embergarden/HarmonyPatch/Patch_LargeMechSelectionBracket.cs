@@ -20,6 +20,8 @@ namespace Embergarden
         public bool mirrorWestFromEast = true;
         public float bracketScale = 1f;
         public bool expandClickAndDragSelection = true;
+        public float visualSize = 0f;
+        public float visualOffsetZ = 0f;
 
         public bool IsValid => IsPositive(size) && IsFinite(size) && IsFinite(bracketScale) && bracketScale > 0f
             && IsFinite(sizeEastWest) && IsFinite(sizeNorth) && IsFinite(sizeSouth)
@@ -99,8 +101,10 @@ namespace Embergarden
                     return true;
 
                 Vector2 worldSize = extension.GetWorldSize(pawn.Rotation);
-                float side = Mathf.Min(Mathf.Max(1f, (float)Math.Round(worldSize.x, MidpointRounding.AwayFromZero)), 3f);
-                center.z -= (worldSize.y - side) * 0.5f;
+                float side = extension.visualSize > 0f ? extension.visualSize
+                    : Mathf.Min(Mathf.Max(1f, (float)Math.Round(worldSize.x, MidpointRounding.AwayFromZero)), 3f);
+                center.z = extension.visualOffsetZ == 0f ? center.z - (worldSize.y - side) * 0.5f
+                    : pawn.DrawPos.z + extension.visualOffsetZ;
                 float scale = GetHumanBracketScale();
                 SelectionDrawerUtility.CalculateSelectionBracketPositionsWorld(bracketLocs, pawn, center,
                     new Vector2(side, side), selectTimes, new Vector2(scale, scale), 1f,
