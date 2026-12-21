@@ -177,9 +177,9 @@
         <visualOffsetZ>0</visualOffsetZ>
         <size>(3.8, 5.5)</size>
         <sizeEastWest>(3.9, 5.8)</sizeEastWest>
-        <offsetNorth>(0, 0.95)</offsetNorth>
-        <offsetSouth>(0, 1.00)</offsetSouth>
-        <offsetEast>(-0.10, 0.80)</offsetEast>
+        <offsetNorth>(0, 1.90)</offsetNorth>
+        <offsetSouth>(0, 2)</offsetSouth>
+        <offsetEast>(-0.10, 1.80)</offsetEast>
         <bracketScale>1.35</bracketScale>
       </li>
     </modExtensions>
