@@ -244,6 +244,18 @@ namespace Embergarden
         public bool stopOnImpassableEdifice = true;
     }
 
+    [HarmonyPatch(typeof(CompProjectileInterceptor), nameof(CompProjectileInterceptor.CheckIntercept))]
+    internal static class Patch_RollingBombInterceptor
+    {
+        private static bool Prefix(Projectile projectile, ref bool __result)
+        {
+            if (!(projectile is Projectile_RollingBomb)) return true;
+
+            __result = false;
+            return false;
+        }
+    }
+
     public class Projectile_RollingBomb : Projectile_Explosive
     {
         private const float SecondaryScreenShake = 1.5f;
