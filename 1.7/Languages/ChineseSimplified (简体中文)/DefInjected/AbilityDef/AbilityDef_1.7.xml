@@ -16,4 +16,24 @@
   <!-- EN: Launch Missile -->
   <Cinder_HellfireATGM_Launch.description>锁定并发射地狱火导弹。</Cinder_HellfireATGM_Launch.description>
   
+  <!-- EN: Armor-piercing rocket barrage -->
+  <Cinder_ArmorPiercingRocketBarrage.label>穿甲火箭雨</Cinder_ArmorPiercingRocketBarrage.label>
+  <!-- EN: Rain a barrage of armor-piercing rockets on the target area, devastating armored targets and structures. -->
+  <Cinder_ArmorPiercingRocketBarrage.description>向目标区域倾泻一轮穿甲火箭弹幕，重创装甲目标与建筑。</Cinder_ArmorPiercingRocketBarrage.description>
+  
+  <!-- EN: Incendiary rocket barrage -->
+  <Cinder_IncendiaryRocketBarrage.label>燃烧火箭雨</Cinder_IncendiaryRocketBarrage.label>
+  <!-- EN: Rain a barrage of incendiary rockets on the target area, igniting everything in a wide radius. -->
+  <Cinder_IncendiaryRocketBarrage.description>向目标区域倾泻一轮燃烧火箭弹幕，点燃大范围内的所有目标。</Cinder_IncendiaryRocketBarrage.description>
+  
+  <!-- EN: Demolition bombing -->
+  <Cinder_DemolitionBombing.label>破拆炸弹</Cinder_DemolitionBombing.label>
+  <!-- EN: Launch a rolling demolition bomb that travels along the ground and detonates 1 second after stopping, dealing massive demolish and erosion damage. -->
+  <Cinder_DemolitionBombing.description>发射一枚沿地面滚动前进的破拆炸弹，抵达目标或遇阻停止1秒后引爆，造成大范围巨额破拆与侵蚀伤害。</Cinder_DemolitionBombing.description>
+  
+  <!-- EN: Super-heavy jump -->
+  <Cinder_SuperHeavyJump.label>超重型跳跃</Cinder_SuperHeavyJump.label>
+  <!-- EN: Leap toward a target location with heavy thrusters, crushing, knocking back and stunning all surrounding units on landing. -->
+  <Cinder_SuperHeavyJump.description>借助重型推进器跃向目标位置，落地时对周围所有单位造成碾压伤害，并将其击退与击晕3秒。</Cinder_SuperHeavyJump.description>
+  
 </LanguageData>

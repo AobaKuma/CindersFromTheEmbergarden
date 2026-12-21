@@ -606,4 +606,355 @@
 			<li Class="Embergarden.CompProperties_AbilityHellfireATGM" />
 		</comps>
 	</AbilityDef>
+
+	<AbilityDef>
+		<defName>Cinder_ArmorPiercingRocketBarrage</defName>
+		<label>Armor-piercing rocket barrage</label>
+		<description>Rain a barrage of armor-piercing rockets on the target area, devastating armored targets and structures.</description>
+		<iconPath>UI/Abilities/ArmorPiercingRocketBarrage</iconPath>
+		<cooldownTicksRange>300000</cooldownTicksRange>
+		<aiCanUse>true</aiCanUse>
+		<writeCombatLog>true</writeCombatLog>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>8</warmupTime>
+			<range>45.9</range>
+			<minRange>10.9</minRange>
+			<soundCast>RocketswarmLauncher_Fire</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>15</muzzleFlashScale>
+			<ai_AvoidFriendlyFireRadius>8.5</ai_AvoidFriendlyFireRadius>
+			<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+			<aimingLineMote>CinderMote_HellfireMissile_Aim</aimingLineMote>
+			<aimingChargeMote>CinderMote_HellfireMissile_Charge</aimingChargeMote>
+			<aimingChargeMoteOffset>1.07</aimingChargeMoteOffset>
+			<aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
+			<aimingTargetMote>CinderMote_HellfireMissile_Target</aimingTargetMote>
+			<beamTargetsGround>true</beamTargetsGround>
+			<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
+			<targetParams>
+				<canTargetPawns>true</canTargetPawns>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>true</canTargetBuildings>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="Embergarden.CompProperties_AbilityRocketBarrage">
+				<projectileDef>CinderProj_ArmorPiercingRocket</projectileDef>
+				<rocketCount>12</rocketCount>
+				<scatterRadius>7.5</scatterRadius>
+				<ticksBetweenRockets>4</ticksBetweenRockets>
+				<soundPerRocket>RocketswarmLauncher_Fire</soundPerRocket>
+				<launchOffsetsSouth>
+					<li>(-1.35, 0, 1.20)</li>
+					<li>(1.35, 0, 1.20)</li>
+					<li>(-1.35, 0, 0.70)</li>
+					<li>(1.35, 0, 0.70)</li>
+				</launchOffsetsSouth>
+				<launchOffsetsNorth>
+					<li>(-1.35, 0, 1.05)</li>
+					<li>(1.35, 0, 1.05)</li>
+					<li>(-1.35, 0, 0.05)</li>
+					<li>(1.35, 0, 0.05)</li>
+				</launchOffsetsNorth>
+				<launchOffsetsEast>
+					<li>(0.70, 0, 2.55)</li>
+					<li>(0.70, 0, 1.45)</li>
+				</launchOffsetsEast>
+				<launchOffsetsWest>
+					<li>(-0.70, 0, 2.55)</li>
+					<li>(-0.70, 0, 1.45)</li>
+				</launchOffsetsWest>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<AbilityDef>
+		<defName>Cinder_IncendiaryRocketBarrage</defName>
+		<label>Incendiary rocket barrage</label>
+		<description>Rain a barrage of incendiary rockets on the target area, igniting everything in a wide radius.</description>
+		<iconPath>UI/Abilities/IncendiaryRocketBarrage</iconPath>
+		<cooldownTicksRange>300000</cooldownTicksRange>
+		<aiCanUse>true</aiCanUse>
+		<ai_IsIncendiary>true</ai_IsIncendiary>
+		<writeCombatLog>true</writeCombatLog>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>8</warmupTime>
+			<range>45.9</range>
+			<minRange>10.9</minRange>
+			<soundCast>RocketswarmLauncher_Fire</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>15</muzzleFlashScale>
+			<ai_AvoidFriendlyFireRadius>10.5</ai_AvoidFriendlyFireRadius>
+			<aimingLineMote>CinderMote_HellfireMissile_Aim</aimingLineMote>
+			<aimingChargeMote>CinderMote_HellfireMissile_Charge</aimingChargeMote>
+			<aimingChargeMoteOffset>1.07</aimingChargeMoteOffset>
+			<aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
+			<aimingTargetMote>CinderMote_HellfireMissile_Target</aimingTargetMote>
+			<beamTargetsGround>true</beamTargetsGround>
+			<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
+			<targetParams>
+				<canTargetPawns>true</canTargetPawns>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>true</canTargetBuildings>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="Embergarden.CompProperties_AbilityRocketBarrage">
+				<projectileDef>CinderProj_IncendiaryRocket</projectileDef>
+				<rocketCount>16</rocketCount>
+				<scatterRadius>10</scatterRadius>
+				<ticksBetweenRockets>4</ticksBetweenRockets>
+				<soundPerRocket>RocketswarmLauncher_Fire</soundPerRocket>
+				<launchOffsetsSouth>
+					<li>(-1.35, 0, 1.20)</li>
+					<li>(1.35, 0, 1.20)</li>
+					<li>(-1.35, 0, 0.70)</li>
+					<li>(1.35, 0, 0.70)</li>
+				</launchOffsetsSouth>
+				<launchOffsetsNorth>
+					<li>(-1.35, 0, 1.05)</li>
+					<li>(1.35, 0, 1.05)</li>
+					<li>(-1.35, 0, 0.05)</li>
+					<li>(1.35, 0, 0.05)</li>
+				</launchOffsetsNorth>
+				<launchOffsetsEast>
+					<li>(0.70, 0, 2.55)</li>
+					<li>(0.70, 0, 1.45)</li>
+				</launchOffsetsEast>
+				<launchOffsetsWest>
+					<li>(-0.70, 0, 2.55)</li>
+					<li>(-0.70, 0, 1.45)</li>
+				</launchOffsetsWest>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<AbilityDef>
+		<defName>Cinder_DemolitionBombing</defName>
+		<label>Demolition bombing</label>
+		<description>Launch a rolling demolition bomb that travels along the ground and detonates 1 second after stopping, dealing massive demolish and erosion damage.</description>
+		<iconPath>UI/Abilities/DemolitionBombing</iconPath>
+		<charges>2</charges>
+		<cooldownPerCharge>true</cooldownPerCharge>
+		<cooldownTicksRange>300000</cooldownTicksRange>
+		<statBases>
+			<Ability_EffectRadius>4</Ability_EffectRadius>
+		</statBases>
+		<aiCanUse>true</aiCanUse>
+		<writeCombatLog>true</writeCombatLog>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>2</warmupTime>
+			<range>32.9</range>
+			<minRange>8.9</minRange>
+			<soundCast>ThrowGrenade</soundCast>
+			<ai_AvoidFriendlyFireRadius>5</ai_AvoidFriendlyFireRadius>
+			<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>true</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="CompProperties_AbilityLaunchProjectile">
+				<projectileDef>CinderProj_RollingDemolitionBomb</projectileDef>
+			</li>
+			<li Class="Embergarden.CompProperties_AbilityCastInterval">
+				<cooldownTicks>2500</cooldownTicks>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<AbilityDef>
+		<defName>Cinder_SuperHeavyJump</defName>
+		<label>Super-heavy jump</label>
+		<description>Leap toward a target location with heavy thrusters, crushing, knocking back and stunning all surrounding units on landing.</description>
+		<iconPath>UI/Abilities/SuperHeavyJump</iconPath>
+		<charges>3</charges>
+		<cooldownPerCharge>true</cooldownPerCharge>
+		<cooldownTicksRange>60000</cooldownTicksRange>
+		<hostile>false</hostile>
+		<aiCanUse>true</aiCanUse>
+		<writeCombatLog>true</writeCombatLog>
+		<verbProperties>
+			<verbClass>Embergarden.Verb_CastAbilitySuperHeavyJump</verbClass>
+			<label>jump</label>
+			<violent>false</violent>
+			<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+			<warmupTime>1</warmupTime>
+			<range>18</range>
+			<requireLineOfSight>false</requireLineOfSight>
+			<soundCast>Longjump_Jump</soundCast>
+			<soundLanding>Longjump_Land</soundLanding>
+			<flyWithCarriedThing>false</flyWithCarriedThing>
+			<ai_AvoidFriendlyFireRadius>3.9</ai_AvoidFriendlyFireRadius>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetPawns>false</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
+			</targetParams>
+		</verbProperties>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SuperHeavyJump">
+				<flyerDef>Cinder_PawnFlyer_SuperHeavyJump</flyerDef>
+				<impactRadius>3</impactRadius>
+			</li>
+		</modExtensions>
+	</AbilityDef>
+
+	<DamageDef ParentName="Cinder_Bomb">
+		<defName>Cinder_ArmorPiercingBomb</defName>
+		<label>armor-piercing bomb</label>
+		<workerClass>DamageWorker_AddInjury</workerClass>
+		<isExplosive>False</isExplosive>
+		<externalViolence>False</externalViolence>
+		<explosionCellFleck>BlastFlame</explosionCellFleck>
+		<hasForcefulImpact>true</hasForcefulImpact>
+		<explosionColorCenter>(1, 0.75, 0.4)</explosionColorCenter>
+		<explosionColorEdge>(1, 0.4, 0.15)</explosionColorEdge>
+		<expolosionPropagationSpeed>0.4</expolosionPropagationSpeed>
+		<additionalHediffs>
+			<li>
+				<hediff>Cinder_ErosionDisability</hediff>
+				<severityPerDamageDealt>5</severityPerDamageDealt>
+				<inverseStatScaling>true</inverseStatScaling>
+				<victimSeverityScalingByInvBodySize>true</victimSeverityScalingByInvBodySize>
+			</li>
+		</additionalHediffs>
+	</DamageDef>
+
+	<DamageDef ParentName="BluntBase">
+		<defName>Cinder_DemolishBomb</defName>
+		<label>demolition bomb</label>
+		<buildingDamageFactor>10</buildingDamageFactor>
+		<buildingDamageFactorImpassable>0.75</buildingDamageFactorImpassable>
+		<explosionAffectOutsidePartsOnly>false</explosionAffectOutsidePartsOnly>
+		<isExplosive>true</isExplosive>
+		<explosionHeatEnergyPerCell>5</explosionHeatEnergyPerCell>
+		<explosionCellFleck>BlastFlame</explosionCellFleck>
+		<explosionColorCenter>(1, 0.75, 0.4)</explosionColorCenter>
+		<explosionColorEdge>(1, 0.4, 0.15)</explosionColorEdge>
+		<soundExplosion>Explosion_Bomb</soundExplosion>
+	</DamageDef>
+
+	<DamageDef ParentName="Cinder_Bomb">
+		<defName>Cinder_BombB_FullRadius</defName>
+		<label>bomb</label>
+		<workerClass>Embergarden.DamageWorker_VaporizeFullRadius</workerClass>
+		<isExplosive>False</isExplosive>
+		<externalViolence>False</externalViolence>
+		<explosionCellFleck>BlastDry</explosionCellFleck>
+		<hasForcefulImpact>true</hasForcefulImpact>
+		<explosionColorCenter>(1, 0.5, 0.3)</explosionColorCenter>
+		<expolosionPropagationSpeed>0.4</expolosionPropagationSpeed>
+		<additionalHediffs>
+			<li>
+				<hediff>Cinder_ErosionDisability</hediff>
+				<severityPerDamageDealt>5</severityPerDamageDealt>
+				<inverseStatScaling>true</inverseStatScaling>
+				<victimSeverityScalingByInvBodySize>true</victimSeverityScalingByInvBodySize>
+			</li>
+		</additionalHediffs>
+	</DamageDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>CinderProj_ArmorPiercingRocket</defName>
+		<label>armor-piercing rocket</label>
+		<thingClass>Projectile_Explosive</thingClass>
+		<graphicData>
+			<texPath>Things/Weapons/ArmorPiercingRocket</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.4, 1.4)</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Cinder_ArmorPiercingBomb</damageDef>
+			<damageAmountBase>300</damageAmountBase>
+			<armorPenetrationBase>1.5</armorPenetrationBase>
+			<explosionRadius>1</explosionRadius>
+			<speed>60</speed>
+			<flyOverhead>true</flyOverhead>
+			<soundExplode>Explosion_Bomb</soundExplode>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>CinderProj_IncendiaryRocket</defName>
+		<label>incendiary rocket</label>
+		<thingClass>Projectile_Explosive</thingClass>
+		<graphicData>
+			<texPath>Things/Weapons/IncendiaryRocket</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.4, 1.4)</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Flame</damageDef>
+			<damageAmountBase>50</damageAmountBase>
+			<armorPenetrationBase>1.0</armorPenetrationBase>
+			<explosionRadius>1.5</explosionRadius>
+			<preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+			<preExplosionSpawnChance>0.6</preExplosionSpawnChance>
+			<explosionChanceToStartFire>1.0</explosionChanceToStartFire>
+			<ai_IsIncendiary>true</ai_IsIncendiary>
+			<speed>60</speed>
+			<flyOverhead>true</flyOverhead>
+			<soundExplode>Explosion_Flame</soundExplode>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>CinderProj_RollingDemolitionBomb</defName>
+		<label>rolling demolition bomb</label>
+		<thingClass>Embergarden.Projectile_RollingBomb</thingClass>
+		<graphicData>
+			<texPath>Things/Weapons/SphericalExplosive</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.0, 1.0)</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Cinder_DemolishBomb</damageDef>
+			<damageAmountBase>800</damageAmountBase>
+			<armorPenetrationBase>1.0</armorPenetrationBase>
+			<explosionRadius>4</explosionRadius>
+			<explosionDelay>60</explosionDelay>
+			<speed>7.17</speed>
+			<arcHeightFactor>0</arcHeightFactor>
+			<soundExplode>Explosion_GiantBomb</soundExplode>
+			<screenShakeFactor>1.5</screenShakeFactor>
+		</projectile>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_RollingBomb">
+				<spinDegreesPerCell>131.5</spinDegreesPerCell>
+				<secondaryExplosionRadius>4</secondaryExplosionRadius>
+				<secondaryDamageDef>Cinder_BombB_FullRadius</secondaryDamageDef>
+				<secondaryDamageAmount>400</secondaryDamageAmount>
+				<secondaryArmorPenetration>1.5</secondaryArmorPenetration>
+				<stopOnImpassableEdifice>true</stopOnImpassableEdifice>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="PawnFlyerBase">
+		<defName>Cinder_PawnFlyer_SuperHeavyJump</defName>
+		<label>super-heavy jump</label>
+		<thingClass>Embergarden.PawnFlyer_SuperHeavyJump</thingClass>
+		<pawnFlyer>
+			<flightDurationMin>0.5</flightDurationMin>
+			<flightSpeed>14</flightSpeed>
+			<heightFactor>2.5</heightFactor>
+		</pawnFlyer>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SuperHeavyJump">
+				<impactRadius>3</impactRadius>
+				<impactDamageDef>Crush</impactDamageDef>
+				<impactDamageAmount>20</impactDamageAmount>
+				<impactArmorPenetration>0.5</impactArmorPenetration>
+				<stunTicks>180</stunTicks>
+				<knockbackDistance>3</knockbackDistance>
+				<knockbackMaxBodySize>0</knockbackMaxBodySize>
+			</li>
+		</modExtensions>
+	</ThingDef>
 </Defs>

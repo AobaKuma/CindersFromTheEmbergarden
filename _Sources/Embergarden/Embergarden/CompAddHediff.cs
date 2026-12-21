@@ -19,18 +19,36 @@ namespace Embergarden
             TryRegenHediff();
         }
 
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && Props.unlockedHediffs != null
+                && parent is Pawn pawn && CanApplyTo(pawn))
+                UnlockRegeneration(pawn);
+        }
+
         protected void TryRegenHediff()
         {
-            if (parent is Pawn p)
+            if (parent is not Pawn pawn || !CanApplyTo(pawn)) return;
+
+            foreach (var def in Props.hediffDefs)
             {
-                if (Props.skipPawnKindDefs.Any() && Props.skipPawnKindDefs.Contains(p.kindDef)) return;
-                foreach (var def in Props.hediffDefs)
-                {
-                    if (!p.health?.hediffSet.HasHediff(def) ?? false)
-                    {
-                        p.health.AddHediff(def);
-                    }
-                }
+                if (!pawn.health.hediffSet.HasHediff(def)) pawn.health.AddHediff(def);
+            }
+
+            UnlockRegeneration(pawn);
+        }
+
+        private bool CanApplyTo(Pawn pawn) => pawn.health != null && !Props.skipPawnKindDefs.Contains(pawn.kindDef);
+
+        private void UnlockRegeneration(Pawn pawn)
+        {
+            if (Props.unlockedHediffs == null) return;
+
+            foreach (var def in Props.unlockedHediffs)
+            {
+                var regen = pawn.health.hediffSet.GetFirstHediffOfDef(def)?.TryGetComp<HediffComp_Regen>();
+                if (regen != null) regen.Unlocked = true;
             }
         }
     }
@@ -43,6 +61,8 @@ namespace Embergarden
         }
 
         public List<HediffDef> hediffDefs = new List<HediffDef>();
+
+        public List<HediffDef> unlockedHediffs;
 
         public List<PawnKindDef> skipPawnKindDefs = new List<PawnKindDef>();
     }

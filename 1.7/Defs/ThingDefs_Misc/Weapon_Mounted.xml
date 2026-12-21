@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThingDef Name="Cinder_MountedGun" ParentName="BaseGun" Abstract="True">
 		<tradeability>None</tradeability>
@@ -304,5 +304,59 @@
 				<isAlternately>true</isAlternately>
 			</li>
 		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="Cinder_MountedGun">
+		<defName>Cinder_Mounted_40mmShotgunPod</defName>
+		<label>40mm shotgun pod</label>
+		<description>A compact 40mm shotgun pod mounted on the stilt crossbow. Fires a dense spread of pellets at close range.</description>
+		<graphicData>
+			<texPath>Things/Pawn/Mech/EXOturret_thin</texPath>
+			<drawSize>1.20</drawSize>
+		</graphicData>
+		<statBases>
+			<AccuracyTouch>0.80</AccuracyTouch>
+			<AccuracyShort>0.97</AccuracyShort>
+			<AccuracyMedium>0.77</AccuracyMedium>
+			<AccuracyLong>0.64</AccuracyLong>
+			<RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>CinderBullet_40mmShotgunPod</defaultProjectile>
+				<warmupTime>0</warmupTime>
+				<defaultCooldownTime>2</defaultCooldownTime>
+				<range>17.9</range>
+				<burstShotCount>1</burstShotCount>
+				<soundCast>Shot_Shotgun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>CinderBullet_40mmShotgunPod</defName>
+		<label>40mm shotgun pellet</label>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Shotgun</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>25</damageAmountBase>
+			<armorPenetrationBase>0.5</armorPenetrationBase>
+			<stoppingPower>3</stoppingPower>
+			<speed>55</speed>
+			<extraDamages>
+				<li>
+					<def>Cinder_ExtraBullet</def>
+					<amount>10</amount>
+					<armorPenetration>0.5</armorPenetration>
+				</li>
+			</extraDamages>
+		</projectile>
 	</ThingDef>
 </Defs>

@@ -67,6 +67,14 @@
 				<screenShakeFactor>0</screenShakeFactor>
 				<doSoundEffects>false</doSoundEffects>
 			</li>
+			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<size>(2.4, 2.0)</size>
+				<sizeEastWest>(2.1, 2.5)</sizeEastWest>
+				<offsetNorth>(0, -0.02)</offsetNorth>
+				<offsetSouth>(0, 0)</offsetSouth>
+				<offsetEast>(0.05, 0.12)</offsetEast>
+				<bracketScale>1.05</bracketScale>
+			</li>
 		</modExtensions>
 		<description>A three meter high heavy armored assault walking machine with astonishing ammunition carrying capacity, like a walking armed helicopter, capable of leveling enemy positions with eight Hellfire missiles.</description>
 		<tools>

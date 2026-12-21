@@ -272,6 +272,16 @@
             <Cinder_ChunkSlag>2</Cinder_ChunkSlag>
 			<Cinder_ErodedMechComponent>1</Cinder_ErodedMechComponent>
         </killedLeavings>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SelectionBracket">
+				<size>(3.0, 2.6)</size>
+				<sizeEastWest>(2.3, 2.8)</sizeEastWest>
+				<offsetNorth>(0, 0.28)</offsetNorth>
+				<offsetSouth>(0, 0.35)</offsetSouth>
+				<offsetEast>(-0.07, 0.34)</offsetEast>
+				<bracketScale>1.1</bracketScale>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<PawnKindDef ParentName="BaseMechanoidKind">

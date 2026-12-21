@@ -11,24 +11,26 @@ namespace Embergarden
         public static bool Prefix(Pawn pawn, Vector3 drawPos, Rot4 facing, PawnRenderFlags flags)
         {
 
-            CompVehicleWeapon compWeapon = CompVehicleWeapon.cachedVehicldesPawns.TryGetValue(pawn);
+            CompVehicleWeapon compWeapon = CompVehicleWeapon.cachedVehicldesPawns.TryGetValue(pawn)
+                ?? pawn.TryGetComp<CompVehicleWeapon>();
 
             if (compWeapon != null)
             {
                 Pawn vehicle = (Pawn)compWeapon.parent;
                 if (vehicle.equipment != null && vehicle.equipment.Primary != null)
                 {
-                    DrawTuret(vehicle, compWeapon, vehicle.equipment.Primary);
+                    DrawTuret(vehicle, compWeapon, vehicle.equipment.Primary, drawPos, facing);
                 }
                 return false;
             }
             return true;
         }
-        public static void DrawTuret(Pawn pawn, CompVehicleWeapon compWeapon, Thing equipment)
+        public static void DrawTuret(Pawn pawn, CompVehicleWeapon compWeapon, Thing equipment, Vector3 drawPos, Rot4 facing)
         {
             float aimAngle = compWeapon.CurrentAngle;
-            Vector3 drawLoc = pawn.DrawPos + compWeapon.GetOffsetByRot();
-            drawLoc.y += Altitudes.AltInc * compWeapon.Props.drawData.LayerForRot(pawn.Rotation, 1);
+            DrawData drawData = compWeapon.Props.drawData;
+            Vector3 drawLoc = drawPos + (drawData?.OffsetForRot(facing) ?? Vector3.zero);
+            drawLoc.y += Altitudes.AltInc * (drawData?.LayerForRot(facing, 1) ?? 1);
             float num = aimAngle - 90f;
             num += equipment.def.equippedAngleOffset;
             Mesh mesh;
