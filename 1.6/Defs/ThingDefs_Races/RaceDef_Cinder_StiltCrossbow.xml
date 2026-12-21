@@ -272,7 +272,7 @@
     <allowInMechClusters>false</allowInMechClusters>
     <race>Cinder_Mech_StiltCrossbow</race>
     <isFighter>true</isFighter>
-    <combatPower>2200</combatPower>                                               <!--威脅點數-->
+    <combatPower>2000</combatPower>                                               <!--威脅點數-->
     <maxPerGroup>1</maxPerGroup>                                                 <!--單個集群內的數量-->
     <isBoss>true</isBoss>
     <lifeStages>                                                                 <!--身體圖片-->
