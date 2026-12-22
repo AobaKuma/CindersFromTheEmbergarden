@@ -940,6 +940,8 @@
 					<Cinder_BombB>0.25</Cinder_BombB>
 					<Cinder_BombC>0.25</Cinder_BombC>
 					<Cinder_BombD>0.25</Cinder_BombD>
+					<Cinder_BombE>0.25</Cinder_BombE>
+					<Cinder_BombF>0.1</Cinder_BombF>
 					<Stun>0</Stun>
 			    </damageFactors>
 				<statOffsets>
