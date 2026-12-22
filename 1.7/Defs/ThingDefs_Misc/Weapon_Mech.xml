@@ -179,17 +179,17 @@
 			<drawSize>(1.5, 1.5)</drawSize>
 		</graphicData>
 		<projectile>
-			<damageDef>Cinder_Bomb</damageDef>
+			<damageDef>Cinder_BombF</damageDef>
 			<damageAmountBase>400</damageAmountBase>
 			<armorPenetrationBase>1</armorPenetrationBase>
-			<speed>65</speed>
+			<speed>90</speed>
 			<explosionRadius>3</explosionRadius>
 			<screenShakeFactor>1.5</screenShakeFactor>
 		</projectile>
 		<comps>
 			<li Class="CompProperties_Explosive">
 				<explosiveRadius>2.5</explosiveRadius>
-				<explosiveDamageType>Cinder_BombB</explosiveDamageType>
+				<explosiveDamageType>Cinder_BombE</explosiveDamageType>
 				<damageAmountBase>400</damageAmountBase>
 				<armorPenetrationBase>10</armorPenetrationBase>
 				<startWickHitPointsPercent>0.2</startWickHitPointsPercent>
@@ -290,7 +290,7 @@
 			<li Class="CompProperties_Explosive">
 				<explosiveRadius>4.9</explosiveRadius>
 				<explosiveDamageType>Cinder_BombB</explosiveDamageType>
-				<damageAmountBase>150</damageAmountBase>
+				<damageAmountBase>250</damageAmountBase>
 				<armorPenetrationBase>15</armorPenetrationBase>
 				<startWickHitPointsPercent>0.2</startWickHitPointsPercent>
 				<wickTicks>15</wickTicks>
@@ -341,9 +341,34 @@
 		<combatLogRules>Damage_Bomb</combatLogRules>
 		<corpseDamageFactor>0.1</corpseDamageFactor>
 	</DamageDef>
+	
+    <DamageDef ParentName="Cinder_Bomb">
+		<defName>Cinder_BombF</defName>
+		<label>bomb</label>
+	</DamageDef>
 
 	<DamageDef ParentName="Cinder_Bomb">
 		<defName>Cinder_BombB</defName>
+		<label>bomb</label>
+		<isExplosive>False</isExplosive>
+		<externalViolence>False</externalViolence>
+		<workerClass>DamageWorker_Vaporize</workerClass>
+		<explosionCellFleck>BlastDry</explosionCellFleck>
+		<hasForcefulImpact>true</hasForcefulImpact>
+		<explosionColorCenter>(1, 0.5, 0.3)</explosionColorCenter>
+		<expolosionPropagationSpeed>0.4</expolosionPropagationSpeed>
+		<additionalHediffs>
+			<li>
+				<hediff>Cinder_ErosionDisability</hediff>
+				<severityPerDamageDealt>5</severityPerDamageDealt>
+				<inverseStatScaling>true</inverseStatScaling>
+				<victimSeverityScalingByInvBodySize>true</victimSeverityScalingByInvBodySize>
+			</li>
+		</additionalHediffs>
+	</DamageDef>
+	
+	<DamageDef ParentName="Cinder_Bomb">
+		<defName>Cinder_BombE</defName>
 		<label>bomb</label>
 		<isExplosive>False</isExplosive>
 		<externalViolence>False</externalViolence>

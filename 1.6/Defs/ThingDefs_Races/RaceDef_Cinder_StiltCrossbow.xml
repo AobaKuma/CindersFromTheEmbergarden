@@ -59,8 +59,12 @@
 				<multiplier>0</multiplier>
 			</li>
 			<li>
-				<damageDef>Cinder_BombB</damageDef>
-				<multiplier>0.75</multiplier>
+				<damageDef>Cinder_BombE</damageDef>
+				<multiplier>0.1</multiplier>
+			</li>
+			<li>
+				<damageDef>Cinder_BombF</damageDef>
+				<multiplier>0.5</multiplier>
 			</li>
     </damageMultipliers>
     <race>
