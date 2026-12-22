@@ -291,6 +291,11 @@
 		<defName>Cinder_Mech_ErodedEXO</defName>
 		<label>eroded exoskeleton</label>
 		<race>Cinder_Mech_ErodedEXO</race>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SealingMode">
+				<buildingDef>Cinder_ErodedEXOBuliding</buildingDef>
+			</li>
+		</modExtensions>
 		<combatPower>900</combatPower>
          <maxPerGroup>3</maxPerGroup>
 		 <allowInMechClusters>false</allowInMechClusters>
@@ -323,6 +328,7 @@
 		</lifeStages>
 		<abilities>
       <li>Cinder_LaunchHellfireMissile</li>
+      <li>Cinder_SealingMode</li>
     </abilities>
 		<weaponMoney>9999~9999</weaponMoney>
 		<weaponTags>

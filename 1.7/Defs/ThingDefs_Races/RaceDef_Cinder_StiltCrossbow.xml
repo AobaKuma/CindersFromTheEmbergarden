@@ -263,7 +263,7 @@
       <Cinder_ChunkSlag>10</Cinder_ChunkSlag>
     </butcherProducts>
     <killedLeavingsPlayerHostile>
-      <Cinder_AmorphousNeuralSpine>1</Cinder_AmorphousNeuralSpine>
+      <Cinder_AmorphousNeuralSpine>2</Cinder_AmorphousNeuralSpine>
     </killedLeavingsPlayerHostile>
     <castEdgeShadows>false</castEdgeShadows>
     <staticSunShadowHeight>0</staticSunShadowHeight>
@@ -275,6 +275,11 @@
     <label>Stilt crossbow</label>
     <allowInMechClusters>false</allowInMechClusters>
     <race>Cinder_Mech_StiltCrossbow</race>
+    <modExtensions>
+      <li Class="Embergarden.DefModExtension_SealingMode">
+        <buildingDef>Cinder_StiltCrossbowBuilding</buildingDef>
+      </li>
+    </modExtensions>
     <isFighter>true</isFighter>
     <combatPower>2000</combatPower>                                               <!--威脅點數-->
     <maxPerGroup>1</maxPerGroup>                                                 <!--單個集群內的數量-->
@@ -317,6 +322,7 @@
       <li>Cinder_IncendiaryRocketBarrage</li>
       <li>Cinder_DemolitionBombing</li>
       <li>Cinder_SuperHeavyJump</li>
+      <li>Cinder_SealingMode</li>
     </abilities>
 	
 	<startingHediffs>

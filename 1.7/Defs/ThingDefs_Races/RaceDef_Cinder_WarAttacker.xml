@@ -253,6 +253,11 @@
 		<defName>Cinder_Mech_WarAttacker</defName>
 		<label>war attacker</label>
 		<race>Cinder_Mech_WarAttacker</race>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SealingMode">
+				<buildingDef>Cinder_WarAttackerBuliding</buildingDef>
+			</li>
+		</modExtensions>
 		<combatPower>1300</combatPower>
 		<maxPerGroup>2</maxPerGroup>
 		<allowInMechClusters>false</allowInMechClusters>
@@ -285,6 +290,7 @@
 		</lifeStages>
 		<abilities>
 			<li>Cinder_LaunchHellfireMissileB</li>
+			<li>Cinder_SealingMode</li>
 		</abilities>
 		<weaponMoney>9999~9999</weaponMoney>
 		<weaponTags>

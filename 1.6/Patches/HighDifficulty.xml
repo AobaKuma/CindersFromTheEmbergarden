@@ -385,6 +385,7 @@
                           <li>Cinder_IncendiaryRocketBarrage</li>
                           <li>Cinder_DemolitionBombing</li>
                           <li>Cinder_SuperHeavyJump</li>
+                          <li>Cinder_SealingMode</li>
                          </abilities>
 					</value>
 				</li>

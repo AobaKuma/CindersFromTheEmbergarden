@@ -6,4 +6,9 @@
 		<reportString>using serum.</reportString>
 		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
 	</JobDef>
+	<JobDef>
+		<defName>Cinder_SealMechanoid</defName>
+		<driverClass>Embergarden.JobDriver_SealMechanoid</driverClass>
+		<reportString>sealing.</reportString>
+	</JobDef>
 </Defs>

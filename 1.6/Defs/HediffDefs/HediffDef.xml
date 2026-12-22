@@ -319,7 +319,7 @@
 		<defName>Cinder_PolymerActivation</defName>
 		<label>polymer activation</label>
 		<labelNoun>polymer activation</labelNoun>
-		<description>The amorphous polymer inside this unit has been activated, resulting in a significant increase in armor strength.</description>
+		<description>The amorphous polymer inside this unit has been activated, resulting in a significant increase in armor strength.\n\nIt can greatly reduce damage from high-damage single melee attacks.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(254, 216, 130)</defaultLabelColor>
 		<maxSeverity>1</maxSeverity>
@@ -356,6 +356,10 @@
 			<li Class="HediffCompProperties_SeverityPerDay">
 				<severityPerDay>-0.5</severityPerDay>
 				<showDaysToRecover>true</showDaysToRecover>
+			</li>
+			<li Class="Embergarden.HediffCompProperties_PolymerActivation">
+				<threshold>36</threshold>
+				<logMultiplier>6</logMultiplier>
 			</li>
 		</comps>
 	</HediffDef>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: Sealing mode -->
+  <Cinder_SealingMode.label>封存模式</Cinder_SealingMode.label>
+  <!-- EN: Shut down this mechanoid and put it into a sealed state. It will be reinitialized when reactivated. -->
+  <Cinder_SealingMode.description>让此机兵停机并进入封存状态，重启后会将该机兵初始化。</Cinder_SealingMode.description>
+</LanguageData>

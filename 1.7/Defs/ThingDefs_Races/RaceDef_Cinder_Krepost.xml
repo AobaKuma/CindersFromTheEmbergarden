@@ -623,6 +623,11 @@
     <label>Tombstone</label>
     <allowInMechClusters>false</allowInMechClusters>
     <race>Cinder_Mech_Krepost</race>
+    <modExtensions>
+      <li Class="Embergarden.DefModExtension_SealingMode">
+        <buildingDef>Cinder_erodedKrepostBuliding</buildingDef>
+      </li>
+    </modExtensions>
     <isFighter>true</isFighter>
     <combatPower>1800</combatPower>                                               <!--威脅點數-->
     <maxPerGroup>2</maxPerGroup>                                                 <!--單個集群內的數量-->
@@ -662,6 +667,7 @@
     <abilities>
       <li>Cinder_AmorphousIED</li>
 	  <li>Cinder_EternalFearAbility</li>
+      <li>Cinder_SealingMode</li>
     </abilities>
 	
 	<startingHediffs>
@@ -685,6 +691,11 @@
     <label>Imitation Tombstone</label>
     <allowInMechClusters>false</allowInMechClusters>
     <race>Cinder_Mech_Tombstone</race>
+    <modExtensions>
+      <li Class="Embergarden.DefModExtension_SealingMode">
+        <buildingDef>Cinder_erodedKrepostBuliding</buildingDef>
+      </li>
+    </modExtensions>
     <isFighter>true</isFighter>
     <combatPower>1200</combatPower>                                               <!--威脅點數-->
     <maxPerGroup>3</maxPerGroup>                                                 <!--單個集群內的數量-->
@@ -723,6 +734,7 @@
     <techHediffsMoney>9999~9999</techHediffsMoney>
     <abilities>
       <li>Cinder_AmorphousIED</li>
+      <li>Cinder_SealingMode</li>
     </abilities>
   </PawnKindDef>
   
@@ -731,6 +743,11 @@
     <label>Mass production Tombstone</label>
     <allowInMechClusters>false</allowInMechClusters>
     <race>Cinder_Mech_Tombstone</race>
+    <modExtensions>
+      <li Class="Embergarden.DefModExtension_SealingMode">
+        <buildingDef>Cinder_erodedKrepostBuliding</buildingDef>
+      </li>
+    </modExtensions>
     <isFighter>true</isFighter>
     <combatPower>1400</combatPower>                                               <!--威脅點數-->
     <maxPerGroup>3</maxPerGroup>                                                 <!--單個集群內的數量-->
@@ -769,6 +786,7 @@
     <techHediffsMoney>9999~9999</techHediffsMoney>
     <abilities>
       <li>Cinder_AmorphousIED</li>
+      <li>Cinder_SealingMode</li>
     </abilities>
 	
 	<startingHediffs>

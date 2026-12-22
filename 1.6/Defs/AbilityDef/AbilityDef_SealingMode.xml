@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef>
+    <defName>Cinder_SealingMode</defName>
+    <label>Sealing mode</label>
+    <description>Shut down this mechanoid and put it into a sealed state. It will be reinitialized when reactivated.</description>
+    <iconPath>UI/Abilities/SealingMode</iconPath>
+    <cooldownTicksRange>600000</cooldownTicksRange> <!-- 10 days -->
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <aiCanUse>false</aiCanUse>
+    <ai_IsOffensive>false</ai_IsOffensive>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <gizmoClass>Embergarden.Command_SealingMode</gizmoClass>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0</warmupTime>
+      <range>0</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+</Defs>

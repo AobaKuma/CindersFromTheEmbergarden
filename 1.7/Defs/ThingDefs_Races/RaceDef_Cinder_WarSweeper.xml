@@ -314,6 +314,11 @@
 		<defName>Cinder_Mech_WarSweeper</defName>
 		<label>war sweeper</label>
 		<race>Cinder_Mech_WarSweeper</race>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_SealingMode">
+				<buildingDef>Cinder_WarSweeperBuliding</buildingDef>
+			</li>
+		</modExtensions>
 		 <combatPower>1100</combatPower>
          <maxPerGroup>2</maxPerGroup>
 		 <allowInMechClusters>false</allowInMechClusters>
@@ -344,6 +349,9 @@
 				</bodyGraphicData>
 			</li>
 		</lifeStages>
+		<abilities>
+			<li>Cinder_SealingMode</li>
+		</abilities>
 		<weaponMoney>9999~9999</weaponMoney>
 		<weaponTags>
 			<li>Cinder_GiantMiniGun</li>
