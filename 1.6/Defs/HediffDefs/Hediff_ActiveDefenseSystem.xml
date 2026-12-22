@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>Cinder_ActiveDefenseSystem</defName>
+    <label>"Scorched Veil" active defense system</label>
+    <description>An active defense system that uses special amorphous interceptor rounds. Because of properties that are not yet clearly understood, it completely destroys incoming projectiles of excessive energy.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <alwaysAllowMothballCached>true</alwaysAllowMothballCached>
+    <comps>
+      <li Class="Embergarden.HediffCompProperties_ActiveDefenseSystem">
+        <threshold>801</threshold>
+        <!-- 主动模式期间的拦截阈值；由 APS 主动模式能力触发。 -->
+        <activeModeThreshold>25</activeModeThreshold>
+        <activeModeHediff>Cinder_ActiveDefenseSystemActiveMode</activeModeHediff>
+        <!-- 仅限制视觉爆炸的冷却；伤害豁免始终生效。 -->
+        <cooldownTicks>60</cooldownTicks>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

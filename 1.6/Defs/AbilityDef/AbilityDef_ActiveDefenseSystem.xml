@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef>
+    <defName>Cinder_ActiveDefenseSystemActive</defName>
+    <label>APS active mode</label>
+    <description>Activate active mode, intercepting almost all projectiles.</description>
+    <iconPath>UI/Abilities/CinderAPS</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange> <!-- 12 hours -->
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <aiCanUse>true</aiCanUse>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0</warmupTime>
+      <!-- Must stay the longest range among the Stilt's abilities so the AI checks
+           this ability first when it selects an offensive ability. -->
+      <range>60</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+      <targetable>true</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Embergarden.CompProperties_AbilityActiveDefenseMode">
+        <hediffDef>Cinder_ActiveDefenseSystemActiveMode</hediffDef>
+        <replaceExisting>true</replaceExisting>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

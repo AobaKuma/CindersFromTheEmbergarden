@@ -89,10 +89,14 @@
           <li>Cinder_Regen</li>
           <li>Cinder_Crush</li>
 		  <li>Cinder_RegeneratedArmorPlate</li>
+		  <li>Cinder_ActiveDefenseSystem</li>
         </hediffDefs>
         <unlockedHediffs>
           <li>Cinder_Regen</li>
         </unlockedHediffs>
+        <grantedAbilities>
+          <li>Cinder_ActiveDefenseSystemActive</li>
+        </grantedAbilities>
       </li>
       <li Class="Embergarden.CompProperties_VehicleWeapon">
         <defaultWeapon>Cinder_MechGun_Twin2A42A</defaultWeapon>
@@ -308,6 +312,7 @@
     <techHediffsChance>1</techHediffsChance>
     <techHediffsMoney>9999~9999</techHediffsMoney>
     <abilities>
+      <li>Cinder_ActiveDefenseSystemActive</li>
       <li>Cinder_ArmorPiercingRocketBarrage</li>
       <li>Cinder_IncendiaryRocketBarrage</li>
       <li>Cinder_DemolitionBombing</li>

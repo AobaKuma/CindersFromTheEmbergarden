@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   <!-- EN: amorphous ember -->
   <Cinder_Setting>无定形余烬</Cinder_Setting>
@@ -37,4 +37,5 @@
   <StatsReport_BurstShotSpeedMultiplier>射速倍率</StatsReport_BurstShotSpeedMultiplier>
   <!-- EN: Stopping power offset -->
   <StatsReport_AdditionalStoppingPower>抑止能力偏移</StatsReport_AdditionalStoppingPower>
+  <Cinder_ActiveDefenseSystem_ThresholdInfo>达到或高于{0}的伤害会被拦截</Cinder_ActiveDefenseSystem_ThresholdInfo>
 </LanguageData>

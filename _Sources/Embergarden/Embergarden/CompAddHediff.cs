@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using RimWorld;
 using Verse;
 
 namespace Embergarden
@@ -17,6 +18,7 @@ namespace Embergarden
         {
             base.PostSpawnSetup(respawningAfterLoad);
             TryRegenHediff();
+            GrantAbilities();
         }
 
         public override void PostExposeData()
@@ -41,6 +43,42 @@ namespace Embergarden
 
         private bool CanApplyTo(Pawn pawn) => pawn.health != null && !Props.skipPawnKindDefs.Contains(pawn.kindDef);
 
+        private void GrantAbilities()
+        {
+            if (parent is not Pawn pawn || !CanApplyTo(pawn) || pawn.abilities == null ||
+                Props.grantedAbilities.NullOrEmpty())
+            {
+                return;
+            }
+
+            bool changed = false;
+            for (int i = Props.grantedAbilities.Count - 1; i >= 0; i--)
+            {
+                AbilityDef def = Props.grantedAbilities[i];
+                if (def == null) continue;
+
+                if (pawn.abilities.GetAbility(def) == null)
+                {
+                    pawn.abilities.GainAbility(def);
+                    changed = true;
+                }
+
+                int index = pawn.abilities.abilities.FindIndex(a => a.def == def);
+                if (index > 0)
+                {
+                    Ability ability = pawn.abilities.abilities[index];
+                    pawn.abilities.abilities.RemoveAt(index);
+                    pawn.abilities.abilities.Insert(0, ability);
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                pawn.abilities.Notify_TemporaryAbilitiesChanged();
+            }
+        }
+
         private void UnlockRegeneration(Pawn pawn)
         {
             if (Props.unlockedHediffs == null) return;
@@ -63,6 +101,8 @@ namespace Embergarden
         public List<HediffDef> hediffDefs = new List<HediffDef>();
 
         public List<HediffDef> unlockedHediffs;
+
+        public List<AbilityDef> grantedAbilities = new List<AbilityDef>();
 
         public List<PawnKindDef> skipPawnKindDefs = new List<PawnKindDef>();
     }

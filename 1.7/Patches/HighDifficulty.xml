@@ -381,6 +381,7 @@
 					<xpath>Defs/PawnKindDef[defName="Cinder_Mech_StiltCrossbow"]/abilities</xpath>
 					<value>
                         <abilities>
+                          <li>Cinder_ActiveDefenseSystemActive</li>
                           <li>Cinder_IncendiaryRocketBarrage</li>
                           <li>Cinder_DemolitionBombing</li>
                           <li>Cinder_SuperHeavyJump</li>
