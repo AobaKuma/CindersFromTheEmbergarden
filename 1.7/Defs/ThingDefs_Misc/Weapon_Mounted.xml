@@ -328,7 +328,7 @@
 				<defaultProjectile>CinderBullet_40mmShotgunPod</defaultProjectile>
 				<warmupTime>0</warmupTime>
 				<defaultCooldownTime>2</defaultCooldownTime>
-				<range>17.9</range>
+				<range>22.9</range>
 				<burstShotCount>1</burstShotCount>
 				<soundCast>Shot_Shotgun</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
