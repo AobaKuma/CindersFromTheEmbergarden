@@ -1421,7 +1421,7 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>CinderBullet_Hellfire</defaultProjectile>
 				<minRange>9.9</minRange>
-				<range>34.9</range>
+				<range>48</range>
 				<warmupTime>8</warmupTime>
 				<burstShotCount>1</burstShotCount>
 				<soundCast>InfernoCannon_Fire</soundCast>

@@ -61,7 +61,28 @@ namespace Embergarden
             }
 
             Thing instigator = dinfo.Instigator;
-            if (instigator == null || !instigator.HostileTo(parent.pawn))
+
+            // A projectile normally has no faction of its own, and the secondary
+            // explosion of a projectile is attributed to that projectile instead of
+            // its launcher. Resolve the launcher when possible.
+            if (instigator is Projectile projectile && projectile.Launcher != null)
+            {
+                instigator = projectile.Launcher;
+            }
+
+            if (areaDamage)
+            {
+                // Source-less area damage (for example, an explosion whose source is
+                // missing or factionless) is still in the active defense system's
+                // interception scope. Only reject area damage with a known,
+                // non-hostile source.
+                if (instigator != null && instigator.Faction != null &&
+                    !instigator.HostileTo(parent.pawn))
+                {
+                    return;
+                }
+            }
+            else if (instigator == null || !instigator.HostileTo(parent.pawn))
             {
                 return;
             }
