@@ -594,14 +594,14 @@
 		<projectile>
 			<damageDef>Bullet</damageDef>
 			<damageAmountBase>120</damageAmountBase>
-			<armorPenetrationBase>0.90</armorPenetrationBase>
+			<armorPenetrationBase>1.15</armorPenetrationBase>
 			<stoppingPower>6</stoppingPower>
 			<speed>75</speed>
 			<extraDamages>
 				<li>
 					<def>Cinder_ExtraBullet</def>
 					<amount>40</amount>
-					<armorPenetration>0.90</armorPenetration>
+					<armorPenetration>2</armorPenetration>
 				</li>
 			</extraDamages>
 		</projectile>
@@ -668,14 +668,14 @@
 		<projectile>
 			<damageDef>Bullet</damageDef>
 			<damageAmountBase>100</damageAmountBase>
-			<armorPenetrationBase>1.30</armorPenetrationBase>
+			<armorPenetrationBase>1.10</armorPenetrationBase>
 			<stoppingPower>5</stoppingPower>
 			<speed>110</speed>
 			<extraDamages>
 				<li>
 					<def>Cinder_ExtraBullet</def>
 					<amount>60</amount>
-					<armorPenetration>1.30</armorPenetration>
+					<armorPenetration>1.80</armorPenetration>
 				</li>
 			</extraDamages>
 		</projectile>
