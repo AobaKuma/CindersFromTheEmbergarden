@@ -15,6 +15,13 @@
 		</value>
 	</Operation>
 
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Cinder_HeadGear_FullyEnclosedMask"]/equippedStatOffsets</xpath>
+    <value>
+      <SmokeSensitivity>-1</SmokeSensitivity>
+    </value>
+  </Operation>
+
 
 
 	<Operation Class="PatchOperationReplace">
