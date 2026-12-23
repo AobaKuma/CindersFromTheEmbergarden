@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- EN: Stilt crossbow -->
+  <Cinder_Mech_StiltCrossbow.label>高蹺弩</Cinder_Mech_StiltCrossbow.label>
+  <!-- EN: A towering ultra-heavy walker built on long stilt-like legs, mounting a twin 2A42A autocannon and a 40mm shotgun pod. It supports friendly forces with rocket barrages, demolition bombing and crushing jumps, dominating the battlefield from a distance. -->
+  <Cinder_Mech_StiltCrossbow.description>一種建立在修長高蹺狀步足上的重裝甲超重型步行機甲，裝備雙聯 2A42A 自動機炮與 40mm 霰彈武器艙與220mm多管火箭發射器。它能以火箭雨、破拆炸彈和碾壓跳躍支援友軍，從遠距離主宰戰場，這種機兵被用做主戰坦克。\n\n它的設計可以追溯到歐羅巴衝突之前，是歐亞共同體協定研發的無定形聚合物肌肉驅動系統的一次應用，它放棄攜帶長身管主炮，重量被用在裝甲系統上，在巷戰中極度危險。</Cinder_Mech_StiltCrossbow.description>
+  <!-- EN: crash -->
+  <Cinder_Mech_StiltCrossbow.tools.crash.label>撞擊</Cinder_Mech_StiltCrossbow.tools.crash.label>
+  <!-- EN: Left tentacle -->
+  <Cinder_Mech_StiltCrossbow.tools.Left_tentacle.label>左觸手</Cinder_Mech_StiltCrossbow.tools.Left_tentacle.label>
+  <!-- EN: Right tentacle -->
+  <Cinder_Mech_StiltCrossbow.tools.Right_tentacle.label>右觸手</Cinder_Mech_StiltCrossbow.tools.Right_tentacle.label>
+
+  <!-- EN: stilt crossbow (Not Started) -->
+  <Cinder_StiltCrossbowBuilding.label>高蹺弩（未啟動）</Cinder_StiltCrossbowBuilding.label>
+  <!-- EN: A towering ultra-heavy walker held aloft by long stilt-like legs, armed with a twin 2A42A autocannon, a 40mm shotgun pod and rocket barrage abilities. A dormant frame awaiting a mechanitor's activation.\n\nNeed a Mechanitor to activate it. -->
+  <Cinder_StiltCrossbowBuilding.description>一具由修長高蹺狀步足支撐的重裝甲超重型步行機甲框架，裝備雙聯 2A42A 自動機炮、40mm 霰彈武器艙與220mm多管火箭發射器。這種機兵被用做主戰坦克。這具休眠機體正等待機械師的啟動。\n\n它的設計可以追溯到歐羅巴衝突之前，是歐亞共同體協定研發的無定形聚合物肌肉驅動系統的一次應用，它放棄攜帶長身管主炮，重量被用在裝甲系統上，在巷戰中極度危險。\n\n需要空餘12帶寬的機械師將其啟動。</Cinder_StiltCrossbowBuilding.description>
+  <!-- EN: Activate the unit -->
+  <Cinder_StiltCrossbowBuilding.comps.CompUsable.useLabel>啟動該單位</Cinder_StiltCrossbowBuilding.comps.CompUsable.useLabel>
+
+  <!-- EN: Twin 2A42A autocannon -->
+  <Cinder_MechGun_Twin2A42A.label>雙聯 2A42A 自動機炮</Cinder_MechGun_Twin2A42A.label>
+  <!-- EN: A pair of 30mm autocannons mounted on the stilt crossbow. Fires armor-piercing rounds in rapid bursts to suppress and destroy armored targets. -->
+  <Cinder_MechGun_Twin2A42A.description>安裝在高蹺弩上的雙聯 30mm 自動機炮。能以短點射快速傾瀉穿甲彈，壓制並摧毀裝甲目標。</Cinder_MechGun_Twin2A42A.description>
+  <!-- EN: Twin 2A42A autocannon shell -->
+  <CinderBullet_Twin2A42A.label>雙聯 2A42A 自動機炮炮彈</CinderBullet_Twin2A42A.label>
+
+  <!-- EN: M81A “Oak” -->
+  <Cinder_MechGun_M81A.label>橡樹</Cinder_MechGun_M81A.label>
+  <!-- EN: A 152mm short-barreled gun-launcher mounted on the stilt crossbow. Fires heavy large-bore canister shells capable of devastating both infantry and armored targets in a single blast. -->
+  <Cinder_MechGun_M81A.description>安裝在高蹺弩上的 152mm 短管火炮。可發射重型大口徑霰彈，一次爆炸便能同時摧毀步兵與裝甲目標。</Cinder_MechGun_M81A.description>
+  <!-- EN: M81A “Oak” 152mm short-barreled gun -->
+  <Cinder_MechGun_M81A.verbs.Verb_Shoot.label>M81A “橡樹” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_Shoot.label>
+  <Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>M81A “橡樹” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>
+  <!-- EN: M81A 152mm canister blast -->
+  <CinderBullet_M81A.label>M81A 152mm 霰彈</CinderBullet_M81A.label>
+
+  <!-- EN: 2A90A “Derivatsiya” -->
+  <Cinder_MechGun_2A90A.label>偏流</Cinder_MechGun_2A90A.label>
+  <!-- EN: A high-velocity 57mm autocannon mounted on the stilt crossbow. Fires armor-piercing fin-stabilized discarding sabot rounds with exceptional accuracy and penetration. -->
+  <Cinder_MechGun_2A90A.description>安裝在高蹺弩上的高初速 57mm 機炮。發射尾翼穩定脫殼穿甲彈，具有出色的精度與穿透力。</Cinder_MechGun_2A90A.description>
+  <!-- EN: 2A90A “Derivatsiya” 57mm autocannon -->
+  <Cinder_MechGun_2A90A.verbs.Verb_Shoot.label>2A90A “偏流” 57mm 機炮</Cinder_MechGun_2A90A.verbs.Verb_Shoot.label>
+  <Cinder_MechGun_2A90A.verbs.Verb_ShootCE.label>2A90A “偏流” 57mm 機炮</Cinder_MechGun_2A90A.verbs.Verb_ShootCE.label>
+  <!-- EN: 2A90A 57mm APFSDS -->
+  <CinderBullet_2A90A.label>2A90A 57mm 尾翼穩定脫殼穿甲彈</CinderBullet_2A90A.label>
+
+  <!-- EN: 40mm shotgun pod -->
+  <Cinder_Mounted_40mmShotgunPod.label>40mm 霰彈武器艙</Cinder_Mounted_40mmShotgunPod.label>
+  <!-- EN: A compact 40mm shotgun pod mounted on the stilt crossbow. Fires a dense spread of pellets at close range. -->
+  <Cinder_Mounted_40mmShotgunPod.description>安裝在高蹺弩上的緊湊型 40mm 霰彈武器艙。可在近距離噴射密集彈丸。</Cinder_Mounted_40mmShotgunPod.description>
+  <!-- EN: 40mm shotgun pellet -->
+  <CinderBullet_40mmShotgunPod.label>40mm 霰彈彈丸</CinderBullet_40mmShotgunPod.label>
+
+  <!-- EN: armor-piercing rocket -->
+  <CinderProj_ArmorPiercingRocket.label>穿甲火箭彈</CinderProj_ArmorPiercingRocket.label>
+  <!-- EN: incendiary rocket -->
+  <CinderProj_IncendiaryRocket.label>燃燒火箭彈</CinderProj_IncendiaryRocket.label>
+  <!-- EN: rolling demolition bomb -->
+  <CinderProj_RollingDemolitionBomb.label>滾動破拆炸彈</CinderProj_RollingDemolitionBomb.label>
+  <!-- EN: super-heavy jump -->
+  <Cinder_PawnFlyer_SuperHeavyJump.label>超重型跳躍</Cinder_PawnFlyer_SuperHeavyJump.label>
+
+</LanguageData>

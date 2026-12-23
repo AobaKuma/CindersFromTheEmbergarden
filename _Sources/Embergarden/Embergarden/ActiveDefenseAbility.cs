@@ -40,6 +40,7 @@ namespace Embergarden
             }
 
             pawn.health.AddHediff(HediffMaker.MakeHediff(ModeProps.hediffDef, pawn));
+            ActiveDefenseAuraUtility.NotifyHostActivated(pawn);
         }
 
         // The effect is always applied to the caster. The target exists only so the

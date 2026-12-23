@@ -278,4 +278,22 @@
       </li>
     </subSounds>
   </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_Shot_M81A</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Weapons/M81A</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>60~60</volumeRange>
+        <pitchRange>0.96~1.02</pitchRange>
+        <sustainLoop>false</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

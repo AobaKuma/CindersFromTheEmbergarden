@@ -223,4 +223,83 @@
 			<aiAimMode>AimedShot</aiAimMode>
 		</FireModes>
 	</Operation>
+
+	<!-- ========== M81A “Oak” 152mm gun-launcher ========== -->
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+		<defName>Cinder_MechGun_M81A</defName>
+		<statBases>
+			<Mass>165</Mass>
+			<Bulk>60</Bulk>
+			<RangedWeapon_Cooldown>0.72</RangedWeapon_Cooldown>
+			<SightsEfficiency>2.5</SightsEfficiency>
+			<ShotSpread>0.015</ShotSpread>
+			<SwayFactor>0.8</SwayFactor>
+		</statBases>
+		<Properties>
+			<recoilAmount>2.40</recoilAmount>
+			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+			<hasStandardCommand>true</hasStandardCommand>
+			<defaultProjectile>Bullet_Cinder152mmM81A_Canister</defaultProjectile>
+			<warmupTime>1.65</warmupTime>
+			<range>65</range>
+			<burstShotCount>1</burstShotCount>
+			<soundCast>Cinder_Shot_M81A</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>24</muzzleFlashScale>
+			<recoilPattern>Mounted</recoilPattern>
+			<aimingLineMote>CinderMote_HellfireMissile_Aim</aimingLineMote>
+			<aimingChargeMote>CinderMote_HellfireMissile_Charge</aimingChargeMote>
+			<aimingChargeMoteOffset>1.5</aimingChargeMoteOffset>
+			<aimingTargetMote>CinderMote_HellfireMissile_Target</aimingTargetMote>
+			<soundAiming>Cinder_Hellfire_Aiming</soundAiming>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
+		</Properties>
+		<AmmoUser>
+			<magazineSize>1</magazineSize>
+			<reloadTime>3.5</reloadTime>
+			<ammoSet>AmmoSet_Cinder152mmM81A</ammoSet>
+		</AmmoUser>
+		<FireModes>
+			<aiUseBurstMode>FALSE</aiUseBurstMode>
+			<aiAimMode>AimedShot</aiAimMode>
+		</FireModes>
+	</Operation>
+
+	<!-- ========== 2A90A “Derivatsiya” 57mm autocannon ========== -->
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+		<defName>Cinder_MechGun_2A90A</defName>
+		<statBases>
+			<Mass>140</Mass>
+			<Bulk>58</Bulk>
+			<RangedWeapon_Cooldown>0.72</RangedWeapon_Cooldown>
+			<SightsEfficiency>2.596</SightsEfficiency>
+			<ShotSpread>0.01</ShotSpread>
+			<SwayFactor>1.72</SwayFactor>
+		</statBases>
+		<Properties>
+			<recoilAmount>1.85</recoilAmount>
+			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+			<hasStandardCommand>true</hasStandardCommand>
+			<defaultProjectile>Bullet_57x348mmSR_Sabot</defaultProjectile>
+			<warmupTime>1.65</warmupTime>
+			<range>65</range>
+			<burstShotCount>1</burstShotCount>
+			<soundCast>Cinder_Shot_2A72A</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>18</muzzleFlashScale>
+			<recoilPattern>Mounted</recoilPattern>
+		</Properties>
+		<AmmoUser>
+			<magazineSize>20</magazineSize>
+			<reloadTime>6.8</reloadTime>
+			<ammoSet>AmmoSet_57x348mmSR</ammoSet>
+		</AmmoUser>
+		<FireModes>
+			<aiUseBurstMode>FALSE</aiUseBurstMode>
+			<aiAimMode>AimedShot</aiAimMode>
+			<noSnapshot>true</noSnapshot>
+		</FireModes>
+	</Operation>
 </Patch>

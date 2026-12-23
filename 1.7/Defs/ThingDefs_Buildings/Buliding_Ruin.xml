@@ -274,6 +274,8 @@
 
 	<ThingDef ParentName="Cinder_NonfunctionalBuilding_Impassable">
 		<defName>Cinder_StiltCrossbowBuilding</defName>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<tickerType>Normal</tickerType>
 		<label>stilt crossbow (Not Started)</label>
 		<description>A towering ultra-heavy walker held aloft by long stilt-like legs, armed with a twin 2A42A autocannon, a 40mm shotgun pod and rocket barrage abilities. A dormant frame awaiting a mechanitor's activation.\n\nIts design can be traced back to before the Europa conflict, as an application of the amorphous polymer muscle drive system developed by the Eurasian Community Agreement. It abandoned carrying a long barreled main gun and its weight was used in armored systems, making it extremely dangerous in urban warfare.\n\nNeed a Mechanitor to activate it，Requires 12 bandwidths.</description>
 		<rotatable>true</rotatable>
@@ -321,6 +323,19 @@
 			<li Class="Embergarden.CompProperties_UseEffect_ActivateMech" MayRequire="Ludeon.RimWorld.Biotech">
 				<compClass>Embergarden.CompUseEffect_ActivateMech</compClass>
 				<pawnKindDef>Cinder_Mech_StiltCrossbow</pawnKindDef>
+				<swapWeapons>
+					<li>Cinder_MechGun_Twin2A42A</li>
+					<li>Cinder_MechGun_M81A</li>
+					<li>Cinder_MechGun_2A90A</li>
+				</swapWeapons>
+				<costList>
+					<Steel>100</Steel>
+					<Cinder_AmorphousPolymer>200</Cinder_AmorphousPolymer>
+					<ComponentIndustrial>15</ComponentIndustrial>
+					<Cinder_ErodedMechComponent>1</Cinder_ErodedMechComponent>
+				</costList>
+				<refundRatio>0.6</refundRatio>
+				<swapDurationTicks>3000</swapDurationTicks>
 			</li>
 			<li Class="CompProperties_UseEffectDestroySelf" MayRequire="Ludeon.RimWorld.Biotech">
 				<delayTicks>120</delayTicks>

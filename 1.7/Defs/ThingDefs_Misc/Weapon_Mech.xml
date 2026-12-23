@@ -467,6 +467,9 @@
 
 	<ThingDef ParentName="Cinder_MechGun">
 		<defName>Cinder_MechGun_Twin2A42A</defName>
+		<destroyOnDrop>true</destroyOnDrop>
+		<smeltable>false</smeltable>
+		<useHitPoints>false</useHitPoints>
 		<label>Twin 2A42A autocannon</label>
 		<description>A pair of 30mm autocannons mounted on the stilt crossbow. Fires armor-piercing rounds in rapid bursts to suppress and destroy armored targets.</description>
 		<graphicData>
@@ -477,8 +480,8 @@
 		<uiIconScale>2</uiIconScale>
 		<weaponTags>
 			<li>Cinder_MechGun_Twin2A42A</li>
+			<li>Cinder_MechGun_StiltCrossbow</li>
 			<li>NoSwitch</li>
-			<li>DMS_MechWeaponUltraHeavy</li>
 		</weaponTags>
 		<statBases>
 		    <Mass>95</Mass>
@@ -523,6 +526,138 @@
 					<def>Cider_ErosionBullet</def>
 					<amount>3</amount>
 					<armorPenetration>0.82</armorPenetration>
+				</li>
+			</extraDamages>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="Cinder_MechGun">
+		<defName>Cinder_MechGun_M81A</defName>
+		<destroyOnDrop>true</destroyOnDrop>
+		<smeltable>false</smeltable>
+		<useHitPoints>false</useHitPoints>
+		<label>M81A “Oak”</label>
+		<description>A 152mm short-barreled gun-launcher mounted on the stilt crossbow. Fires heavy large-bore canister shells capable of devastating both infantry and armored targets in a single blast.</description>
+		<graphicData>
+			<texPath>Things/Pawn/Mech/M81A</texPath>
+			<drawSize>5.36</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Pawn/Mech/M81A_Icon</uiIconPath>
+		<uiIconScale>2</uiIconScale>
+		<weaponTags>
+			<li>Cinder_MechGun_M81A</li>
+			<li>Cinder_MechGun_StiltCrossbow</li>
+			<li>NoSwitch</li>
+		</weaponTags>
+		<statBases>
+			<Mass>145</Mass>
+			<AccuracyTouch>1</AccuracyTouch>
+			<AccuracyShort>0.85</AccuracyShort>
+			<AccuracyMedium>0.65</AccuracyMedium>
+			<AccuracyLong>0.55</AccuracyLong>
+			<RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>CinderBullet_M81A</defaultProjectile>
+				<warmupTime>3</warmupTime>
+				<range>39.9</range>
+				<burstShotCount>1</burstShotCount>
+				<soundCast>Cinder_Shot_M81A</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>24</muzzleFlashScale>
+				<aimingTargetMote>CinderMote_Eroded_Locked</aimingTargetMote>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>CinderBullet_M81A</defName>
+		<label>M81A 152mm canister blast</label>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Shotgun</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2.2, 2.2)</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>120</damageAmountBase>
+			<armorPenetrationBase>0.90</armorPenetrationBase>
+			<stoppingPower>6</stoppingPower>
+			<speed>75</speed>
+			<extraDamages>
+				<li>
+					<def>Cinder_ExtraBullet</def>
+					<amount>40</amount>
+					<armorPenetration>0.90</armorPenetration>
+				</li>
+			</extraDamages>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="Cinder_MechGun">
+		<defName>Cinder_MechGun_2A90A</defName>
+		<destroyOnDrop>true</destroyOnDrop>
+		<smeltable>false</smeltable>
+		<useHitPoints>false</useHitPoints>
+		<label>2A90A “Derivatsiya”</label>
+		<description>A high-velocity 57mm autocannon mounted on the stilt crossbow. Fires armor-piercing fin-stabilized discarding sabot rounds with exceptional accuracy and penetration.</description>
+		<graphicData>
+			<texPath>Things/Pawn/Mech/2A90A</texPath>
+			<drawSize>6.66</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Pawn/Mech/2A90A_Icon</uiIconPath>
+		<uiIconScale>2</uiIconScale>
+		<weaponTags>
+			<li>Cinder_MechGun_2A90A</li>
+			<li>Cinder_MechGun_StiltCrossbow</li>
+			<li>NoSwitch</li>
+		</weaponTags>
+		<statBases>
+			<Mass>130</Mass>
+			<AccuracyTouch>0.242</AccuracyTouch>
+			<AccuracyShort>0.363</AccuracyShort>
+			<AccuracyMedium>0.484</AccuracyMedium>
+			<AccuracyLong>1.00</AccuracyLong>
+			<RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>CinderBullet_2A90A</defaultProjectile>
+				<warmupTime>3</warmupTime>
+				<range>39.9</range>
+				<burstShotCount>1</burstShotCount>
+				<soundCast>Cinder_Shot_2A72A</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>18</muzzleFlashScale>
+				<aimingTargetMote>CinderMote_Eroded_Locked</aimingTargetMote>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>CinderBullet_2A90A</defName>
+		<label>2A90A 57mm APFSDS</label>
+		<graphicData>
+			<texPath>Things/Weapons/57APFSDS</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.4, 1.4)</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>100</damageAmountBase>
+			<armorPenetrationBase>1.30</armorPenetrationBase>
+			<stoppingPower>5</stoppingPower>
+			<speed>110</speed>
+			<extraDamages>
+				<li>
+					<def>Cinder_ExtraBullet</def>
+					<amount>60</amount>
+					<armorPenetration>1.30</armorPenetration>
 				</li>
 			</extraDamages>
 		</projectile>
