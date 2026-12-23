@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Cinder_ActiveDefenseSystemActive.label>APS主动模式</Cinder_ActiveDefenseSystemActive.label>
-  <Cinder_ActiveDefenseSystemActive.description>开启主动模式，拦截几乎所有射弹</Cinder_ActiveDefenseSystemActive.description>
+  <Cinder_ActiveDefenseSystemActive.description>开启主动模式并展开金色光环，为范围内同派系友军提供相同的主动防御拦截保护，拦截几乎所有射弹</Cinder_ActiveDefenseSystemActive.description>
 </LanguageData>

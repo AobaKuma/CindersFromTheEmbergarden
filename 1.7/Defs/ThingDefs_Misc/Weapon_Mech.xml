@@ -478,6 +478,11 @@
 		</graphicData>
 		<uiIconPath>Things/Pawn/Mech/2A42A_Icon</uiIconPath>
 		<uiIconScale>2</uiIconScale>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_WeaponSwapInstallation">
+				<installationDef>Cinder_WeaponSwapSite_Twin2A42A</installationDef>
+			</li>
+		</modExtensions>
 		<weaponTags>
 			<li>Cinder_MechGun_Twin2A42A</li>
 			<li>Cinder_MechGun_StiltCrossbow</li>
@@ -544,6 +549,11 @@
 		</graphicData>
 		<uiIconPath>Things/Pawn/Mech/M81A_Icon</uiIconPath>
 		<uiIconScale>2</uiIconScale>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_WeaponSwapInstallation">
+				<installationDef>Cinder_WeaponSwapSite_M81A</installationDef>
+			</li>
+		</modExtensions>
 		<weaponTags>
 			<li>Cinder_MechGun_M81A</li>
 			<li>Cinder_MechGun_StiltCrossbow</li>
@@ -610,6 +620,11 @@
 		</graphicData>
 		<uiIconPath>Things/Pawn/Mech/2A90A_Icon</uiIconPath>
 		<uiIconScale>2</uiIconScale>
+		<modExtensions>
+			<li Class="Embergarden.DefModExtension_WeaponSwapInstallation">
+				<installationDef>Cinder_WeaponSwapSite_2A90A</installationDef>
+			</li>
+		</modExtensions>
 		<weaponTags>
 			<li>Cinder_MechGun_2A90A</li>
 			<li>Cinder_MechGun_StiltCrossbow</li>
@@ -617,9 +632,9 @@
 		</weaponTags>
 		<statBases>
 			<Mass>130</Mass>
-			<AccuracyTouch>0.242</AccuracyTouch>
-			<AccuracyShort>0.363</AccuracyShort>
-			<AccuracyMedium>0.484</AccuracyMedium>
+			<AccuracyTouch>0.50</AccuracyTouch>
+			<AccuracyShort>0.60</AccuracyShort>
+			<AccuracyMedium>0.80</AccuracyMedium>
 			<AccuracyLong>1.00</AccuracyLong>
 			<RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
 		</statBases>
@@ -631,12 +646,15 @@
 				<warmupTime>3</warmupTime>
 				<range>39.9</range>
 				<burstShotCount>1</burstShotCount>
-				<soundCast>Cinder_Shot_2A72A</soundCast>
+				<soundCast>Cinder_Shot_2A90A</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>18</muzzleFlashScale>
 				<aimingTargetMote>CinderMote_Eroded_Locked</aimingTargetMote>
 			</li>
 		</verbs>
+		<equippedStatOffsets>
+        <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+    </equippedStatOffsets>
 	</ThingDef>
 
 	<ThingDef ParentName="BaseBullet">
@@ -645,7 +663,7 @@
 		<graphicData>
 			<texPath>Things/Weapons/57APFSDS</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>(1.4, 1.4)</drawSize>
+			<drawSize>(3, 2)</drawSize>
 		</graphicData>
 		<projectile>
 			<damageDef>Bullet</damageDef>

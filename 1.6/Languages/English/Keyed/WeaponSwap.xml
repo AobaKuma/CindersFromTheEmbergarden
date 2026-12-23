@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cinder_WeaponSwap>Replace main gun</Cinder_WeaponSwap>
+  <Cinder_WeaponSwapDesc>Start a construction project to install a different main gun on the sealed mech.</Cinder_WeaponSwapDesc>
+  <Cinder_WeaponSwapCancel>Cancel replacement</Cinder_WeaponSwapCancel>
+  <Cinder_WeaponSwapCancelDesc>Cancel the replacement. Construction materials delivered to the site are refunded.</Cinder_WeaponSwapCancelDesc>
+  <Cinder_WeaponSwapCurrent>{0} (current weapon)</Cinder_WeaponSwapCurrent>
+  <Cinder_WeaponSwapMissing>Not enough materials. Missing {1} × {0}.</Cinder_WeaponSwapMissing>
+  <Cinder_WeaponSwapProgress>Replacing main gun: {0} ({1} remaining)</Cinder_WeaponSwapProgress>
+  <Cinder_WeaponSwapInProgress>Main gun replacement in progress: {0}</Cinder_WeaponSwapInProgress>
+  <Cinder_WeaponSwapMaterials>Materials required:</Cinder_WeaponSwapMaterials>
+  <Cinder_WeaponSwapNoSpace>No clear space near the weapon mount to start construction.</Cinder_WeaponSwapNoSpace>
+  <Cinder_WeaponSwapPrioritize>Prioritize building {0}</Cinder_WeaponSwapPrioritize>
+  <Cinder_WeaponSwapPrioritizeUnavailable>currently unable to start construction</Cinder_WeaponSwapPrioritizeUnavailable>
+  <Cinder_WeaponSwapComplete>Main gun replaced with {0}.</Cinder_WeaponSwapComplete>
+  <Cinder_WeaponSwapFailed>Main gun replacement failed. Materials were refunded.</Cinder_WeaponSwapFailed>
+  <Cinder_WeaponSwapDropBlocked>Refunded items are waiting for space near the building.</Cinder_WeaponSwapDropBlocked>
+</LanguageData>

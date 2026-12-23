@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>Cinder_ActiveDefenseSystemActiveMode</defName>
     <label>APS active mode</label>
-    <description>The active defense system is in active mode, intercepting almost all incoming projectiles.</description>
+    <description>The active defense system is in active mode, intercepting almost all incoming projectiles and projecting a golden aura that protects same-faction allies within range.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>
@@ -17,6 +17,21 @@
         <showRemainingTime>true</showRemainingTime>
         <leaveFreshWounds>true</leaveFreshWounds>
       </li>
+    </comps>
+  </HediffDef>
+  <HediffDef>
+    <defName>Cinder_ActiveDefenseSystemAuraBuff</defName>
+    <label>APS protection</label>
+    <description>Within this unit's APS protection range, any projectile reaching or exceeding the damage threshold will be intercepted.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <alwaysAllowMothballCached>true</alwaysAllowMothballCached>
+    <comps>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+      <li Class="Embergarden.HediffCompProperties_ActiveDefenseAuraBuff" />
     </comps>
   </HediffDef>
 </Defs>

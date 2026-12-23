@@ -104,26 +104,102 @@
       </li>
       <li Class="Embergarden.CompProperties_VehicleWeapon">
         <defaultWeapon>Cinder_MechGun_Twin2A42A</defaultWeapon>
+        <randomDefaultWeapons>
+          <li>Cinder_MechGun_Twin2A42A</li>
+          <li>Cinder_MechGun_M81A</li>
+          <li>Cinder_MechGun_2A90A</li>
+        </randomDefaultWeapons>
         <drawData>
           <dataEast>
-            <offset>(-0.26,0,2.29)</offset>
+            <offset>(-0.18,0,2.29)</offset>
             <layer>15</layer>
           </dataEast>
           <dataWest>
-            <offset>(0.26,0,2.29)</offset>
+            <offset>(0.18,0,2.29)</offset>
             <layer>15</layer>
           </dataWest>
           <dataSouth>
-            <offset>(0,0,2.15)</offset>
+            <offset>(0,0,2.07)</offset>
             <layer>15</layer>
           </dataSouth>
           <dataNorth>
-            <offset>(0,0,1.95)</offset>
+            <offset>(0,0,2.03)</offset>
             <layer>15</layer>
           </dataNorth>
         </drawData>
-        <muzzleOffset>2.38</muzzleOffset>
-        <dualBarrelSpacing>0.28</dualBarrelSpacing>
+        <muzzleOffset>0</muzzleOffset>
+        <dualBarrelSpacing>0</dualBarrelSpacing>
+        <weaponOverrides>
+          <li>
+            <weaponDef>Cinder_MechGun_Twin2A42A</weaponDef>
+            <drawData>
+              <dataEast>
+                <offset>(-0.26,0,2.29)</offset>
+                <layer>15</layer>
+              </dataEast>
+              <dataWest>
+                <offset>(0.26,0,2.29)</offset>
+                <layer>15</layer>
+              </dataWest>
+              <dataSouth>
+                <offset>(0,0,2.15)</offset>
+                <layer>15</layer>
+              </dataSouth>
+              <dataNorth>
+                <offset>(0,0,1.95)</offset>
+                <layer>15</layer>
+              </dataNorth>
+            </drawData>
+            <muzzleOffset>2.38</muzzleOffset>
+            <dualBarrelSpacing>0.28</dualBarrelSpacing>
+          </li>
+          <li>
+            <weaponDef>Cinder_MechGun_2A90A</weaponDef>
+            <drawData>
+              <dataEast>
+                <offset>(-0.18,0,2.31)</offset>
+                <layer>15</layer>
+              </dataEast>
+              <dataWest>
+                <offset>(0.18,0,2.31)</offset>
+                <layer>15</layer>
+              </dataWest>
+              <dataSouth>
+                <offset>(0,0,2.07)</offset>
+                <layer>15</layer>
+              </dataSouth>
+              <dataNorth>
+                <offset>(0,0,2.03)</offset>
+                <layer>15</layer>
+              </dataNorth>
+            </drawData>
+            <muzzleOffset>3.33</muzzleOffset>
+            <dualBarrelSpacing>0</dualBarrelSpacing>
+          </li>
+          <li>
+            <weaponDef>Cinder_MechGun_M81A</weaponDef>
+            <drawData>
+              <dataEast>
+                <offset>(-0.18,0,2.29)</offset>
+                <layer>15</layer>
+              </dataEast>
+              <dataWest>
+                <offset>(0.18,0,2.29)</offset>
+                <layer>15</layer>
+              </dataWest>
+              <dataSouth>
+                <offset>(0,0,2.07)</offset>
+                <layer>15</layer>
+              </dataSouth>
+              <dataNorth>
+                <offset>(0,0,2.03)</offset>
+                <layer>15</layer>
+              </dataNorth>
+            </drawData>
+            <muzzleOffset>2.65</muzzleOffset>
+            <dualBarrelSpacing>0</dualBarrelSpacing>
+          </li>
+        </weaponOverrides>
         <turretRotationFollowPawn>true</turretRotationFollowPawn>
         <rotationSmoothTime>0.12</rotationSmoothTime>
       </li>
@@ -317,6 +393,8 @@
     <weaponMoney>9999~9999</weaponMoney>
     <weaponTags>
       <li>Cinder_MechGun_Twin2A42A</li>
+      <li>Cinder_MechGun_M81A</li>
+      <li>Cinder_MechGun_2A90A</li>
     </weaponTags>
     <techHediffsChance>1</techHediffsChance>
     <techHediffsMoney>9999~9999</techHediffsMoney>

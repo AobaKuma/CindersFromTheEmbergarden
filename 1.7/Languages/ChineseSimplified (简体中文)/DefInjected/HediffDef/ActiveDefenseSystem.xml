@@ -4,6 +4,6 @@
   <Cinder_ActiveDefenseSystem.description>一种使用特殊无定形拦截弹的主动防御系统，由于尚不明确的特性，它会完全击毁能量过高的来袭射弹</Cinder_ActiveDefenseSystem.description>
   <Cinder_ActiveDefenseSystemActiveMode.label>APS主动模式</Cinder_ActiveDefenseSystemActiveMode.label>
   <Cinder_ActiveDefenseSystemActiveMode.description>主动防御系统处于主动模式，展开金色光环，为范围内同派系友军提供相同的主动防御拦截保护，拦截几乎所有来袭射弹</Cinder_ActiveDefenseSystemActiveMode.description>
-  <Cinder_ActiveDefenseSystemAuraBuff.label>APS光环防护</Cinder_ActiveDefenseSystemAuraBuff.label>
-  <Cinder_ActiveDefenseSystemAuraBuff.description>正处于同派系主动防御系统的光环范围内，可实时享受相同的射弹与爆炸拦截保护，离开光环或主机失效后立即解除</Cinder_ActiveDefenseSystemAuraBuff.description>
+  <Cinder_ActiveDefenseSystemAuraBuff.label>APS保护</Cinder_ActiveDefenseSystemAuraBuff.label>
+  <Cinder_ActiveDefenseSystemAuraBuff.description>处于该单位APS保护范围内，任何达到或高于伤害阈值的射弹都会被拦截</Cinder_ActiveDefenseSystemAuraBuff.description>
 </LanguageData>

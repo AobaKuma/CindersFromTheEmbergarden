@@ -26,6 +26,26 @@
   <!-- EN: Twin 2A42A autocannon shell -->
   <CinderBullet_Twin2A42A.label>双联 2A42A 自动机炮炮弹</CinderBullet_Twin2A42A.label>
 
+  <!-- EN: M81A “Oak” -->
+  <Cinder_MechGun_M81A.label>橡树</Cinder_MechGun_M81A.label>
+  <!-- EN: A 152mm short-barreled gun-launcher mounted on the stilt crossbow. Fires heavy large-bore canister shells capable of devastating both infantry and armored targets in a single blast. -->
+  <Cinder_MechGun_M81A.description>安装在高跷弩上的 152mm 短管火炮。可发射重型大口径霰弹，一次爆炸便能同时摧毁步兵与装甲目标。</Cinder_MechGun_M81A.description>
+  <!-- EN: M81A “Oak” 152mm short-barreled gun -->
+  <Cinder_MechGun_M81A.verbs.Verb_Shoot.label>M81A “橡树” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_Shoot.label>
+  <Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>M81A “橡树” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>
+  <!-- EN: M81A 152mm canister blast -->
+  <CinderBullet_M81A.label>M81A 152mm 霰弹</CinderBullet_M81A.label>
+
+  <!-- EN: 2A90A “Derivatsiya” -->
+  <Cinder_MechGun_2A90A.label>偏流</Cinder_MechGun_2A90A.label>
+  <!-- EN: A high-velocity 57mm autocannon mounted on the stilt crossbow. Fires armor-piercing fin-stabilized discarding sabot rounds with exceptional accuracy and penetration. -->
+  <Cinder_MechGun_2A90A.description>安装在高跷弩上的高初速 57mm 机炮。发射尾翼稳定脱壳穿甲弹，具有出色的精度与穿透力。</Cinder_MechGun_2A90A.description>
+  <!-- EN: 2A90A “Derivatsiya” 57mm autocannon -->
+  <Cinder_MechGun_2A90A.verbs.Verb_Shoot.label>2A90A “偏流” 57mm 机炮</Cinder_MechGun_2A90A.verbs.Verb_Shoot.label>
+  <Cinder_MechGun_2A90A.verbs.Verb_ShootCE.label>2A90A “偏流” 57mm 机炮</Cinder_MechGun_2A90A.verbs.Verb_ShootCE.label>
+  <!-- EN: 2A90A 57mm APFSDS -->
+  <CinderBullet_2A90A.label>2A90A 57mm 尾翼稳定脱壳穿甲弹</CinderBullet_2A90A.label>
+
   <!-- EN: 40mm shotgun pod -->
   <Cinder_Mounted_40mmShotgunPod.label>40mm 霰弹武器舱</Cinder_Mounted_40mmShotgunPod.label>
   <!-- EN: A compact 40mm shotgun pod mounted on the stilt crossbow. Fires a dense spread of pellets at close range. -->
@@ -41,5 +61,16 @@
   <CinderProj_RollingDemolitionBomb.label>滚动破拆炸弹</CinderProj_RollingDemolitionBomb.label>
   <!-- EN: super-heavy jump -->
   <Cinder_PawnFlyer_SuperHeavyJump.label>超重型跳跃</Cinder_PawnFlyer_SuperHeavyJump.label>
+
+  <!-- EN: Twin 2A42A autocannon -->
+  <Cinder_WeaponSwapSite_Twin2A42A.label>双联 2A42A 自动机炮</Cinder_WeaponSwapSite_Twin2A42A.label>
+  <!-- EN: M81A “Oak” -->
+  <Cinder_WeaponSwapSite_M81A.label>橡树</Cinder_WeaponSwapSite_M81A.label>
+  <!-- EN: 2A90A “Derivatsiya” -->
+  <Cinder_WeaponSwapSite_2A90A.label>偏流</Cinder_WeaponSwapSite_2A90A.label>
+  <!-- EN: A main gun awaiting installation on the stilt crossbow. Construction workers deliver the required materials and install it. -->
+  <Cinder_WeaponSwapSite_Twin2A42A.description>高跷弩的主炮安装点。建造者会运来所需材料并完成安装。</Cinder_WeaponSwapSite_Twin2A42A.description>
+  <Cinder_WeaponSwapSite_M81A.description>高跷弩的主炮安装点。建造者会运来所需材料并完成安装。</Cinder_WeaponSwapSite_M81A.description>
+  <Cinder_WeaponSwapSite_2A90A.description>高跷弩的主炮安装点。建造者会运来所需材料并完成安装。</Cinder_WeaponSwapSite_2A90A.description>
 
 </LanguageData>

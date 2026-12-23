@@ -21,8 +21,8 @@
   </HediffDef>
   <HediffDef>
     <defName>Cinder_ActiveDefenseSystemAuraBuff</defName>
-    <label>APS aura protection</label>
-    <description>Protected by a nearby allied unit's active defense system in active mode, intercepting high-energy hostile projectiles and explosions while remaining within the aura.</description>
+    <label>APS protection</label>
+    <description>Within this unit's APS protection range, any projectile reaching or exceeding the damage threshold will be intercepted.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>

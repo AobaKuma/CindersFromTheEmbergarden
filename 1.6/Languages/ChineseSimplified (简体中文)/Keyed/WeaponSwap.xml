@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cinder_WeaponSwap>更换主炮</Cinder_WeaponSwap>
+  <Cinder_WeaponSwapDesc>开始施工，为封存的机兵更换另一门主炮。</Cinder_WeaponSwapDesc>
+  <Cinder_WeaponSwapCancel>取消更换</Cinder_WeaponSwapCancel>
+  <Cinder_WeaponSwapCancelDesc>取消更换，施工点已交付的材料将会退还。</Cinder_WeaponSwapCancelDesc>
+  <Cinder_WeaponSwapCurrent>{0}（当前武器）</Cinder_WeaponSwapCurrent>
+  <Cinder_WeaponSwapOption_Cinder_MechGun_Twin2A42A>双联 2A42A</Cinder_WeaponSwapOption_Cinder_MechGun_Twin2A42A>
+  <Cinder_WeaponSwapOption_Cinder_MechGun_M81A>橡树 M81A</Cinder_WeaponSwapOption_Cinder_MechGun_M81A>
+  <Cinder_WeaponSwapOption_Cinder_MechGun_2A90A>偏流 2A90A</Cinder_WeaponSwapOption_Cinder_MechGun_2A90A>
+  <Cinder_WeaponSwapMissing>材料不足，还缺 {1} 个{0}。</Cinder_WeaponSwapMissing>
+  <Cinder_WeaponSwapProgress>正在更换主炮：{0}（剩余 {1}）</Cinder_WeaponSwapProgress>
+  <Cinder_WeaponSwapInProgress>正在施工更换主炮：{0}</Cinder_WeaponSwapInProgress>
+  <Cinder_WeaponSwapMaterials>需要材料：</Cinder_WeaponSwapMaterials>
+  <Cinder_WeaponSwapNoSpace>武器安装位置附近没有足够的空地开始施工。</Cinder_WeaponSwapNoSpace>
+  <Cinder_WeaponSwapPrioritize>优先建造 {0}</Cinder_WeaponSwapPrioritize>
+  <Cinder_WeaponSwapPrioritizeUnavailable>当前无法开始施工</Cinder_WeaponSwapPrioritizeUnavailable>
+  <Cinder_WeaponSwapComplete>主炮已更换为{0}。</Cinder_WeaponSwapComplete>
+  <Cinder_WeaponSwapFailed>无法完成主炮更换，已退还材料。</Cinder_WeaponSwapFailed>
+  <Cinder_WeaponSwapDropBlocked>建筑旁缺少空间，返还物品等待放置。</Cinder_WeaponSwapDropBlocked>
+</LanguageData>

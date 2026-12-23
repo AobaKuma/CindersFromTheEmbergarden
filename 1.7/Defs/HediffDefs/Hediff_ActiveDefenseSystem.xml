@@ -14,10 +14,10 @@
       <li Class="Embergarden.HediffCompProperties_ActiveDefenseSystem">
         <threshold>801</threshold>
         <!-- 主动模式期间的拦截阈值；由 APS 主动模式能力触发。 -->
-        <activeModeThreshold>25</activeModeThreshold>
+        <activeModeThreshold>20</activeModeThreshold>
         <activeModeHediff>Cinder_ActiveDefenseSystemActiveMode</activeModeHediff>
         <!-- 仅限制视觉爆炸的冷却；伤害豁免始终生效。 -->
-        <cooldownTicks>60</cooldownTicks>
+        <cooldownTicks>20</cooldownTicks>
         <!-- 主动模式光环半径 -->
         <activeModeAuraRadius>10</activeModeAuraRadius>
         <activeModeAuraHediff>Cinder_ActiveDefenseSystemAuraBuff</activeModeAuraHediff>

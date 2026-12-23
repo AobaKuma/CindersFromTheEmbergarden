@@ -62,4 +62,15 @@
   <!-- EN: super-heavy jump -->
   <Cinder_PawnFlyer_SuperHeavyJump.label>超重型跳躍</Cinder_PawnFlyer_SuperHeavyJump.label>
 
+  <!-- EN: Twin 2A42A autocannon -->
+  <Cinder_WeaponSwapSite_Twin2A42A.label>雙聯 2A42A 自動機炮</Cinder_WeaponSwapSite_Twin2A42A.label>
+  <!-- EN: M81A “Oak” -->
+  <Cinder_WeaponSwapSite_M81A.label>橡樹</Cinder_WeaponSwapSite_M81A.label>
+  <!-- EN: 2A90A “Derivatsiya” -->
+  <Cinder_WeaponSwapSite_2A90A.label>偏流</Cinder_WeaponSwapSite_2A90A.label>
+  <!-- EN: A main gun awaiting installation on the stilt crossbow. Construction workers deliver the required materials and install it. -->
+  <Cinder_WeaponSwapSite_Twin2A42A.description>高蹺弩的主炮安裝點。建造者會運來所需材料並完成安裝。</Cinder_WeaponSwapSite_Twin2A42A.description>
+  <Cinder_WeaponSwapSite_M81A.description>高蹺弩的主炮安裝點。建造者會運來所需材料並完成安裝。</Cinder_WeaponSwapSite_M81A.description>
+  <Cinder_WeaponSwapSite_2A90A.description>高蹺弩的主炮安裝點。建造者會運來所需材料並完成安裝。</Cinder_WeaponSwapSite_2A90A.description>
+
 </LanguageData>

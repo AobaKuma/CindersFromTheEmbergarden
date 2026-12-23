@@ -329,10 +329,8 @@
 					<li>Cinder_MechGun_2A90A</li>
 				</swapWeapons>
 				<costList>
-					<Steel>100</Steel>
-					<Cinder_AmorphousPolymer>200</Cinder_AmorphousPolymer>
-					<ComponentIndustrial>15</ComponentIndustrial>
-					<Cinder_ErodedMechComponent>1</Cinder_ErodedMechComponent>
+					<Cinder_AmorphousPolymer>50</Cinder_AmorphousPolymer>
+					<ComponentIndustrial>10</ComponentIndustrial>
 				</costList>
 				<refundRatio>0.6</refundRatio>
 				<swapDurationTicks>3000</swapDurationTicks>
