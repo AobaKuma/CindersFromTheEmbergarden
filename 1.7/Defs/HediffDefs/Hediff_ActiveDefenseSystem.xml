@@ -18,6 +18,11 @@
         <activeModeHediff>Cinder_ActiveDefenseSystemActiveMode</activeModeHediff>
         <!-- 仅限制视觉爆炸的冷却；伤害豁免始终生效。 -->
         <cooldownTicks>60</cooldownTicks>
+        <!-- 主动模式光环半径 -->
+        <activeModeAuraRadius>10</activeModeAuraRadius>
+        <activeModeAuraHediff>Cinder_ActiveDefenseSystemAuraBuff</activeModeAuraHediff>
+        <!-- 金色且比原版射击指令范围圈更透明 -->
+        <activeModeAuraColor>(1.0, 0.82, 0.28, 0.45)</activeModeAuraColor>
       </li>
     </comps>
   </HediffDef>

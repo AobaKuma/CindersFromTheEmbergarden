@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- EN: make 152mm M81A (Canister) shells x2 -->
+  <MakeAmmo_Cinder152mmM81A_Canister.label>製作 152mm M81A（霰彈）炮彈 x2</MakeAmmo_Cinder152mmM81A_Canister.label>
+  <!-- EN: Craft 2 152mm M81A (Canister) shells. -->
+  <MakeAmmo_Cinder152mmM81A_Canister.description>製作 2 發 152mm M81A（霰彈）炮彈。</MakeAmmo_Cinder152mmM81A_Canister.description>
+  <!-- EN: Making 152mm M81A (Canister) shells. -->
+  <MakeAmmo_Cinder152mmM81A_Canister.jobString>正在製作 152mm M81A（霰彈）炮彈。</MakeAmmo_Cinder152mmM81A_Canister.jobString>
+
+  <!-- EN: make 152mm “Shillelagh” gun-launched missiles (ATGM) x2 -->
+  <MakeAmmo_Cinder152mmM81A_ATGM.label>製作 152mm “橡樹棍” 炮射導彈（ATGM） x2</MakeAmmo_Cinder152mmM81A_ATGM.label>
+  <!-- EN: Craft 2 152mm “Shillelagh” gun-launched missiles (ATGM). -->
+  <MakeAmmo_Cinder152mmM81A_ATGM.description>製作 2 發 152mm “橡樹棍” 炮射導彈（ATGM）。</MakeAmmo_Cinder152mmM81A_ATGM.description>
+  <!-- EN: Making 152mm “Shillelagh” gun-launched missiles (ATGM). -->
+  <MakeAmmo_Cinder152mmM81A_ATGM.jobString>正在製作 152mm “橡樹棍” 炮射導彈（ATGM）。</MakeAmmo_Cinder152mmM81A_ATGM.jobString>
+
+</LanguageData>

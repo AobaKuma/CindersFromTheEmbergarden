@@ -27,23 +27,27 @@ namespace Embergarden
         }
         public static void DrawTuret(Pawn pawn, CompVehicleWeapon compWeapon, Thing equipment, Vector3 drawPos, Rot4 facing)
         {
-            float aimAngle = compWeapon.CurrentAngle;
-            DrawData drawData = compWeapon.Props.drawData;
+            DrawData drawData = compWeapon.GetDrawData(equipment);
+            Vector3 drawSize = compWeapon.GetDrawSize(equipment);
+            DrawWeapon(equipment, GetDrawLocation(drawPos, facing, drawData), compWeapon.CurrentAngle, new Vector2(drawSize.x, drawSize.y));
+        }
+
+        internal static Vector3 GetDrawLocation(Vector3 drawPos, Rot4 facing, DrawData drawData)
+        {
             Vector3 drawLoc = drawPos + (drawData?.OffsetForRot(facing) ?? Vector3.zero);
             drawLoc.y += Altitudes.AltInc * (drawData?.LayerForRot(facing, 1) ?? 1);
-            float num = aimAngle - 90f;
-            num += equipment.def.equippedAngleOffset;
-            Mesh mesh;
-            mesh = MeshPool.plane10;
-            num %= 360f;
+            return drawLoc;
+        }
 
-            Vector3 drawSize = compWeapon.Props.drawSize != 0 ? Vector3.one * compWeapon.Props.drawSize : (Vector3)equipment.Graphic.drawSize;
-            Matrix4x4 matrix = Matrix4x4.TRS(drawLoc, Quaternion.AngleAxis(num, Vector3.up), new Vector3(drawSize.x, 1f, drawSize.y));
+        internal static void DrawWeapon(Thing equipment, Vector3 drawLoc, float aimAngle, Vector2 drawSize)
+        {
+            float angle = (aimAngle - 90f + equipment.def.equippedAngleOffset) % 360f;
+            Matrix4x4 matrix = Matrix4x4.TRS(drawLoc, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(drawSize.x, 1f, drawSize.y));
             var mat = (!(equipment.Graphic is Graphic_StackCount graphic_StackCount)) ?
                 equipment.Graphic.MatSingle :
                 graphic_StackCount.SubGraphicForStackCount(1, equipment.def).MatSingle;
 
-            Graphics.DrawMesh(mesh, matrix, mat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
         }
     }
 }

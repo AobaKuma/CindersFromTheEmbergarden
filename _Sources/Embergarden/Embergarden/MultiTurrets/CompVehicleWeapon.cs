@@ -66,15 +66,21 @@ namespace Embergarden
                 return;
             }
 
-            if (pawn.equipment.Primary == null && Props.defaultWeapon != null)
-            {
-                Thing weapon = ThingMaker.MakeThing(Props.defaultWeapon);
-                pawn.equipment.AddEquipment((ThingWithComps)weapon);
-            }
+            if (!respawningAfterLoad && pawn.equipment != null && pawn.equipment.Primary == null)
+                EquipDefaultWeapon();
             // Pawn equality is by thingID, so a stale entry from a previous load of the same save
             // can collide; Remove first so the key reference is also replaced with the live pawn.
             cachedVehicldesPawns.Remove(pawn);
             cachedVehicldesPawns[pawn] = this;
+        }
+
+        private void EquipDefaultWeapon()
+        {
+            ThingDef weaponDef = Props.randomDefaultWeapons.NullOrEmpty()
+                ? Props.defaultWeapon
+                : Props.randomDefaultWeapons.RandomElement();
+            if (weaponDef != null)
+                pawn.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(weaponDef));
         }
 
         public override void PostDeSpawn(Map map, DestroyMode destroyMode = DestroyMode.Vanish)
@@ -94,7 +100,8 @@ namespace Embergarden
 
             if (Props.turretRotationFollowPawn)
             {
-                _turretFollowingAngle = pawn.Rotation.AsAngle + Props.drawData.RotationOffsetForRot(pawn.Rotation);
+                float rotationOffset = GetDrawData(pawn.equipment?.Primary)?.RotationOffsetForRot(pawn.Rotation) ?? 0f;
+                _turretFollowingAngle = pawn.Rotation.AsAngle + rotationOffset;
             }
             else
             {
@@ -115,32 +122,70 @@ namespace Embergarden
             base.CompTickRare();
             _turretAnglePerFrame = Rand.Range(-0.5f, 0.5f);
         }
-        public Vector3 GetOffsetByRot()
+        private VehicleWeaponOverride FindWeaponOverride(Thing equipment) => FindWeaponOverride(Props, equipment?.def);
+
+        private static VehicleWeaponOverride FindWeaponOverride(CompProperties_VehicleWeapon props, ThingDef weaponDef)
         {
-            if (Props.drawData != null)
+            var overrides = props?.weaponOverrides;
+            if (weaponDef == null || overrides == null) return null;
+
+            for (int i = 0; i < overrides.Count; i++)
             {
-                return Props.drawData.OffsetForRot(pawn.Rotation);
+                var entry = overrides[i];
+                if (entry?.weaponDef == weaponDef) return entry;
             }
-            return Vector3.zero;
+            return null;
+        }
+
+        internal DrawData GetDrawData(Thing equipment) => GetDrawData(Props, equipment?.def);
+
+        internal static DrawData GetDrawData(CompProperties_VehicleWeapon props, ThingDef weaponDef) =>
+            FindWeaponOverride(props, weaponDef)?.drawData ?? props?.drawData;
+
+        internal Vector3 GetDrawSize(Thing equipment)
+        {
+            float size = FindWeaponOverride(equipment)?.drawSize ?? 0f;
+            if (size == 0f) size = Props.drawSize;
+            return size != 0f ? Vector3.one * size : (Vector3)equipment.Graphic.drawSize;
+        }
+
+        internal float GetMuzzleOffset(Thing equipment, float drawWidth)
+        {
+            float offset = FindWeaponOverride(equipment)?.muzzleOffset ?? -1f;
+            float configured = offset >= 0f ? offset : Props.muzzleOffset;
+            return configured > 0f ? configured : drawWidth * DefaultMuzzleSizeFactor;
+        }
+
+        internal float GetDualBarrelSpacing(Thing equipment)
+        {
+            float spacing = FindWeaponOverride(equipment)?.dualBarrelSpacing ?? -1f;
+            return spacing >= 0f ? spacing : Props.dualBarrelSpacing;
+        }
+
+        public Vector3 GetOffsetByRot() => GetOffsetByRot(null);
+
+        public Vector3 GetOffsetByRot(Thing equipment = null)
+        {
+            return GetDrawData(equipment ?? pawn.equipment?.Primary)?.OffsetForRot(pawn.Rotation) ?? Vector3.zero;
         }
 
         internal bool TryGetMuzzle(Vector3 drawPos, Vector3 target, Thing equipment, out Vector3 muzzle)
         {
-            Vector3 center = drawPos + GetOffsetByRot();
+            Vector3 center = drawPos + GetOffsetByRot(equipment);
             Vector3 direction = (target - center).Yto0().normalized;
-            float drawWidth = Props.drawSize != 0f ? Props.drawSize : equipment.Graphic.drawSize.x;
-            float forward = Props.muzzleOffset > 0f ? Props.muzzleOffset : drawWidth * DefaultMuzzleSizeFactor;
+            float forward = GetMuzzleOffset(equipment, GetDrawSize(equipment).x);
+            float spacing = GetDualBarrelSpacing(equipment);
             muzzle = center + direction * forward;
-            if (Props.dualBarrelSpacing > 0f)
+            if (spacing > 0f)
             {
                 var right = new Vector3(direction.z, 0f, -direction.x);
                 float side = useRightBarrel ? 0.5f : -0.5f;
-                muzzle += right * (Props.dualBarrelSpacing * side);
+                muzzle += right * (spacing * side);
             }
 
             if (!muzzle.InBounds(pawn.Map)) return false;
 
-            if (Props.dualBarrelSpacing > 0f) useRightBarrel = !useRightBarrel;
+            if (spacing > 0f) useRightBarrel = !useRightBarrel;
             return true;
         }
     }
@@ -158,6 +203,17 @@ namespace Embergarden
         public float drawSize = 0f;
         public float muzzleOffset = 0f;
         public float dualBarrelSpacing = 0f;
+        public List<VehicleWeaponOverride> weaponOverrides;
+        public List<ThingDef> randomDefaultWeapons;
+    }
+
+    public class VehicleWeaponOverride
+    {
+        public ThingDef weaponDef;
+        public DrawData drawData;
+        public float drawSize = 0f;
+        public float muzzleOffset = -1f;
+        public float dualBarrelSpacing = -1f;
     }
 
     [HarmonyPatch(typeof(Projectile), nameof(Projectile.Launch), new[]

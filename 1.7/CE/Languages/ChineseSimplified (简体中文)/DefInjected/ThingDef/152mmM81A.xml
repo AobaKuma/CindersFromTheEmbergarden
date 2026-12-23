@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- EN: 152mm M81A shell (Canister) -->
+  <Ammo_Cinder152mmM81A_Canister.label>152mm M81A 炮弹（霰弹）</Ammo_Cinder152mmM81A_Canister.label>
+  <!-- EN: Large 152mm shells designed for the M81A short-barreled gun-launcher. -->
+  <Ammo_Cinder152mmM81A_Canister.description>用于 M81A 短管火炮的大口径 152mm 炮弹。</Ammo_Cinder152mmM81A_Canister.description>
+
+  <!-- EN: 152mm “Shillelagh” gun-launched missile (ATGM) -->
+  <Ammo_Cinder152mmM81A_ATGM.label>152mm “橡树棍” 炮射导弹（ATGM）</Ammo_Cinder152mmM81A_ATGM.label>
+  <!-- EN: Large 152mm shells designed for the M81A short-barreled gun-launcher. -->
+  <Ammo_Cinder152mmM81A_ATGM.description>用于 M81A 短管火炮的大口径 152mm 炮弹。</Ammo_Cinder152mmM81A_ATGM.description>
+
+  <!-- EN: 152mm M81A canister blast -->
+  <Bullet_Cinder152mmM81A_Canister.label>152mm M81A 霰弹弹幕</Bullet_Cinder152mmM81A_Canister.label>
+
+  <!-- EN: 152mm “Shillelagh” gun-launched missile (ATGM) -->
+  <Bullet_Cinder152mmM81A_ATGM.label>152mm “橡树棍” 炮射导弹（ATGM）</Bullet_Cinder152mmM81A_ATGM.label>
+
+</LanguageData>

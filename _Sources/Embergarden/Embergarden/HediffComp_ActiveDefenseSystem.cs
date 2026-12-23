@@ -15,23 +15,32 @@ namespace Embergarden
         private const float ExplosionOffsetDistance = 4f;
 
         private int lastEffectTick = -99999;
+        private bool wasProjectingAura;
+        private Map lastAuraMap;
 
         private HediffCompProperties_ActiveDefenseSystem Props => (HediffCompProperties_ActiveDefenseSystem)props;
 
-        private float EffectiveThreshold
+        internal bool IsActiveModeOn =>
+            Props.activeModeHediff != null &&
+            parent.pawn?.health?.hediffSet?.HasHediff(Props.activeModeHediff) == true;
+
+        internal bool CanProjectAura
         {
             get
             {
-                HediffDef activeMode = Props.activeModeHediff;
-                Pawn pawn = parent.pawn;
-                if (activeMode != null && pawn?.health?.hediffSet != null &&
-                    pawn.health.hediffSet.HasHediff(activeMode))
-                {
-                    return Props.activeModeThreshold;
-                }
-                return Props.threshold;
+                Pawn host = parent.pawn;
+                return ActiveModeAuraRadius > 0f && host != null && host.Spawned &&
+                    !host.Destroyed && !host.Dead && !host.Downed &&
+                    host.Map != null && host.Faction != null && IsActiveModeOn;
             }
         }
+
+        internal float ActiveModeThreshold => Props.activeModeThreshold;
+        internal float ActiveModeAuraRadius => Props.activeModeAuraRadius;
+        internal HediffDef ActiveModeAuraHediff => Props.activeModeAuraHediff;
+        internal Color ActiveModeAuraColor => Props.activeModeAuraColor;
+
+        private float EffectiveThreshold => IsActiveModeOn ? ActiveModeThreshold : Props.threshold;
 
         public override int AbsorbPriority => 1000;
 
@@ -44,31 +53,79 @@ namespace Embergarden
             Scribe_Values.Look(ref lastEffectTick, "lastEffectTick", -99999);
         }
 
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            UpdateAuraRegistration();
+        }
+
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            UnregisterAura();
+        }
+
+        public override void Notify_PawnDied(DamageInfo? dinfo, Hediff culprit = null)
+        {
+            base.Notify_PawnDied(dinfo, culprit);
+            UnregisterAura();
+        }
+
+        internal void UpdateAuraRegistration(bool syncImmediately = false)
+        {
+            Map auraMap = CanProjectAura ? parent.pawn.Map : null;
+            if (wasProjectingAura && lastAuraMap != auraMap)
+            {
+                UnregisterAura();
+            }
+
+            if (auraMap == null)
+            {
+                return;
+            }
+
+            wasProjectingAura = true;
+            lastAuraMap = auraMap;
+            auraMap.GetComponent<MapComponent_ActiveDefenseAura>()
+                ?.RegisterActiveHost(parent.pawn, this, syncImmediately);
+        }
+
+        private void UnregisterAura()
+        {
+            if (!wasProjectingAura)
+            {
+                return;
+            }
+
+            Map previousMap = lastAuraMap;
+            wasProjectingAura = false;
+            lastAuraMap = null;
+            previousMap?.GetComponent<MapComponent_ActiveDefenseAura>()?.NotifyHostDeactivated(parent.pawn);
+        }
+
         public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
-            base.PreApplyDamage(ref dinfo, out absorbed);
+            absorbed = TryInterceptFor(parent.pawn, in dinfo, EffectiveThreshold);
+        }
 
-            if (dinfo.Amount < EffectiveThreshold || dinfo.Def == null || !dinfo.Def.harmsHealth)
+        internal bool CanInterceptFor(Pawn target, in DamageInfo dinfo, float threshold, out bool areaDamage)
+        {
+            areaDamage = false;
+            if (dinfo.Amount < threshold || dinfo.Def == null || !dinfo.Def.harmsHealth)
             {
-                return;
+                return false;
             }
 
-            bool areaDamage = ActiveDefenseExplosionContext.IsActive || dinfo.Def.isExplosive;
-            bool directRangedDamage = !areaDamage && dinfo.Def.isRanged;
-            if (!areaDamage && !directRangedDamage)
+            areaDamage = ActiveDefenseExplosionContext.IsActive || dinfo.Def.isExplosive;
+            if (!areaDamage && !dinfo.Def.isRanged)
             {
-                return;
+                return false;
             }
-
-            Thing instigator = dinfo.Instigator;
 
             // A projectile normally has no faction of its own, and the secondary
             // explosion of a projectile is attributed to that projectile instead of
             // its launcher. Resolve the launcher when possible.
-            if (instigator is Projectile projectile && projectile.Launcher != null)
-            {
-                instigator = projectile.Launcher;
-            }
+            Thing instigator = (dinfo.Instigator as Projectile)?.Launcher ?? dinfo.Instigator;
 
             if (areaDamage)
             {
@@ -76,21 +133,26 @@ namespace Embergarden
                 // missing or factionless) is still in the active defense system's
                 // interception scope. Only reject area damage with a known,
                 // non-hostile source.
-                if (instigator != null && instigator.Faction != null &&
-                    !instigator.HostileTo(parent.pawn))
-                {
-                    return;
-                }
+                return !(instigator != null && instigator.Faction != null && !instigator.HostileTo(target));
             }
-            else if (instigator == null || !instigator.HostileTo(parent.pawn))
+
+            return instigator != null && instigator.HostileTo(target);
+        }
+
+        internal bool TryInterceptFor(Pawn target, in DamageInfo dinfo, float threshold)
+        {
+            if (!CanInterceptFor(target, in dinfo, threshold, out bool areaDamage))
             {
-                return;
+                return false;
             }
 
-            absorbed = true;
+            TrySpawnVisualBlast(target, in dinfo, areaDamage);
+            return true;
+        }
 
-            Pawn pawn = parent.pawn;
-            if (!pawn.Spawned)
+        private void TrySpawnVisualBlast(Pawn target, in DamageInfo dinfo, bool areaDamage)
+        {
+            if (!target.Spawned || target.Map == null)
             {
                 return;
             }
@@ -102,6 +164,11 @@ namespace Embergarden
             }
             lastEffectTick = tick;
 
+            SpawnVisualBlast(target.Map, target.Position, VisualBlastAngle(in dinfo, areaDamage));
+        }
+
+        private static float VisualBlastAngle(in DamageInfo dinfo, bool areaDamage)
+        {
             // DamageInfo.Angle for a direct projectile points along its travel
             // direction (from the attacker toward the Stilt). The blast belongs on
             // the attacker-facing side, so reverse that direct angle. Area damage
@@ -120,7 +187,7 @@ namespace Embergarden
                 }
             }
 
-            SpawnVisualBlast(pawn.Map, pawn.Position, angle);
+            return angle;
         }
 
         private static void SpawnVisualBlast(Map map, IntVec3 source, float angle)
@@ -149,6 +216,8 @@ namespace Embergarden
 
     public class HediffCompProperties_ActiveDefenseSystem : HediffCompProperties
     {
+        public static readonly Color DefaultAuraColor = new Color(1.00f, 0.82f, 0.28f, 0.45f);
+
         public float threshold = 801f;
 
         // Only throttles the visual blast. Damage absorption is not gated by this value.
@@ -158,6 +227,9 @@ namespace Embergarden
         // replaced by activeModeThreshold.
         public HediffDef activeModeHediff;
         public float activeModeThreshold = 25f;
+        public float activeModeAuraRadius = 10f;
+        public HediffDef activeModeAuraHediff;
+        public Color activeModeAuraColor = DefaultAuraColor;
 
         public HediffCompProperties_ActiveDefenseSystem()
         {

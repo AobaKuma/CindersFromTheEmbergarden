@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cinder_WeaponSwap>Replace main gun</Cinder_WeaponSwap>
+  <Cinder_WeaponSwapDesc>Spend materials to install a different main gun on the sealed mech.</Cinder_WeaponSwapDesc>
+  <Cinder_WeaponSwapCancel>Cancel replacement</Cinder_WeaponSwapCancel>
+  <Cinder_WeaponSwapCancelDesc>Cancel the replacement and refund all spent materials.</Cinder_WeaponSwapCancelDesc>
+  <Cinder_WeaponSwapCurrent>{0} (current weapon)</Cinder_WeaponSwapCurrent>
+  <Cinder_WeaponSwapMissing>Not enough materials. Missing {1} × {0}.</Cinder_WeaponSwapMissing>
+  <Cinder_WeaponSwapProgress>Replacing main gun: {0} ({1} remaining)</Cinder_WeaponSwapProgress>
+  <Cinder_WeaponSwapComplete>Main gun replaced with {0}.</Cinder_WeaponSwapComplete>
+  <Cinder_WeaponSwapFailed>Main gun replacement failed. Materials were refunded.</Cinder_WeaponSwapFailed>
+  <Cinder_WeaponSwapDropBlocked>Refunded items are waiting for space near the building.</Cinder_WeaponSwapDropBlocked>
+</LanguageData>
