@@ -165,6 +165,12 @@ namespace Embergarden
         internal bool CanInterceptFor(Pawn target, in DamageInfo dinfo, float threshold, out bool areaDamage)
         {
             areaDamage = false;
+            // Vanilla style rebalance: APS does not intercept at all while outside
+            // active mode. Only the active-mode threshold is allowed to intercept.
+            if (CinderMod.settings != null && CinderMod.Nerf && !IsActiveModeOn)
+            {
+                return false;
+            }
             if (dinfo.Amount < threshold || dinfo.Def == null || !dinfo.Def.harmsHealth)
             {
                 return false;

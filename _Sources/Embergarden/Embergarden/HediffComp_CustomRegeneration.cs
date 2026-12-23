@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,13 +21,62 @@ namespace Embergarden
 
         public bool Unlocked = false;
 
+        private bool comaUnlockApplied;
+        private bool preComaUnlocked;
+
         public override void CompExposeData()
         {
+            base.CompExposeData();
             Scribe_Values.Look(ref Unlocked, "Unlocked");
+            Scribe_Values.Look(ref comaUnlockApplied, "comaUnlockApplied");
+            Scribe_Values.Look(ref preComaUnlocked, "preComaUnlocked");
+        }
+
+        public override void CompPostPostAdd(DamageInfo? dinfo)
+        {
+            base.CompPostPostAdd(dinfo);
+            if (Pawn?.health?.hediffSet != null &&
+                Pawn.health.hediffSet.HasHediff(Cider_DefOf.Cinder_ResurrectComa))
+            {
+                ApplyComaUnlock();
+            }
+            else if (comaUnlockApplied)
+            {
+                ReleaseComaUnlock();
+            }
+        }
+
+        public void ApplyComaUnlock()
+        {
+            if (comaUnlockApplied)
+            {
+                return;
+            }
+
+            preComaUnlocked = Unlocked;
+            comaUnlockApplied = true;
+            Unlocked = true;
+        }
+
+        public void ReleaseComaUnlock()
+        {
+            if (!comaUnlockApplied)
+            {
+                return;
+            }
+
+            Unlocked = preComaUnlocked;
+            comaUnlockApplied = false;
         }
 
         public override void CompPostTick(ref float severityAdjustment)
         {
+            if (comaUnlockApplied && Pawn != null && Pawn.IsHashIntervalTick(60) &&
+                (Pawn.health?.hediffSet == null || !Pawn.health.hediffSet.HasHediff(Cider_DefOf.Cinder_ResurrectComa)))
+            {
+                ReleaseComaUnlock();
+            }
+
             if (Pawn.IsHashIntervalTick(Props.checkInterval))
             {
                 hediffsToHeal.Clear();

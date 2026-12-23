@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -99,6 +99,8 @@ namespace Embergarden
     [StaticConstructorOnStartup]
     public class SubTurret : IAttackTargetSearcher, IExposable
     {
+        private const int TargetSearchRetryTicks = 30;
+
         public Thing Thing => this.parent;
 
         public Verb CurrentEffectiveVerb => this.GunCompEq.PrimaryVerb;
@@ -234,10 +236,22 @@ namespace Embergarden
                     }
                     if (this.burstCooldownTicksLeft <= 0 && this.parent.IsHashIntervalTick(10))
                     {
-                        
-                        if (this.TurretProp.autoAttack && !this.forcedTarget.IsValid)
+                        bool autoSearch = this.TurretProp.autoAttack && !this.forcedTarget.IsValid;
+                        if (autoSearch)
                         {
-                            this.currentTarget = (Thing)AttackTargetFinder.BestShootTargetFromCurrentPosition(this, TargetScanFlags.NeedThreat | TargetScanFlags.NeedAutoTargetable, null, 0f, 9999f);
+                            int now = Find.TickManager.TicksGame;
+                            bool shootable = this.HasShootableCurrentTarget();
+                            if (!shootable && now >= this.nextTargetSearchTick)
+                            {
+                                this.currentTarget = (Thing)AttackTargetFinder.BestShootTargetFromCurrentPosition(this, TargetScanFlags.NeedThreat | TargetScanFlags.NeedAutoTargetable, null, 0f, 9999f);
+                                shootable = this.HasShootableCurrentTarget();
+                                this.nextTargetSearchTick = now + (shootable ? 0 : TargetSearchRetryTicks);
+                            }
+                            if (!shootable)
+                            {
+                                this.ResetCurrentTarget();
+                                return;
+                            }
                         }
                         if (this.currentTarget.IsValid)
                         {
@@ -264,6 +278,58 @@ namespace Embergarden
             }
 
             return true;
+        }
+
+        private bool HasShootableCurrentTarget()
+        {
+            if (!this.currentTarget.IsValid)
+            {
+                return false;
+            }
+
+            Thing target = this.currentTarget.Thing;
+            Thing owner = this.parent;
+            if (target == null || owner == null || target.Destroyed || !target.Spawned || target.Map != owner.Map)
+            {
+                return false;
+            }
+            if (!target.HostileTo(owner))
+            {
+                return false;
+            }
+            if (target is IAttackTarget attackTarget && !AttackTargetFinder.IsAutoTargetable(attackTarget))
+            {
+                return false;
+            }
+            if (owner.Faction == Faction.OfPlayer)
+            {
+                if (target.def.size.x == 1 && target.def.size.z == 1)
+                {
+                    if (target.Position.Fogged(target.Map))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    bool anyVisible = false;
+                    foreach (IntVec3 cell in target.OccupiedRect())
+                    {
+                        if (!cell.Fogged(target.Map))
+                        {
+                            anyVisible = true;
+                            break;
+                        }
+                    }
+                    if (!anyVisible)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            Verb verb = this.CurrentEffectiveVerb;
+            return verb != null && verb.CanHitTarget(this.currentTarget);
         }
 
         private void ResetCurrentTarget()
@@ -336,6 +402,7 @@ namespace Embergarden
         public bool fireAtWill = true;
         private LocalTargetInfo lastAttackedTarget = LocalTargetInfo.Invalid;
         private int lastAttackTargetTick;
+        private int nextTargetSearchTick;
         private SubTurretProperties turretProp;
 
         public float curRotation;

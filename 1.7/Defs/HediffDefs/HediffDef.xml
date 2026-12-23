@@ -200,6 +200,11 @@
 			<li Class="Embergarden.HediffCompProperties_NewHediffAfterDisappear">
 				<hediffDef>Cinder_NeuralCrystallizationDissociation</hediffDef>
 			</li>
+			<li Class="Embergarden.HediffCompProperties_LogarithmicArmor">
+				<threshold>2</threshold>
+				<logMultiplier>2</logMultiplier>
+			</li>
+			<li Class="Embergarden.HediffCompProperties_ComaRegenUnlock" />
 		</comps>
 		<stages>
 			<li>

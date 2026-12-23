@@ -12,6 +12,8 @@ namespace Embergarden
 
         public static HediffDef Cinder_PolymerActivation;
 
+        public static HediffDef Cinder_ResurrectComa;
+
         public static HediffDef Cinder_ActiveDefenseSystem;
 
         public static HediffDef Cinder_ActiveDefenseSystemActiveMode;

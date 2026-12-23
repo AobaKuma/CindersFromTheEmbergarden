@@ -15,9 +15,20 @@ namespace Embergarden
             if (cells.Count == 0) return;
 
             List<Thing> ignoredThings = new List<Thing> { attacker };
-            foreach (Thing thing in map.listerThings.AllThings)
+            HashSet<Thing> ignoredSeen = new HashSet<Thing> { attacker };
+            // GenExplosion is given overrideCells, so only things in the cone can
+            // be affected. Build the ignore list from those cells instead of
+            // scanning every spawn on the map on every melee attack.
+            foreach (IntVec3 cell in cells)
             {
-                if (thing != attacker && !thing.HostileTo(attacker)) ignoredThings.Add(thing);
+                if (!cell.InBounds(map)) continue;
+                foreach (Thing thing in cell.GetThingList(map))
+                {
+                    if (thing != attacker && !thing.HostileTo(attacker) && ignoredSeen.Add(thing))
+                    {
+                        ignoredThings.Add(thing);
+                    }
+                }
             }
 
             GenExplosion.DoExplosion(origin, map, settings.radius, settings.damageDef, attacker,
