@@ -36,7 +36,15 @@ namespace Embergarden
                 {
                     return;
                 }
-                pawn.health.RemoveHediff(existing);
+                ActiveDefenseHediffRemovalContext.Enter();
+                try
+                {
+                    pawn.health.RemoveHediff(existing);
+                }
+                finally
+                {
+                    ActiveDefenseHediffRemovalContext.Exit();
+                }
             }
 
             pawn.health.AddHediff(HediffMaker.MakeHediff(ModeProps.hediffDef, pawn));

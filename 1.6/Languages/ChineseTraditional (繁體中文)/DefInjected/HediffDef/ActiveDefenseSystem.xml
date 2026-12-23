@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Cinder_ActiveDefenseSystem.label>“燒焦帷幕”主動防禦系統</Cinder_ActiveDefenseSystem.label>
-  <Cinder_ActiveDefenseSystem.description>一種使用特殊無定形攔截彈的主動防禦系統，由於尚不明確的特性，它會完全擊毀能量過高的來襲射彈</Cinder_ActiveDefenseSystem.description>
+  <Cinder_ActiveDefenseSystem.description>一種使用特殊無定形攔截彈的主動防禦系統，由於尚不明確的特性，它會攔截來襲射彈並抵消能量束</Cinder_ActiveDefenseSystem.description>
   <Cinder_ActiveDefenseSystemActiveMode.label>APS主動模式</Cinder_ActiveDefenseSystemActiveMode.label>
-  <Cinder_ActiveDefenseSystemActiveMode.description>主動防禦系統處於主動模式，展開金色光環，為範圍內同派系友軍提供相同的主動防禦攔截保護，攔截幾乎所有來襲射彈</Cinder_ActiveDefenseSystemActiveMode.description>
+  <Cinder_ActiveDefenseSystemActiveMode.description>APS處於主動模式，大幅降低攔截閾值，為範圍內所有友方單位提供與自身相同的保護。</Cinder_ActiveDefenseSystemActiveMode.description>
   <Cinder_ActiveDefenseSystemAuraBuff.label>APS保護</Cinder_ActiveDefenseSystemAuraBuff.label>
-  <Cinder_ActiveDefenseSystemAuraBuff.description>處於該單位APS保護範圍內，任何達到或高於傷害閾值的射彈都會被攔截</Cinder_ActiveDefenseSystemAuraBuff.description>
+  <Cinder_ActiveDefenseSystemAuraBuff.description>處於該單位APS保護範圍內，任何達到或高於傷害閾值的射彈或能量束都會被攔截</Cinder_ActiveDefenseSystemAuraBuff.description>
 </LanguageData>

@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>Cinder_ActiveDefenseSystem</defName>
     <label>"Scorched Veil" active defense system</label>
-    <description>An active defense system that uses special amorphous interceptor rounds. Because of properties that are not yet clearly understood, it completely destroys incoming projectiles of excessive energy.</description>
+    <description>An active defense system that uses special amorphous interceptor rounds. Because of properties that are not yet clearly understood, it intercepts incoming projectiles and neutralizes energy beams.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>

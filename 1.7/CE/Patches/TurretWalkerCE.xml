@@ -48,7 +48,7 @@
 	<!--Large Turrets-->
 
 	<Operation Class="Embergarden.PatchOperationAddSafe">
-		<xpath>Defs/ThingDef[defName="Cinder_Mech_WalkerAutoCannon" or defName="Cinder_Mech_WalkerRocket" or defName="Cinder_Mech_WalkerSniper"]</xpath>
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_WalkerAutoCannon" or defName="Cinder_Mech_WalkerRocket" or defName="Cinder_Mech_WalkerSniper" or defName="Cinder_Mech_WalkerHellfireATGM"]</xpath>
 		<testName>comps</testName>
 		<value>
 			<li Class="CombatExtended.CompProperties_ArmorDurability">
@@ -71,7 +71,7 @@
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="Cinder_Mech_WalkerAutoCannon" or defName="Cinder_Mech_WalkerRocket" or defName="Cinder_Mech_WalkerSniper"]/tools</xpath>
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_WalkerAutoCannon" or defName="Cinder_Mech_WalkerRocket" or defName="Cinder_Mech_WalkerSniper" or defName="Cinder_Mech_WalkerHellfireATGM"]/tools</xpath>
 		<value>
 			<tools>
 				<li Class="CombatExtended.ToolCE">

@@ -12,6 +12,10 @@ namespace Embergarden
 
         public static HediffDef Cinder_PolymerActivation;
 
+        public static HediffDef Cinder_ActiveDefenseSystem;
+
+        public static HediffDef Cinder_ActiveDefenseSystemActiveMode;
+
         public static AbilityDef Cinder_SealingMode;
 
         public static JobDef Cinder_SealMechanoid;

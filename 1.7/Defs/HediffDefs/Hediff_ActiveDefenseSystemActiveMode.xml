@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>Cinder_ActiveDefenseSystemActiveMode</defName>
     <label>APS active mode</label>
-    <description>The active defense system is in active mode, intercepting almost all incoming projectiles and projecting a golden aura that protects same-faction allies within range.</description>
+    <description>APS is in active mode, greatly lowering the interception threshold and granting all friendly units within range the same protection it has.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>
@@ -22,7 +22,7 @@
   <HediffDef>
     <defName>Cinder_ActiveDefenseSystemAuraBuff</defName>
     <label>APS protection</label>
-    <description>Within this unit's APS protection range, any projectile reaching or exceeding the damage threshold will be intercepted.</description>
+    <description>Within this unit's APS protection range, any projectile or energy beam reaching or exceeding the damage threshold will be intercepted.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>

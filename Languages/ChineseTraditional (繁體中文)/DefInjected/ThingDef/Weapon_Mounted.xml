@@ -23,8 +23,6 @@
   <!-- EN: anti air turret -->
   <Cinder_Mounted_KPVTurret.verbs.Verb_ShootCE.label>被侵蝕的重機槍</Cinder_Mounted_KPVTurret.verbs.Verb_ShootCE.label>
   <Cinder_Mounted_KPVTurret.verbs.Verb_Shoot.label>被侵蝕的重機槍</Cinder_Mounted_KPVTurret.verbs.Verb_Shoot.label>
-  <!-- UNUSED -->
-  <Cinder_Mounted_KPVTurret.verbs.Verb_Shoot.label>被侵蝕的重機槍</Cinder_Mounted_KPVTurret.verbs.Verb_Shoot.label>
   
   <!-- EN: exoskeleton minigun -->
   <Cinder_Mounted_EXOminigun.label>速射機槍</Cinder_Mounted_EXOminigun.label>

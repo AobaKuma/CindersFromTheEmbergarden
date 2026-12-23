@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Cinder_ActiveDefenseSystemActive.label>APS主動模式</Cinder_ActiveDefenseSystemActive.label>
-  <Cinder_ActiveDefenseSystemActive.description>開啟主動模式並展開金色光環，為範圍內同派系友軍提供相同的主動防禦攔截保護，攔截幾乎所有射彈</Cinder_ActiveDefenseSystemActive.description>
+  <Cinder_ActiveDefenseSystemActive.description>開啟APS的主動模式，大幅降低攔截閾值，為範圍內所有友方單位提供與自身相同的保護。</Cinder_ActiveDefenseSystemActive.description>
 </LanguageData>

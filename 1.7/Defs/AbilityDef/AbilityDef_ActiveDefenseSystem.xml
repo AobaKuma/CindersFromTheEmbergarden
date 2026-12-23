@@ -3,7 +3,7 @@
   <AbilityDef>
     <defName>Cinder_ActiveDefenseSystemActive</defName>
     <label>APS active mode</label>
-    <description>Activate active mode, intercepting almost all projectiles and projecting a golden aura that grants the same interception protection to same-faction allies within range.</description>
+    <description>Activate APS active mode, greatly lowering the interception threshold and granting all friendly units within range the same protection it has.</description>
     <iconPath>UI/Abilities/CinderAPS</iconPath>
     <cooldownTicksRange>30000</cooldownTicksRange> <!-- 12 hours -->
     <targetRequired>false</targetRequired>

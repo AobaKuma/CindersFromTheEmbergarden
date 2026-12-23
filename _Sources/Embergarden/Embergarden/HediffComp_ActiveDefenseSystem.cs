@@ -45,7 +45,7 @@ namespace Embergarden
 
         internal bool UsesActiveModeHediff(HediffDef def) => Props.activeModeHediff == def;
 
-        private float EffectiveThreshold => IsActiveModeOn ? ActiveModeThreshold : Props.threshold;
+        internal float EffectiveThreshold => IsActiveModeOn ? ActiveModeThreshold : Props.threshold;
 
         public override int AbsorbPriority => 1000;
 
@@ -170,27 +170,19 @@ namespace Embergarden
                 return false;
             }
 
-            areaDamage = ActiveDefenseExplosionContext.IsActive || dinfo.Def.isExplosive;
-            if (!areaDamage && !dinfo.Def.isRanged)
+            // Damage clearly applied by a melee attack is deliberately outside
+            // APS's interception scope; polymer activation handles that pathway.
+            if (PolymerActivationMeleeContext.IsActive || dinfo.Tool != null)
             {
                 return false;
             }
 
-            // A projectile normally has no faction of its own, and the secondary
-            // explosion of a projectile is attributed to that projectile instead of
-            // its launcher. Resolve the launcher when possible.
-            Thing instigator = (dinfo.Instigator as Projectile)?.Launcher ?? dinfo.Instigator;
+            areaDamage = ActiveDefenseExplosionContext.IsActive || dinfo.Def.isExplosive;
 
-            if (areaDamage)
-            {
-                // Source-less area damage (for example, an explosion whose source is
-                // missing or factionless) is still in the active defense system's
-                // interception scope. Only reject area damage with a known,
-                // non-hostile source.
-                return !(instigator != null && instigator.Faction != null && !instigator.HostileTo(target));
-            }
-
-            return instigator != null && instigator.HostileTo(target);
+            // APS is the catch-all layer for non-melee damage: it does not filter
+            // by source or damage type. Friendly-faction, source-less, and direct
+            // damage all pass the same threshold check.
+            return true;
         }
 
         internal bool TryInterceptFor(Pawn target, in DamageInfo dinfo, float threshold)
