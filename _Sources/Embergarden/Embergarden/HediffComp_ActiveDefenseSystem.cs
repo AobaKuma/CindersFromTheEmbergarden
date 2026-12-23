@@ -16,7 +16,15 @@ namespace Embergarden
 
         private int lastEffectTick = -99999;
         private bool wasProjectingAura;
-        private Map lastAuraMap;
+        private bool lastActiveModeOn;
+        private MapComponent_ActiveDefenseAura registeredAura;
+        private bool lastSpawned;
+        private bool lastDowned;
+        private Faction lastFaction;
+        private int nextAuraCheckTick;
+        private float cachedTipThreshold;
+        private LoadedLanguage cachedTipLanguage;
+        private string cachedTipText;
 
         private HediffCompProperties_ActiveDefenseSystem Props => (HediffCompProperties_ActiveDefenseSystem)props;
 
@@ -24,28 +32,26 @@ namespace Embergarden
             Props.activeModeHediff != null &&
             parent.pawn?.health?.hediffSet?.HasHediff(Props.activeModeHediff) == true;
 
-        internal bool CanProjectAura
-        {
-            get
-            {
-                Pawn host = parent.pawn;
-                return ActiveModeAuraRadius > 0f && host != null && host.Spawned &&
-                    !host.Destroyed && !host.Dead && !host.Downed &&
-                    host.Map != null && host.Faction != null && IsActiveModeOn;
-            }
-        }
+        internal bool CanProjectAura => HasProjectionState(parent.pawn) && IsActiveModeOn;
+
+        private bool HasProjectionState(Pawn host) =>
+            ActiveModeAuraRadius > 0f && host != null && host.Spawned && !host.Destroyed &&
+            !host.Dead && !host.Downed && host.Map != null && host.Faction != null;
 
         internal float ActiveModeThreshold => Props.activeModeThreshold;
         internal float ActiveModeAuraRadius => Props.activeModeAuraRadius;
         internal HediffDef ActiveModeAuraHediff => Props.activeModeAuraHediff;
         internal Color ActiveModeAuraColor => Props.activeModeAuraColor;
 
+        internal bool UsesActiveModeHediff(HediffDef def) => Props.activeModeHediff == def;
+
         private float EffectiveThreshold => IsActiveModeOn ? ActiveModeThreshold : Props.threshold;
 
         public override int AbsorbPriority => 1000;
 
         public override string CompTipStringExtra =>
-            "Cinder_ActiveDefenseSystem_ThresholdInfo".Translate(EffectiveThreshold.ToString("0.##"));
+            ActiveDefenseAuraUtility.GetThresholdTip(EffectiveThreshold, ref cachedTipThreshold,
+                ref cachedTipLanguage, ref cachedTipText);
 
         public override void CompExposeData()
         {
@@ -56,7 +62,29 @@ namespace Embergarden
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
-            UpdateAuraRegistration();
+            Pawn host = parent.pawn;
+            int tick = Find.TickManager.TicksGame;
+            if (host.Spawned != lastSpawned || host.Downed != lastDowned || host.Map != registeredAura?.map ||
+                host.Faction != lastFaction || tick >= nextAuraCheckTick)
+            {
+                nextAuraCheckTick = tick + MapComponent_ActiveDefenseAura.SyncIntervalTicks;
+                UpdateAuraRegistration();
+            }
+        }
+
+        public override void CompPostMake()
+        {
+            base.CompPostMake();
+            if (parent.pawn?.health?.hediffSet?.hediffs.Contains(parent) == true)
+            {
+                UpdateAuraRegistration(syncImmediately: true);
+            }
+        }
+
+        public override void CompPostPostAdd(DamageInfo? dinfo)
+        {
+            base.CompPostPostAdd(dinfo);
+            UpdateAuraRegistration(syncImmediately: true);
         }
 
         public override void CompPostPostRemoved()
@@ -73,34 +101,60 @@ namespace Embergarden
 
         internal void UpdateAuraRegistration(bool syncImmediately = false)
         {
-            Map auraMap = CanProjectAura ? parent.pawn.Map : null;
-            if (wasProjectingAura && lastAuraMap != auraMap)
+            Pawn host = parent.pawn;
+            lastSpawned = host.Spawned;
+            lastDowned = host.Downed;
+            bool factionChanged = lastFaction != host.Faction;
+            lastFaction = host.Faction;
+            Map auraMap = lastSpawned && !host.Dead && !host.Destroyed ? host.Map : null;
+            if (registeredAura?.map != auraMap || registeredAura?.IsLive == false)
             {
                 UnregisterAura();
+                registeredAura = MapComponent_ActiveDefenseAura.GetFor(auraMap);
+                registeredAura?.RegisterAps(host, this);
             }
 
-            if (auraMap == null)
+            if (registeredAura == null)
             {
                 return;
             }
 
-            wasProjectingAura = true;
-            lastAuraMap = auraMap;
-            auraMap.GetComponent<MapComponent_ActiveDefenseAura>()
-                ?.RegisterActiveHost(parent.pawn, this, syncImmediately);
+            bool activeModeOn = IsActiveModeOn;
+            bool projecting = activeModeOn && HasProjectionState(host);
+            if (wasProjectingAura != projecting || lastActiveModeOn != activeModeOn || (projecting && factionChanged))
+            {
+                wasProjectingAura = projecting;
+                lastActiveModeOn = activeModeOn;
+                registeredAura.UpdateHostProjection(host, this, projecting, syncImmediately || !projecting || factionChanged);
+            }
         }
 
         private void UnregisterAura()
         {
-            if (!wasProjectingAura)
-            {
-                return;
-            }
-
-            Map previousMap = lastAuraMap;
+            var previous = registeredAura;
+            registeredAura = null;
             wasProjectingAura = false;
-            lastAuraMap = null;
-            previousMap?.GetComponent<MapComponent_ActiveDefenseAura>()?.NotifyHostDeactivated(parent.pawn);
+            lastActiveModeOn = false;
+            previous?.UnregisterAps(parent.pawn, this);
+        }
+
+        internal void OnPrunedFromAura(Map map)
+        {
+            if (registeredAura?.map == map)
+            {
+                wasProjectingAura = false;
+                lastActiveModeOn = false;
+            }
+        }
+
+        internal void OnAuraMapReleased(MapComponent_ActiveDefenseAura auraMap)
+        {
+            if (registeredAura == auraMap)
+            {
+                registeredAura = null;
+                wasProjectingAura = false;
+                lastActiveModeOn = false;
+            }
         }
 
         public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
@@ -146,6 +200,11 @@ namespace Embergarden
                 return false;
             }
 
+            return ExecuteIntercept(target, in dinfo, areaDamage);
+        }
+
+        internal bool ExecuteIntercept(Pawn target, in DamageInfo dinfo, bool areaDamage)
+        {
             TrySpawnVisualBlast(target, in dinfo, areaDamage);
             return true;
         }
