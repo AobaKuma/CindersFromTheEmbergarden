@@ -8,7 +8,7 @@ namespace Embergarden
     /// The primary damage event is absorbed before the normal damage worker runs.
     /// Only the visual blast is rate-limited; the damage immunity itself stays active.
     /// </summary>
-    public class HediffComp_ActiveDefenseSystem : HediffComp_PreApplyDamage
+    public class HediffComp_ActiveDefenseSystem : HediffComp_PreApplyDamage, IActiveDefenseAuraHost
     {
         // The requested blast diameter is 1 cell, so the explosion radius is 0.5 cells.
         private const float ExplosionVisualRadius = 0.5f;
@@ -171,7 +171,24 @@ namespace Embergarden
             {
                 return false;
             }
-            if (dinfo.Amount < threshold || dinfo.Def == null || !dinfo.Def.harmsHealth)
+
+            bool projectileContext = ActiveDefenseProjectileContext.TryGetTotalDamage(
+                target, out float projectileTotal);
+            return CanInterceptDamage(in dinfo, threshold, out areaDamage,
+                projectileContext ? projectileTotal : dinfo.Amount, projectileContext);
+        }
+
+        internal static bool CanInterceptDamage(in DamageInfo dinfo, float threshold, out bool areaDamage)
+        {
+            return CanInterceptDamage(in dinfo, threshold, out areaDamage, dinfo.Amount, false);
+        }
+
+        internal static bool CanInterceptDamage(in DamageInfo dinfo, float threshold, out bool areaDamage,
+            float thresholdAmount, bool ignoreHealthCheck)
+        {
+            areaDamage = false;
+            if (thresholdAmount < threshold || dinfo.Def == null ||
+                (!ignoreHealthCheck && !dinfo.Def.harmsHealth))
             {
                 return false;
             }
@@ -203,11 +220,12 @@ namespace Embergarden
 
         internal bool ExecuteIntercept(Pawn target, in DamageInfo dinfo, bool areaDamage)
         {
-            TrySpawnVisualBlast(target, in dinfo, areaDamage);
+            TrySpawnVisualBlast(target, in dinfo, areaDamage, ref lastEffectTick, Props.cooldownTicks);
             return true;
         }
 
-        private void TrySpawnVisualBlast(Pawn target, in DamageInfo dinfo, bool areaDamage)
+        internal static void TrySpawnVisualBlast(Pawn target, in DamageInfo dinfo, bool areaDamage,
+            ref int lastEffectTick, int cooldownTicks)
         {
             if (!target.Spawned || target.Map == null)
             {
@@ -215,7 +233,7 @@ namespace Embergarden
             }
 
             int tick = Find.TickManager.TicksGame;
-            if (tick - lastEffectTick < Props.cooldownTicks)
+            if (tick - lastEffectTick < cooldownTicks)
             {
                 return;
             }
@@ -223,6 +241,23 @@ namespace Embergarden
 
             SpawnVisualBlast(target.Map, target.Position, VisualBlastAngle(in dinfo, areaDamage));
         }
+
+        bool IActiveDefenseAuraHost.CanProjectAura => CanProjectAura;
+        float IActiveDefenseAuraHost.ActiveModeThreshold => ActiveModeThreshold;
+        float IActiveDefenseAuraHost.ActiveModeAuraRadius => ActiveModeAuraRadius;
+        HediffDef IActiveDefenseAuraHost.ActiveModeAuraHediff => ActiveModeAuraHediff;
+        Color IActiveDefenseAuraHost.ActiveModeAuraColor => ActiveModeAuraColor;
+
+        bool IActiveDefenseAuraHost.CanInterceptFor(Pawn target, in DamageInfo dinfo, float threshold,
+            out bool areaDamage) => CanInterceptFor(target, in dinfo, threshold, out areaDamage);
+
+        bool IActiveDefenseAuraHost.ExecuteIntercept(Pawn target, in DamageInfo dinfo, bool areaDamage) =>
+            ExecuteIntercept(target, in dinfo, areaDamage);
+
+        void IActiveDefenseAuraHost.OnPrunedFromAura(Map map) => OnPrunedFromAura(map);
+
+        void IActiveDefenseAuraHost.OnAuraMapReleased(MapComponent_ActiveDefenseAura auraMap) =>
+            OnAuraMapReleased(auraMap);
 
         private static float VisualBlastAngle(in DamageInfo dinfo, bool areaDamage)
         {

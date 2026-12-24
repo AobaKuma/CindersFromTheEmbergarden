@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <Cinder_ScorchedVeil.label>烧焦帷幕</Cinder_ScorchedVeil.label>
+  <Cinder_ScorchedVeil.description>生成一个主动防御装置并扔出，该装置会拦截一切高于阈值伤害的射弹与能量束与爆炸。拦截阈值为 {Cinder_ScorchedVeilThreshold}。</Cinder_ScorchedVeil.description>
+</LanguageData>

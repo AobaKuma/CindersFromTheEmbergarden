@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Cinder_ScorchedVeilDevice</defName>
+    <label>Scorched Veil device</label>
+    <description>An active Scorched Veil active defense device. It fires interceptor rounds that exploit the reality-distorting properties of amorphous matter, intercepting all projectiles, energy beams, and explosions above the threshold. Interception threshold: {Cinder_ScorchedVeilThreshold}.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/APSl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/APSl</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <stealable>false</stealable>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <Mass>20</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <neverBuildable>true</neverBuildable>
+      <deconstructible>false</deconstructible>
+      <ai_chillDestination>false</ai_chillDestination>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <comps>
+      <li Class="Embergarden.CompProperties_ActiveDefenseDevice">
+        <threshold>25</threshold>
+        <radius>6</radius>
+        <durationTicks>2500</durationTicks>
+        <auraHediff>Cinder_ActiveDefenseSystemAuraBuff</auraHediff>
+        <auraColor>(1.0, 0.82, 0.28, 0.45)</auraColor>
+        <cooldownTicks>20</cooldownTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGrenadeProjectile">
+    <defName>Cinder_ProjScorchedVeil</defName>
+    <label>Scorched Veil deployment shell</label>
+    <description>A Scorched Veil active defense device in transit to its deployment point.</description>
+    <thingClass>Projectile_SpawnsThing</thingClass>
+    <graphicData>
+      <texPath>Things/Building/APSl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Smoke</damageDef>
+      <damageAmountBase>0</damageAmountBase>
+      <explosionRadius>10</explosionRadius>
+      <speed>30</speed>
+      <spawnsThingDef>Cinder_ScorchedVeilDevice</spawnsThingDef>
+      <tryAdjacentFreeSpaces>true</tryAdjacentFreeSpaces>
+    </projectile>
+  </ThingDef>
+</Defs>
