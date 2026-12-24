@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <Cinder_ScorchedVeilDevice.label>“燒焦帷幕”主動防禦裝置</Cinder_ScorchedVeilDevice.label>
+  <Cinder_ScorchedVeilDevice.description>一個正在生效的“燒焦帷幕”主動防禦裝置，該裝置使用發射基於無定形物質的扭曲現實特性的攔截彈，攔截一切高於閾值的射彈，能量束與爆炸。攔截閾值為 {Cinder_ScorchedVeilThreshold}。</Cinder_ScorchedVeilDevice.description>
+  <Cinder_ProjScorchedVeil.label>燒焦帷幕部署裝置</Cinder_ProjScorchedVeil.label>
+  <Cinder_ProjScorchedVeil.description>一枚正在飛向目標點的“燒焦帷幕”主動防禦裝置。</Cinder_ProjScorchedVeil.description>
+</LanguageData>

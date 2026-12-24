@@ -319,7 +319,7 @@
 			<AccuracyShort>0.97</AccuracyShort>
 			<AccuracyMedium>0.77</AccuracyMedium>
 			<AccuracyLong>0.64</AccuracyLong>
-			<RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
+			<RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
 		</statBases>
 		<verbs>
 			<li>
@@ -327,7 +327,7 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>CinderBullet_40mmShotgunPod</defaultProjectile>
 				<warmupTime>0</warmupTime>
-				<defaultCooldownTime>2</defaultCooldownTime>
+				<defaultCooldownTime>1.5</defaultCooldownTime>
 				<range>22.9</range>
 				<burstShotCount>1</burstShotCount>
 				<soundCast>Shot_Shotgun</soundCast>
@@ -350,13 +350,6 @@
 			<armorPenetrationBase>0.5</armorPenetrationBase>
 			<stoppingPower>3</stoppingPower>
 			<speed>55</speed>
-			<extraDamages>
-				<li>
-					<def>Cinder_ExtraBullet</def>
-					<amount>10</amount>
-					<armorPenetration>0.5</armorPenetration>
-				</li>
-			</extraDamages>
 		</projectile>
 	</ThingDef>
 </Defs>

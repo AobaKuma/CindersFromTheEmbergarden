@@ -1109,6 +1109,8 @@
 			<drawSize>1.2</drawSize>
 		</graphicData>
 		<projectile>
+			<damageDef>Smoke</damageDef>
+			<damageAmountBase>0</damageAmountBase>
 			<explosionRadius>39.9</explosionRadius>
 			<speed>41</speed>
 			<spawnsThingDef>Cinder_Turret_HellfireATGM</spawnsThingDef>
@@ -1278,6 +1280,8 @@
 			<drawSize>(1.65,1.65)</drawSize>
 		</graphicData>
 		<projectile>
+			<damageDef>Smoke</damageDef>
+			<damageAmountBase>0</damageAmountBase>
 			<speed>10</speed>
 			<arcHeightFactor>1.35</arcHeightFactor>
 			<spawnsThingDef>Cinder_HellfireATGM_Empty</spawnsThingDef>

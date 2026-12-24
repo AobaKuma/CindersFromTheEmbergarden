@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <Cinder_ScorchedVeilDevice.label>“烧焦帷幕”主动防御装置</Cinder_ScorchedVeilDevice.label>
+  <Cinder_ScorchedVeilDevice.description>一个正在生效的“烧焦帷幕”主动防御装置，该装置使用发射基于无定形物质的扭曲现实特性的拦截弹，拦截一切高于阈值的射弹，能量束与爆炸。拦截阈值为 {Cinder_ScorchedVeilThreshold}。</Cinder_ScorchedVeilDevice.description>
+  <Cinder_ProjScorchedVeil.label>烧焦帷幕部署装置</Cinder_ProjScorchedVeil.label>
+  <Cinder_ProjScorchedVeil.description>一枚正在飞向目标点的“烧焦帷幕”主动防御装置。</Cinder_ProjScorchedVeil.description>
+</LanguageData>

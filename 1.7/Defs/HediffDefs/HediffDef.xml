@@ -89,6 +89,7 @@
 				</statFactors>
 				<statOffsets>
 					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.25</VacuumResistance>
+					<AnaplasiaEnvironmentResistance MayRequire="rhodacordex.thescarlettide">0.75</AnaplasiaEnvironmentResistance>
 				</statOffsets>
 			</li>
 		</stages>
@@ -395,6 +396,7 @@
 					<ArmorRating_Blunt>0.2</ArmorRating_Blunt>
 					<ArmorRating_Heat>1</ArmorRating_Heat>
 					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+					<AnaplasiaEnvironmentResistance MayRequire="rhodacordex.thescarlettide">1</AnaplasiaEnvironmentResistance>
 				</statOffsets>
 				<damageFactors>
 					<Cut>0.8</Cut>
@@ -453,6 +455,7 @@
 					<ArmorRating_Blunt>0.15</ArmorRating_Blunt>
 					<ArmorRating_Heat>1</ArmorRating_Heat>
 					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.99</VacuumResistance>
+					<AnaplasiaEnvironmentResistance MayRequire="rhodacordex.thescarlettide">1</AnaplasiaEnvironmentResistance>
 				</statOffsets>
 				<damageFactors>
 					<RangedStab>0.85</RangedStab>
@@ -503,6 +506,7 @@
 					<ArmorRating_Blunt>0.1</ArmorRating_Blunt>
 					<ArmorRating_Heat>0.75</ArmorRating_Heat>
 					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.95</VacuumResistance>
+					<AnaplasiaEnvironmentResistance MayRequire="rhodacordex.thescarlettide">1</AnaplasiaEnvironmentResistance>
 				</statOffsets>
 				<disablesNeeds>
 					<li>Beauty</li>
@@ -543,6 +547,7 @@
 					<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
 					<ArmorRating_Heat>0.6</ArmorRating_Heat>
 					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.90</VacuumResistance>
+					<AnaplasiaEnvironmentResistance MayRequire="rhodacordex.thescarlettide">1</AnaplasiaEnvironmentResistance>
 				</statOffsets>
 				<disablesNeeds>
 					<li>Beauty</li>
@@ -1009,6 +1014,7 @@
                 </statFactors>
 				<statOffsets>
 					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+					<AnaplasiaEnvironmentResistance MayRequire="rhodacordex.thescarlettide">1</AnaplasiaEnvironmentResistance>
 		        </statOffsets>
 			</li>
 		</stages>

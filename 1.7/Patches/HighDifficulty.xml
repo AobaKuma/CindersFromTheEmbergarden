@@ -39,6 +39,7 @@
 				        </statFactors>
 						<statOffsets>
 					       <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.25</VacuumResistance>
+						   <AnaplasiaEnvironmentResistance MayRequire="rhodacordex.thescarlettide">0.55</AnaplasiaEnvironmentResistance>
 				        </statOffsets>
 		              	</li>
 					</value>

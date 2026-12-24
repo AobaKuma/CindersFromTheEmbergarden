@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <AbilityDef>
+    <defName>Cinder_ScorchedVeil</defName>
+    <label>Scorched Veil</label>
+    <description>Creates and throws an active defense device that intercepts all projectiles, energy beams, and explosions above the damage threshold. Interception threshold: {Cinder_ScorchedVeilThreshold}.</description>
+    <iconPath>UI/Abilities/CinderAPSl</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <warmupEffecter>CinderMote_Amorphous</warmupEffecter>
+    <writeCombatLog>true</writeCombatLog>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>10</range>
+      <soundCast>ThrowGrenade</soundCast>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>Cinder_ProjScorchedVeil</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

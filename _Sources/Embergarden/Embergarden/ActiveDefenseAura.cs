@@ -7,6 +7,19 @@ using Verse;
 
 namespace Embergarden
 {
+    public interface IActiveDefenseAuraHost
+    {
+        bool CanProjectAura { get; }
+        float ActiveModeThreshold { get; }
+        float ActiveModeAuraRadius { get; }
+        HediffDef ActiveModeAuraHediff { get; }
+        Color ActiveModeAuraColor { get; }
+        bool CanInterceptFor(Pawn target, in DamageInfo dinfo, float threshold, out bool areaDamage);
+        bool ExecuteIntercept(Pawn target, in DamageInfo dinfo, bool areaDamage);
+        void OnPrunedFromAura(Map map);
+        void OnAuraMapReleased(MapComponent_ActiveDefenseAura auraMap);
+    }
+
     public class MapComponent_ActiveDefenseAura : MapComponent, IDisposable
     {
         internal const int SyncIntervalTicks = 15;
@@ -17,19 +30,20 @@ namespace Embergarden
         private static Map cachedMap;
         private static MapComponent_ActiveDefenseAura cachedAuraMap;
 
-        private readonly Dictionary<Pawn, HediffComp_ActiveDefenseSystem> activeHosts =
-            new Dictionary<Pawn, HediffComp_ActiveDefenseSystem>();
+        private readonly Dictionary<Thing, IActiveDefenseAuraHost> activeHosts =
+            new Dictionary<Thing, IActiveDefenseAuraHost>();
         private readonly Dictionary<Pawn, HediffComp_ActiveDefenseSystem> allApsPawns =
             new Dictionary<Pawn, HediffComp_ActiveDefenseSystem>();
         private readonly Dictionary<Pawn, float> coveredAllyThresholds = new Dictionary<Pawn, float>();
         private readonly HashSet<Pawn> trackedBuffedPawns = new HashSet<Pawn>();
         private readonly List<Pawn> pendingRemoval = new List<Pawn>();
+        private readonly List<Thing> pendingHostRemoval = new List<Thing>();
         private int registeredSessionVersion = staticSessionVersion;
         private bool stateReleased;
         private bool allyBuffsDirty;
         private bool initialized;
 #if RW_1_7
-        private readonly Dictionary<Pawn, AuraDrawCache> drawCaches = new Dictionary<Pawn, AuraDrawCache>();
+        private readonly Dictionary<Thing, AuraDrawCache> drawCaches = new Dictionary<Thing, AuraDrawCache>();
         private Matrix4x4[] matrixBatch;
 #endif
 
@@ -124,6 +138,10 @@ namespace Embergarden
                     trackedBuffedPawns.Add(pawn);
                 }
             }
+            foreach (Thing thing in map.listerThings.AllThings)
+            {
+                thing.TryGetComp<CompActiveDefenseDevice>()?.UpdateAuraRegistration();
+            }
             initialized = true;
             SyncAllyBuffs();
         }
@@ -149,6 +167,10 @@ namespace Embergarden
             {
                 comp.OnAuraMapReleased(this);
             }
+            foreach (var host in activeHosts.Values)
+            {
+                host.OnAuraMapReleased(this);
+            }
             activeHosts.Clear();
             allApsPawns.Clear();
             coveredAllyThresholds.Clear();
@@ -167,7 +189,12 @@ namespace Embergarden
 
         internal HediffComp_ActiveDefenseSystem TryGetApsComp(Pawn pawn)
         {
-            if (activeHosts.TryGetValue(pawn, out var comp) || allApsPawns.TryGetValue(pawn, out comp))
+            if (activeHosts.TryGetValue(pawn, out var active) &&
+                active is HediffComp_ActiveDefenseSystem activeComp)
+            {
+                return activeComp;
+            }
+            if (allApsPawns.TryGetValue(pawn, out var comp))
             {
                 return comp;
             }
@@ -196,14 +223,14 @@ namespace Embergarden
                 allApsPawns.Remove(pawn);
                 AdjustGlobalCounts(0, -1);
             }
-            if (activeHosts.TryGetValue(pawn, out var active) && active == comp)
+            if (activeHosts.TryGetValue(pawn, out var active) && ReferenceEquals(active, comp))
             {
                 RemoveActiveHost(pawn);
                 SyncAllyBuffs();
             }
         }
 
-        internal void UpdateHostProjection(Pawn host, HediffComp_ActiveDefenseSystem comp, bool projecting,
+        internal void UpdateHostProjection(Thing host, IActiveDefenseAuraHost comp, bool projecting,
             bool syncImmediately)
         {
             if (projecting)
@@ -222,20 +249,20 @@ namespace Embergarden
             }
         }
 
-        private void AddActiveHost(Pawn host, HediffComp_ActiveDefenseSystem comp)
+        private void AddActiveHost(Thing host, IActiveDefenseAuraHost comp)
         {
             ResyncStaticCounters();
             if (!activeHosts.TryGetValue(host, out var registered))
             {
                 AdjustGlobalCounts(1, 0);
             }
-            if (registered != comp)
+            if (!ReferenceEquals(registered, comp))
             {
                 activeHosts[host] = comp;
             }
         }
 
-        private void RemoveActiveHost(Pawn host)
+        private void RemoveActiveHost(Thing host)
         {
             if (!activeHosts.Remove(host))
             {
@@ -270,21 +297,24 @@ namespace Embergarden
 
         private void PruneInactiveHosts()
         {
-            pendingRemoval.Clear();
+            pendingHostRemoval.Clear();
             foreach (var entry in activeHosts)
             {
                 if (!IsActiveOnMap(entry.Key, entry.Value))
                 {
-                    pendingRemoval.Add(entry.Key);
+                    pendingHostRemoval.Add(entry.Key);
                 }
             }
 
-            foreach (Pawn host in pendingRemoval)
+            foreach (Thing host in pendingHostRemoval)
             {
-                activeHosts[host].OnPrunedFromAura(map);
+                if (activeHosts.TryGetValue(host, out var comp))
+                {
+                    comp.OnPrunedFromAura(map);
+                }
                 RemoveActiveHost(host);
             }
-            pendingRemoval.Clear();
+            pendingHostRemoval.Clear();
         }
 
         private void SyncAllyBuffs()
@@ -306,14 +336,19 @@ namespace Embergarden
             RemoveUncoveredBuffs();
         }
 
-        private void ApplyAllyBuffs(Pawn host, HediffComp_ActiveDefenseSystem comp)
+        private void ApplyAllyBuffs(Thing host, IActiveDefenseAuraHost comp)
         {
+            if (host.Faction == null)
+            {
+                return;
+            }
+
             HediffDef buffDef = comp.ActiveModeAuraHediff;
             float threshold = comp.ActiveModeThreshold;
             foreach (Pawn ally in map.mapPawns.SpawnedPawnsInFaction(host.Faction))
             {
                 HediffSet hediffSet = ally.health?.hediffSet;
-                if (ally == host || ally.Map != map || !ally.Spawned || ally.Dead || hediffSet == null ||
+                if (ReferenceEquals(ally, host) || ally.Map != map || !ally.Spawned || ally.Dead || hediffSet == null ||
                     !ally.Position.InHorDistOf(host.Position, comp.ActiveModeAuraRadius) ||
                     HasSelfActiveDefenseMode(ally))
                 {
@@ -386,7 +421,7 @@ namespace Embergarden
 
         internal bool TryAbsorbForAlly(Pawn victim, in DamageInfo dinfo)
         {
-            HediffComp_ActiveDefenseSystem bestComp = null;
+            IActiveDefenseAuraHost bestComp = null;
             float bestThreshold = float.PositiveInfinity;
             int bestDistanceSquared = int.MaxValue;
             bool bestAreaDamage = false;
@@ -394,7 +429,8 @@ namespace Embergarden
             {
                 var comp = entry.Value;
                 float threshold = comp.ActiveModeThreshold;
-                if (dinfo.Amount < threshold || !CoversAlly(entry.Key, comp, victim, out int distanceSquared) ||
+                float thresholdAmount = ActiveDefenseProjectileContext.GetThresholdAmount(victim, in dinfo);
+                if (thresholdAmount < threshold || !CoversAlly(entry.Key, comp, victim, out int distanceSquared) ||
                     (bestComp != null && (threshold > bestThreshold ||
                         (threshold == bestThreshold && distanceSquared >= bestDistanceSquared))) ||
                     !comp.CanInterceptFor(victim, in dinfo, threshold, out bool areaDamage))
@@ -428,10 +464,10 @@ namespace Embergarden
             }
         }
 
-        private bool CoversAlly(Pawn host, HediffComp_ActiveDefenseSystem comp, Pawn victim, out int distanceSquared)
+        private bool CoversAlly(Thing host, IActiveDefenseAuraHost comp, Pawn victim, out int distanceSquared)
         {
             distanceSquared = 0;
-            if (host == victim || victim.Map != map || host.Faction != victim.Faction)
+            if (ReferenceEquals(host, victim) || victim.Map != map || host.Faction != victim.Faction)
             {
                 return false;
             }
@@ -441,15 +477,15 @@ namespace Embergarden
             return distanceSquared <= radius * radius && IsActiveOnMap(host, comp);
         }
 
-        private bool IsActiveOnMap(Pawn host, HediffComp_ActiveDefenseSystem comp)
+        private bool IsActiveOnMap(Thing host, IActiveDefenseAuraHost comp)
         {
-            return host.Map == map && comp.CanProjectAura;
+            return host.Map == map && host.Spawned && !host.Destroyed && comp.CanProjectAura;
         }
 
 #if RW_1_7
         private const int MatrixBatchLimit = 1023;
 
-        private void DrawAura(Pawn host, HediffComp_ActiveDefenseSystem comp, CellRect viewRect)
+        private void DrawAura(Thing host, IActiveDefenseAuraHost comp, CellRect viewRect)
         {
             float radius = comp.ActiveModeAuraRadius;
             if (radius > GenRadial.MaxRadialPatternRadius)
