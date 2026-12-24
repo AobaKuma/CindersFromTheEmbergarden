@@ -182,6 +182,11 @@ namespace EmbergardenCE
 
     public class Comp_TurretTransformableCE : Comp_TurretTransformableAbstract
     {
-        public override LocalTargetInfo CurrentTarget => (Turret as Building_TurretGunCE).CurrentTarget;
+        public override LocalTargetInfo CurrentTarget => Turret switch
+        {
+            Building_TurretGunCE ceTurret => ceTurret.CurrentTarget,
+            Building_TurretGun vanillaTurret => vanillaTurret.CurrentTarget,
+            _ => LocalTargetInfo.Invalid
+        };
     }
 }

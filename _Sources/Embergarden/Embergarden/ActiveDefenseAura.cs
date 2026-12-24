@@ -523,6 +523,7 @@ namespace Embergarden
             }
         }
 
+        [StaticConstructorOnStartup]
         private sealed class AuraDrawCache
         {
             private const string EdgeMaterialPath = "Misc/FieldEdge";

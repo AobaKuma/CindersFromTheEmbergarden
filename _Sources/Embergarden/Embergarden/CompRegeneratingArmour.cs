@@ -113,8 +113,12 @@ namespace Embergarden
 
     public class HediffComp_RegeneratingArmour : HediffComp_ProtectiveShield
     {
+        private const int RechargeStatCacheTicks = 60;
         public Apparel apparel;
         private int ticksUntilRecharge;
+        private Apparel cachedStatApparel;
+        private float cachedApparelRechargeRate;
+        private int nextRechargeStatTick = -1;
 
         private HediffCompProperties_RegeneratingArmour RegenProps => props as HediffCompProperties_RegeneratingArmour;
         public float ResetDelaySeconds => RegenProps?.resetDelaySeconds ?? 20f;
@@ -153,14 +157,32 @@ namespace Embergarden
             if (Hitpoints >= MaxHitpoints) return;
 
             // The armour plate item adds this hediff directly, without an apparel source.
-            float apparelRechargeRate = apparel != null && !apparel.Destroyed
-                ? apparel.GetStatValue(StatDefOf.EnergyShieldRechargeRate)
-                : 0f;
+            float apparelRechargeRate = GetApparelRechargeRate();
             float hpPerSecond = apparelRechargeRate > 0f
                 ? apparelRechargeRate * MaxHitpoints
                 : RechargePerSecond;
             if (hpPerSecond > 0f)
                 Hitpoints += hpPerSecond / GenTicks.TicksPerRealSecond;
+        }
+
+        private float GetApparelRechargeRate()
+        {
+            if (apparel == null || apparel.Destroyed)
+            {
+                cachedStatApparel = null;
+                cachedApparelRechargeRate = 0f;
+                nextRechargeStatTick = -1;
+                return 0f;
+            }
+
+            int now = Find.TickManager.TicksGame;
+            if (!ReferenceEquals(cachedStatApparel, apparel) || nextRechargeStatTick < 0 || now >= nextRechargeStatTick)
+            {
+                cachedApparelRechargeRate = apparel.GetStatValue(StatDefOf.EnergyShieldRechargeRate);
+                cachedStatApparel = apparel;
+                nextRechargeStatTick = now + RechargeStatCacheTicks;
+            }
+            return cachedApparelRechargeRate;
         }
 
         public override void CompPostPostRemoved()
@@ -180,6 +202,12 @@ namespace Embergarden
             base.CompExposeData();
             Scribe_References.Look(ref apparel, "plateApparel");
             Scribe_Values.Look(ref ticksUntilRecharge, "ticksUntilRecharge", 0);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                cachedStatApparel = null;
+                cachedApparelRechargeRate = 0f;
+                nextRechargeStatTick = -1;
+            }
         }
     }
 }
