@@ -193,6 +193,7 @@
 		<alwaysAllowMothballCached>true</alwaysAllowMothballCached>
 		<maxSeverity>4</maxSeverity>
 		<initialSeverity>4</initialSeverity>
+		<isBad>false</isBad>
 		<comps>
 			<li Class="HediffCompProperties_SeverityPerDay">
 				<severityPerDay>-1.0</severityPerDay>
