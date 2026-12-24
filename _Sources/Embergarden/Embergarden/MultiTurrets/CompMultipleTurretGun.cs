@@ -15,22 +15,23 @@ namespace Embergarden
             base.PostSpawnSetup(respawningAfterLoad);
             if (!respawningAfterLoad)
             {
-                Props.subTurrets.ForEach(t =>
+                Props.subTurrets?.ForEach(t =>
                 {
+                    if (t == null) return;
                     SubTurret turret = new SubTurret() { ID = t.ID, parent = this.parent };
                     turret.Init(t);
                     turrets.Add(turret);
                 });
                 
             }
-            turrets.RemoveDuplicates((a, b) => a.ID == b.ID);
-            currentTurret = currentTurret ?? turrets.First().ID;
+            turrets.RemoveDuplicates((a, b) => a?.ID == b?.ID);
+            currentTurret ??= turrets.Count > 0 ? turrets[0]?.ID : null;
             
         }
         public override void CompTick()
         {
             base.CompTick();
-            turrets.ForEach(t => t.Tick());
+            turrets.ForEach(t => t?.Tick());
         }
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
@@ -40,11 +41,44 @@ namespace Embergarden
             }
             if (this.parent is Pawn pawn && pawn.Faction != null && pawn.Faction.IsPlayer)
             {
-                yield return new SubturretGizmo(this);
+                SubTurret active = GetCurrentSubTurret();
+                if (active != null)
+                {
+                    yield return active.GetGizmo(this);
+                }
             }
             
             yield break;
         }
+        internal SubTurret GetCurrentSubTurret()
+        {
+            if (cachedCurrentTurret != null && cachedCurrentTurret.ID == currentTurret)
+            {
+                return cachedCurrentTurret;
+            }
+
+            SubTurret first = null;
+            foreach (SubTurret turret in turrets)
+            {
+                if (turret == null) continue;
+                first ??= turret;
+                if (turret.ID == currentTurret)
+                {
+                    cachedCurrentTurret = turret;
+                    return turret;
+                }
+            }
+
+            SelectTurret(first);
+            return first;
+        }
+
+        internal void SelectTurret(SubTurret turret)
+        {
+            currentTurret = turret?.ID;
+            cachedCurrentTurret = turret;
+        }
+
         public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
         {
             if (!this.Props.subTurrets.NullOrEmpty())
@@ -61,8 +95,10 @@ namespace Embergarden
             base.PostExposeData();
             Scribe_Collections.Look(ref turrets, "turrets", LookMode.Deep);
             Scribe_Values.Look(ref currentTurret,"currentTurrent");
+            turrets ??= new List<SubTurret>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                cachedCurrentTurret = null;
                 Init();
             }
         }
@@ -75,7 +111,7 @@ namespace Embergarden
 
                 foreach (SubTurret t in turrets)
                 {
-                    list.AddRange(t.RenderNodes(pawn));
+                    if (t != null) list.AddRange(t.RenderNodes(pawn));
                 }
                 return list;
             }
@@ -85,30 +121,42 @@ namespace Embergarden
         {
             foreach (var t in turrets)
             {
+                if (t == null) continue;
                 if (t.parent == null)
                 {
                     t.parent = parent;
                 }
-                t.Init(Props.subTurrets.Find(
-                     p => p.ID == t.ID));
+                t.Init(Props.subTurrets?.Find(
+                     p => p != null && p.ID == t.ID));
             }
         }
         public List<SubTurret> turrets = new List<SubTurret>(); 
         public string currentTurret;
+        private SubTurret cachedCurrentTurret;
     }
     [StaticConstructorOnStartup]
     public class SubTurret : IAttackTargetSearcher, IExposable
     {
         private const int TargetSearchRetryTicks = 30;
+        private const float FallbackTargetSearchRange = 9999f;
 
         public Thing Thing => this.parent;
 
-        public Verb CurrentEffectiveVerb => this.GunCompEq.PrimaryVerb;
+        public Verb CurrentEffectiveVerb
+        {
+            get
+            {
+                RefreshTurretCachesIfNeeded();
+                return cachedPrimaryVerb;
+            }
+        }
+
         public CompEquippable GunCompEq
         {
             get
             {
-                return this.turret.TryGetComp<CompEquippable>();
+                RefreshTurretCachesIfNeeded();
+                return cachedGunCompEq;
             }
         }
 
@@ -139,8 +187,12 @@ namespace Embergarden
                         return false;
                     }
                 }
-                CompCanBeDormant compCanBeDormant = this.parent.TryGetComp<CompCanBeDormant>();
-                return compCanBeDormant == null || compCanBeDormant.Awake;
+                if (!ReferenceEquals(cachedParentForDormant, parent))
+                {
+                    cachedParentForDormant = parent;
+                    cachedCanBeDormant = parent?.TryGetComp<CompCanBeDormant>();
+                }
+                return cachedCanBeDormant == null || cachedCanBeDormant.Awake;
             }
         }
         private bool WarmingUp
@@ -155,7 +207,8 @@ namespace Embergarden
             get
             {
                 Pawn pawn;
-                return (pawn = (this.parent as Pawn)) != null && this.CurrentEffectiveVerb.verbProps.linkedBodyPartsGroup != null && this.CurrentEffectiveVerb.verbProps.ensureLinkedBodyPartsGroupAlwaysUsable && PawnCapacityUtility.CalculateNaturalPartsAverageEfficiency(pawn.health.hediffSet, this.CurrentEffectiveVerb.verbProps.linkedBodyPartsGroup) <= 0f;
+                VerbProperties verbProps = CurrentEffectiveVerb?.verbProps;
+                return (pawn = (this.parent as Pawn)) != null && verbProps?.linkedBodyPartsGroup != null && verbProps.ensureLinkedBodyPartsGroupAlwaysUsable && PawnCapacityUtility.CalculateNaturalPartsAverageEfficiency(pawn.health.hediffSet, verbProps.linkedBodyPartsGroup) <= 0f;
             }
         }
 
@@ -163,9 +216,10 @@ namespace Embergarden
         {
             get
             {
-                if (turretProp == null)
+                if (turretProp == null && !initAttempted && parent != null)
                 {
-                    parent.TryGetComp<CompMultipleTurretGun>().Init();
+                    initAttempted = true;
+                    parent.TryGetComp<CompMultipleTurretGun>()?.Init();
                 }
                 return turretProp;
             }
@@ -173,97 +227,126 @@ namespace Embergarden
 
         public void Init(SubTurretProperties prop)
         {
+            if (prop == null) return;
+
             this.turretProp = prop;
-            this.turret = this.turret ?? ThingMaker.MakeThing(this.TurretProp.turret, null);
+            this.turret = this.turret ?? ThingMaker.MakeThing(prop.turret, null);
             this.UpdateGunVerbs();
         }
+
+        private void RefreshTurretCachesIfNeeded()
+        {
+            if (ReferenceEquals(cachedTurretForComps, turret) && cachedGunCompEq != null) return;
+
+            cachedTurretForComps = turret;
+            cachedGunCompEq = turret?.TryGetComp<CompEquippable>();
+            cachedPrimaryVerb = cachedGunCompEq?.PrimaryVerb;
+        }
+
         private void UpdateGunVerbs()
         {
-            List<Verb> allVerbs = this.turret.TryGetComp<CompEquippable>().AllVerbs;
+            CompEquippable gunComp = GunCompEq;
+            List<Verb> allVerbs = gunComp?.AllVerbs;
+            if (allVerbs == null) return;
+
             for (int i = 0; i < allVerbs.Count; i++)
             {
                 Verb verb = allVerbs[i];
                 verb.caster = this.parent;
-                verb.verbProps.warmupTime = 0;
+                if (verb.verbProps != null)
+                {
+                    VerbProperties clonedProps = verb.verbProps.MemberwiseClone();
+                    clonedProps.warmupTime = 0f;
+                    verb.verbProps = clonedProps;
+                }
                 verb.castCompleteCallback = delegate ()
                 {
                     this.burstCooldownTicksLeft = this.CurrentEffectiveVerb.verbProps.defaultCooldownTime.SecondsToTicks();
                 };
             }
+            cachedPrimaryVerb = gunComp.PrimaryVerb;
         }
         public void Tick()
         {
-            if (this.CanShoot == false)
+            SubTurretProperties properties = TurretProp;
+            Verb effectiveVerb = CurrentEffectiveVerb;
+            if (properties == null || parent == null || effectiveVerb?.verbProps == null || !CanShoot)
             {
                 return;
             }
-            
+
             if (CheckTarget())
             {
-                this.curRotation = (this.currentTarget.Cell.ToVector3Shifted() - this.parent.DrawPos).AngleFlat() + this.TurretProp.angleOffset;
+                this.curRotation = (this.currentTarget.Cell.ToVector3Shifted() - this.parent.DrawPos).AngleFlat() + properties.angleOffset;
             }
             else
             {
-                if (TurretProp == null)
-                {
-                    Log.Message("null TurretProp");
-                }
-                if (parent==null)
-                {
-                    Log.Message("null parent");
-                }
-                this.curRotation = this.TurretProp.angleOffset + this.TurretProp.IdleAngleOffset + parent.Rotation.AsAngle;
+                this.curRotation = properties.angleOffset + properties.IdleAngleOffset + parent.Rotation.AsAngle;
             }
-            this.CurrentEffectiveVerb.VerbTick();
-            if (this.CurrentEffectiveVerb.state != VerbState.Bursting)
+
+            effectiveVerb.VerbTick();
+            effectiveVerb = CurrentEffectiveVerb;
+            if (effectiveVerb == null || effectiveVerb.state == VerbState.Bursting) return;
+
+            if (WarmingUp)
             {
-                if (this.WarmingUp)
-                {
-                    this.burstWarmupTicksLeft--;
-                    if (this.burstWarmupTicksLeft == 0)
-                    {
-                        this.CurrentEffectiveVerb.TryStartCastOn(this.currentTarget, this.currentTarget, false, true, false, true);
-                        this.lastAttackTargetTick = Find.TickManager.TicksGame;
-                        this.lastAttackedTarget = this.currentTarget;
-                        return;
-                    }
-                }
-                else
-                {
-                    if (this.burstCooldownTicksLeft > 0)
-                    {
-                        this.burstCooldownTicksLeft--;
-                    }
-                    if (this.burstCooldownTicksLeft <= 0 && this.parent.IsHashIntervalTick(10))
-                    {
-                        bool autoSearch = this.TurretProp.autoAttack && !this.forcedTarget.IsValid;
-                        if (autoSearch)
-                        {
-                            int now = Find.TickManager.TicksGame;
-                            bool shootable = this.HasShootableCurrentTarget();
-                            if (!shootable && now >= this.nextTargetSearchTick)
-                            {
-                                this.currentTarget = (Thing)AttackTargetFinder.BestShootTargetFromCurrentPosition(this, TargetScanFlags.NeedThreat | TargetScanFlags.NeedAutoTargetable, null, 0f, 9999f);
-                                shootable = this.HasShootableCurrentTarget();
-                                this.nextTargetSearchTick = now + (shootable ? 0 : TargetSearchRetryTicks);
-                            }
-                            if (!shootable)
-                            {
-                                this.ResetCurrentTarget();
-                                return;
-                            }
-                        }
-                        if (this.currentTarget.IsValid)
-                        {
-                            this.burstWarmupTicksLeft = this.TurretProp.warmingTime.SecondsToTicks();
-                            return;
-                        }
-                        
-                        this.ResetCurrentTarget();
-                    }
-                }
+                TickWarmup(effectiveVerb);
+                return;
             }
+
+            TickCooldown(properties);
         }
+
+        private void TickWarmup(Verb effectiveVerb)
+        {
+            this.burstWarmupTicksLeft--;
+            if (this.burstWarmupTicksLeft != 0) return;
+
+            effectiveVerb.TryStartCastOn(this.currentTarget, this.currentTarget, false, true, false, true);
+            this.lastAttackTargetTick = Find.TickManager.TicksGame;
+            this.lastAttackedTarget = this.currentTarget;
+        }
+
+        private void TickCooldown(SubTurretProperties properties)
+        {
+            if (this.burstCooldownTicksLeft > 0) this.burstCooldownTicksLeft--;
+            if (this.burstCooldownTicksLeft > 0 || !this.parent.IsHashIntervalTick(10)) return;
+
+            bool autoSearch = properties.autoAttack && !this.forcedTarget.IsValid;
+            if ((!autoSearch || TryKeepAutoTarget()) && this.currentTarget.IsValid)
+            {
+                this.burstWarmupTicksLeft = properties.warmingTime.SecondsToTicks();
+                return;
+            }
+
+            this.ResetCurrentTarget();
+        }
+
+        private bool TryKeepAutoTarget()
+        {
+            int now = Find.TickManager.TicksGame;
+            bool shootable = this.HasShootableCurrentTarget();
+            if (!shootable && now >= this.nextTargetSearchTick)
+            {
+                float maxRange = GetMaxSearchRange();
+                this.currentTarget = (Thing)AttackTargetFinder.BestShootTargetFromCurrentPosition(this, TargetScanFlags.NeedThreat | TargetScanFlags.NeedAutoTargetable, null, 0f, maxRange);
+                shootable = this.HasShootableCurrentTarget();
+                this.nextTargetSearchTick = now + (shootable ? 0 : TargetSearchRetryTicks);
+            }
+            return shootable;
+        }
+        private float GetMaxSearchRange()
+        {
+            Verb effectiveVerb = CurrentEffectiveVerb;
+            VerbProperties verbProps = effectiveVerb?.verbProps;
+            if (verbProps == null) return FallbackTargetSearchRange;
+
+            float maxRange = verbProps.range;
+            float effectiveRange = effectiveVerb.EffectiveRange;
+            if (effectiveRange > maxRange) maxRange = effectiveRange;
+            return maxRange <= 0f ? FallbackTargetSearchRange : maxRange;
+        }
+
         private bool CheckTarget()
         {
             if (!currentTarget.IsValid )
@@ -340,7 +423,7 @@ namespace Embergarden
         public List<PawnRenderNode> RenderNodes(Pawn pawn)
         {
             List<PawnRenderNode> result = new List<PawnRenderNode>();
-            TurretProp.renderNodeProperties.ForEach(p =>
+            TurretProp?.renderNodeProperties?.ForEach(p =>
             {
                 PawnRenderNode_SubTurretGun pawnRenderNode_TurretGun = (PawnRenderNode_SubTurretGun)Activator.CreateInstance(p.nodeClass, new object[]
                 {
@@ -360,10 +443,12 @@ namespace Embergarden
 
         public void Targetting()
         {
-            
+            Verb verb = CurrentEffectiveVerb;
+            if (verb?.verbProps == null) return;
+
             var tar = Find.Targeter;
             
-            tar.BeginTargeting(this.CurrentEffectiveVerb.targetParams,(t) => { this.forcedTarget = t; this.currentTarget = t; });
+            tar.BeginTargeting(verb.targetParams,(t) => { this.forcedTarget = t; this.currentTarget = t; });
         }
 
         public void ClearTarget()
@@ -372,6 +457,15 @@ namespace Embergarden
             this.currentTarget = LocalTargetInfo.Invalid;
         }
         //
+
+        internal SubturretGizmo GetGizmo(CompMultipleTurretGun comp)
+        {
+            if (cachedGizmo == null || !ReferenceEquals(cachedGizmo.Comp, comp))
+            {
+                cachedGizmo = new SubturretGizmo(comp, this);
+            }
+            return cachedGizmo;
+        }
 
         public void ExposeData()
         {
@@ -386,6 +480,16 @@ namespace Embergarden
             Scribe_TargetInfo.Look(ref this.currentTarget, "currentTarget");
 
             Scribe_Values.Look<bool>(ref this.fireAtWill, "fireAtWill", true, false);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                cachedTurretForComps = null;
+                cachedGunCompEq = null;
+                cachedPrimaryVerb = null;
+                cachedParentForDormant = null;
+                cachedCanBeDormant = null;
+                cachedGizmo = null;
+                initAttempted = false;
+            }
 
         }
         [NoTranslate]
@@ -404,6 +508,13 @@ namespace Embergarden
         private int lastAttackTargetTick;
         private int nextTargetSearchTick;
         private SubTurretProperties turretProp;
+        private bool initAttempted;
+        private Thing cachedTurretForComps;
+        private CompEquippable cachedGunCompEq;
+        private Verb cachedPrimaryVerb;
+        private Thing cachedParentForDormant;
+        private CompCanBeDormant cachedCanBeDormant;
+        private SubturretGizmo cachedGizmo;
 
         public float curRotation;
     }

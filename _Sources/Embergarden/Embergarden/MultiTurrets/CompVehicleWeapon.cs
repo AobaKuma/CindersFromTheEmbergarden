@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using Verse;
+using Verse.Profile;
 using UnityEngine;
 using RimWorld;
 
@@ -86,12 +87,12 @@ namespace Embergarden
         public override void PostDeSpawn(Map map, DestroyMode destroyMode = DestroyMode.Vanish)
         {
             base.PostDeSpawn(map);
-            cachedVehicldesPawns.Remove((Pawn)parent);
+            if (parent is Pawn p) cachedVehicldesPawns.Remove(p);
         }
         public override void PostDestroy(DestroyMode mode, Map previousMap)
         {
             base.PostDestroy(mode, previousMap);
-            cachedVehicldesPawns.Remove((Pawn)parent);
+            if (parent is Pawn p) cachedVehicldesPawns.Remove(p);
         }
         public override void CompTick()
         {
@@ -189,6 +190,34 @@ namespace Embergarden
             return true;
         }
     }
+    [HarmonyPatch(typeof(MemoryUtility), nameof(MemoryUtility.ClearAllMapsAndWorld))]
+    internal static class Patch_VehicleWeaponClearWorld
+    {
+        private static void Postfix() => CompVehicleWeapon.cachedVehicldesPawns.Clear();
+    }
+
+    [HarmonyPatch(typeof(Game), nameof(Game.DeinitAndRemoveMap))]
+    internal static class Patch_VehicleWeaponRemoveMap
+    {
+        private static void Postfix(Game __instance, Map map)
+        {
+            var vehicles = CompVehicleWeapon.cachedVehicldesPawns;
+            if (vehicles.Count == 0 || map == null || __instance.Maps.Contains(map)) return;
+
+            List<Pawn> removedPawns = null;
+            foreach (Pawn pawn in vehicles.Keys)
+            {
+                if (pawn.Spawned) continue;
+                removedPawns ??= new List<Pawn>();
+                removedPawns.Add(pawn);
+            }
+
+            if (removedPawns == null) return;
+            foreach (Pawn pawn in removedPawns)
+                vehicles.Remove(pawn);
+        }
+    }
+
     public class CompProperties_VehicleWeapon : CompProperties
     {
         public CompProperties_VehicleWeapon()

@@ -40,64 +40,51 @@ namespace Embergarden
     {
         private static bool Prefix(Pawn ___pawn, Hediff hediff, DamageInfo? dinfo)
         {
-            if (___pawn == null || hediff == null)
-            {
-                return true;
-            }
-
-            HediffSet hediffSet = ___pawn.health?.hediffSet;
-            if (hediffSet == null)
-            {
-                return true;
-            }
+            if (___pawn == null || hediff == null) return true;
 
             // Some mods strip good hediffs, run a penetration damage pass, and
             // then restore the hediff objects they saved. APS refuses to be
             // stripped, so skip re-adding the same object (and never create a
             // second APS/active-mode instance).
-            if (hediff.def == Cider_DefOf.Cinder_ActiveDefenseSystem)
+            HediffDef def = hediff.def;
+            if (def != null && (def == Cider_DefOf.Cinder_ActiveDefenseSystem ||
+                def == Cider_DefOf.Cinder_ActiveDefenseSystemActiveMode))
             {
-                return !hediffSet.hediffs.Contains(hediff) &&
-                       !hediffSet.HasHediff(Cider_DefOf.Cinder_ActiveDefenseSystem);
+                HediffSet hediffSet = ___pawn.health?.hediffSet;
+                return hediffSet == null ||
+                       (!hediffSet.hediffs.Contains(hediff) && !hediffSet.HasHediff(def));
             }
-            if (hediff.def == Cider_DefOf.Cinder_ActiveDefenseSystemActiveMode)
-            {
-                return !hediffSet.hediffs.Contains(hediff) &&
-                       !hediffSet.HasHediff(Cider_DefOf.Cinder_ActiveDefenseSystemActiveMode);
-            }
+            if (!dinfo.HasValue || ___pawn.Dead) return true;
 
-            if (!(hediff is Hediff_Injury) && !(hediff is Hediff_MissingPart))
+            bool spawned = ___pawn.Spawned;
+            if (MapComponent_ActiveDefenseAura.GlobalApsCarrierCount <= 0 && spawned)
             {
                 return true;
             }
-            if (!dinfo.HasValue || ___pawn.Dead)
+            if (!(hediff is Hediff_Injury) && !(hediff is Hediff_MissingPart))
             {
                 return true;
             }
 
             DamageInfo info = dinfo.Value;
-            HediffComp_ActiveDefenseSystem selfAps =
-                ActiveDefenseAuraUtility.FindApsComp(___pawn);
+            return !TryIntercept(___pawn, spawned, in info);
+        }
+
+        private static bool TryIntercept(Pawn pawn, bool spawned, in DamageInfo info)
+        {
+            MapComponent_ActiveDefenseAura aura = spawned ? MapComponent_ActiveDefenseAura.GetFor(pawn.Map) : null;
+            HediffComp_ActiveDefenseSystem selfAps = aura != null
+                ? aura.TryGetApsComp(pawn)
+                : ActiveDefenseAuraUtility.FindApsComp(pawn);
             if (selfAps != null &&
-                selfAps.TryInterceptFor(___pawn, in info, selfAps.EffectiveThreshold))
+                selfAps.TryInterceptFor(pawn, in info, selfAps.EffectiveThreshold))
             {
-                return false;
+                return true;
             }
 
             // Mirror the normal pre-damage aura path for targeted direct injuries.
-            if ((selfAps == null || !selfAps.IsActiveModeOn) &&
-                ___pawn.Spawned && ___pawn.Map != null)
-            {
-                MapComponent_ActiveDefenseAura aura =
-                    MapComponent_ActiveDefenseAura.GetFor(___pawn.Map);
-                if (aura != null && aura.HasActiveHosts &&
-                    aura.TryAbsorbForAlly(___pawn, in info))
-                {
-                    return false;
-                }
-            }
-
-            return true;
+            return (selfAps == null || !selfAps.IsActiveModeOn) &&
+                   aura != null && aura.HasActiveHosts && aura.TryAbsorbForAlly(pawn, in info);
         }
     }
 
@@ -112,18 +99,22 @@ namespace Embergarden
     {
         private static bool Prefix(Pawn ___pawn, Hediff hediff)
         {
-            if (___pawn == null || hediff?.def == null || ___pawn.Dead)
+            HediffDef def = hediff?.def;
+            if (def == null || (def != Cider_DefOf.Cinder_ActiveDefenseSystem && def != Cider_DefOf.Cinder_ActiveDefenseSystemActiveMode))
+            {
+                return true;
+            }
+            if (___pawn == null || ___pawn.Dead)
             {
                 return true;
             }
 
-            if (hediff.def == Cider_DefOf.Cinder_ActiveDefenseSystem)
+            if (def == Cider_DefOf.Cinder_ActiveDefenseSystem)
             {
                 return false;
             }
 
-            if (hediff.def == Cider_DefOf.Cinder_ActiveDefenseSystemActiveMode &&
-                !ActiveDefenseHediffRemovalContext.IsActive)
+            if (!ActiveDefenseHediffRemovalContext.IsActive)
             {
                 HediffComp_Disappears disappears = hediff.TryGetComp<HediffComp_Disappears>();
                 if (disappears == null || disappears.ticksToDisappear > 0)

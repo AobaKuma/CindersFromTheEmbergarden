@@ -11,16 +11,24 @@ namespace Embergarden
     internal class SubturretGizmo : Gizmo
     {
         public SubturretGizmo(CompMultipleTurretGun comp)
+            : this(comp, comp.GetCurrentSubTurret())
+        {
+        }
+
+        internal SubturretGizmo(CompMultipleTurretGun comp, SubTurret subTurret)
         {
             this.comp = comp;
-            this.subTurrets = comp.turrets;
-            this.subTurret = comp.turrets.Find(t=>t.ID ==comp.currentTurret);
+            this.subTurret = subTurret;
+            this.targettingAction = () => this.subTurret?.Targetting();
+            this.clearTargetAction = () => this.subTurret?.ClearTarget();
             this.Order = -80f;
         }
         
-        CompMultipleTurretGun comp;
-        private List<SubTurret> subTurrets;
-        private SubTurret subTurret;
+        internal CompMultipleTurretGun Comp => comp;
+        private readonly CompMultipleTurretGun comp;
+        private readonly SubTurret subTurret;
+        private readonly Action targettingAction;
+        private readonly Action clearTargetAction;
         private static readonly CachedTexture ToggleTurretIcon = new CachedTexture("UI/Icon/ToggleTurret");
         private static readonly CachedTexture ForceAttack = new CachedTexture("UI/Commands/Attack");
         private bool drawRadius = true;
@@ -34,6 +42,8 @@ namespace Embergarden
         }
         public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
         {
+            if (subTurret == null || subTurret.turret == null) return new GizmoResult(GizmoState.Clear);
+
             Rect outline = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), 75f);
             Rect inner = outline.ContractedBy(6f);
             GUI.color = (parms.lowLight ? Command.LowLightBgColor : Color.white);
@@ -94,7 +104,7 @@ namespace Embergarden
             Rect rect = new Rect(autofireRect.x + autofireRect.width - 15f, autofireRect.y, 15f, 15f);
             Texture2D image;
             image = subTurret.fireAtWill ? Widgets.CheckboxOnTex : Widgets.CheckboxOffTex;
-            if (subTurret.TurretProp.autoAttack ==  true)
+            if (subTurret.TurretProp?.autoAttack == true)
             {   
                 GUI.DrawTexture(rect, image, ScaleMode.ScaleToFit);
                 
@@ -118,11 +128,11 @@ namespace Embergarden
             targetRect.x += autofireRect.width + 5f;
             if (subTurret.forcedTarget == LocalTargetInfo.Invalid)
             {
-                DrawSubGizmo(targetRect, ForceAttack.Texture, delegate () { subTurret.Targetting(); });
+                DrawSubGizmo(targetRect, ForceAttack.Texture, targettingAction);
             }
             else
             {
-                DrawSubGizmo(targetRect, TexCommand.ClearPrioritizedWork, delegate () { subTurret.ClearTarget();});
+                DrawSubGizmo(targetRect, TexCommand.ClearPrioritizedWork, clearTargetAction);
             }
 
             //
@@ -131,11 +141,15 @@ namespace Embergarden
 
         public override void GizmoUpdateOnMouseover()
         {
-            if (!this.drawRadius)
+            if (subTurret == null || subTurret.turret == null || !this.drawRadius)
             {
                 return;
             }
-            subTurret.CurrentEffectiveVerb.verbProps.DrawRadiusRing(subTurret.CurrentEffectiveVerb.caster.Position);
+            Verb verb = subTurret.CurrentEffectiveVerb;
+            if (verb?.caster != null)
+            {
+                verb.verbProps?.DrawRadiusRing(verb.caster.Position);
+            }
         }
 
         private void DrawSubGizmo(Rect rect,Texture tex, Action action)
@@ -158,13 +172,14 @@ namespace Embergarden
 
         private IEnumerable<FloatMenuOption> GetTurretOptions()
         {
-            if (subTurrets == null) yield break;
-            foreach (var turret in this.subTurrets)
+            if (comp.turrets == null) yield break;
+            foreach (var turret in comp.turrets)
             {
+                if (turret == null) continue;
                 string text = turret.ID;
                 yield return new FloatMenuOption(text, delegate ()
                 {
-                    comp.currentTurret = turret.ID;
+                    comp.SelectTurret(turret);
                 });
             }
             yield break;
