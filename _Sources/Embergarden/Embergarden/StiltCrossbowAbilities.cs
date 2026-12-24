@@ -6,6 +6,7 @@ using RimWorld;
 using RimWorld.Utility;
 using UnityEngine;
 using Verse;
+using Verse.Profile;
 using Verse.Sound;
 
 namespace Embergarden
@@ -112,6 +113,7 @@ namespace Embergarden
 
     public class CompAbilityEffect_RocketBarrage : CompAbilityEffect
     {
+        private static readonly HashSet<CompAbilityEffect_RocketBarrage> activeBarrages = new HashSet<CompAbilityEffect_RocketBarrage>();
         private new CompProperties_AbilityRocketBarrage Props => (CompProperties_AbilityRocketBarrage)props;
         private float MaxScatterOffset => Mathf.Max(0f, Props.scatterRadius - (Props.projectileDef?.projectile?.explosionRadius ?? 0f));
         private int remainingRockets;
@@ -137,20 +139,24 @@ namespace Embergarden
             if (pawn == null || pawn.Dead || !pawn.Spawned || !target.IsValid
                 || !target.Cell.InBounds(pawn.Map) || Props.projectileDef == null || Props.rocketCount <= 0)
                 return;
-
             remainingRockets = Props.rocketCount;
             rocketIndex = 0;
             targetCell = target.Cell;
             castMap = pawn.Map;
             nextFireTick = Find.TickManager.TicksGame;
             LockFacing(pawn);
+            RegisterActiveBarrage();
             FireRocket(pawn);
         }
 
         public override void CompTick()
         {
             base.CompTick();
-            if (remainingRockets <= 0) return;
+            if (remainingRockets <= 0)
+            {
+                UnregisterActiveBarrage();
+                return;
+            }
 
             Pawn pawn = parent.pawn;
             if (pawn == null || pawn.Dead || !pawn.Spawned || castMap == null || pawn.Map != castMap)
@@ -158,12 +164,10 @@ namespace Embergarden
                 ClearBarrage();
                 return;
             }
-
             if (!hasLockedRotation) LockFacing(pawn);
+            RegisterActiveBarrage();
             pawn.Rotation = lockedRotation;
-
-            if (Find.TickManager.TicksGame >= nextFireTick)
-                FireRocket(pawn);
+            if (Find.TickManager.TicksGame >= nextFireTick) FireRocket(pawn);
         }
 
         private void LockFacing(Pawn pawn)
@@ -176,7 +180,6 @@ namespace Embergarden
         private void FireRocket(Pawn pawn)
         {
             if (hasLockedRotation) pawn.Rotation = lockedRotation;
-
             IntVec3 destination = ScatterDestination();
             Vector3 launchOrigin = LaunchOrigin(pawn);
             var rocket = (Projectile)GenSpawn.Spawn(Props.projectileDef, pawn.Position, castMap);
@@ -184,9 +187,7 @@ namespace Embergarden
                 preventFriendlyFire: false, equipment: pawn.equipment?.Primary);
             rocketIndex++;
             Props.soundPerRocket?.PlayOneShot(new TargetInfo(pawn.Position, castMap));
-
-            if (--remainingRockets == 0)
-                ClearBarrage();
+            if (--remainingRockets == 0) ClearBarrage();
             else
                 nextFireTick = Find.TickManager.TicksGame + Mathf.Max(1, Props.ticksBetweenRockets);
         }
@@ -224,7 +225,8 @@ namespace Embergarden
             return (targetCell + offset).ClampInsideMap(castMap);
         }
 
-        private void ClearBarrage()
+        // 剪枝时由集合移除条目
+        private bool ClearBarrage(bool unregister = true)
         {
             remainingRockets = 0;
             rocketIndex = 0;
@@ -233,6 +235,16 @@ namespace Embergarden
             castMap = null;
             hasLockedRotation = false;
             lockedRotation = Rot4.Invalid;
+            if (unregister) UnregisterActiveBarrage();
+            return true;
+        }
+
+        private void RegisterActiveBarrage() => activeBarrages.Add(this);
+        private void UnregisterActiveBarrage() => activeBarrages.Remove(this);
+        private void SyncActiveBarrageState()
+        {
+            if (remainingRockets > 0 && castMap != null && parent?.pawn is Pawn pawn && !pawn.Dead) RegisterActiveBarrage();
+            else UnregisterActiveBarrage();
         }
 
         public override void PostExposeData()
@@ -245,6 +257,7 @@ namespace Embergarden
             Scribe_References.Look(ref castMap, "castMap");
             Scribe_Values.Look(ref lockedRotation, "lockedRotation", Rot4.Invalid);
             Scribe_Values.Look(ref hasLockedRotation, "hasLockedRotation");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) SyncActiveBarrageState();
         }
 
         // 双版施法任务入口
@@ -266,12 +279,11 @@ namespace Embergarden
             // 两版注入转向追踪器的角色
             private static bool Prefix(Pawn ___pawn)
             {
-                if (!___pawn.Spawned || ___pawn.Dead || ___pawn.abilities == null) return true;
+                if (activeBarrages.Count == 0 || ___pawn == null || !___pawn.Spawned || ___pawn.Dead) return true;
 
-                foreach (Ability ability in ___pawn.abilities.AllAbilitiesForReading)
+                foreach (var barrage in activeBarrages)
                 {
-                    var barrage = ability.CompOfType<CompAbilityEffect_RocketBarrage>();
-                    if (barrage == null || !barrage.hasLockedRotation || barrage.remainingRockets <= 0
+                    if (barrage.parent?.pawn != ___pawn || !barrage.hasLockedRotation || barrage.remainingRockets <= 0
                         || barrage.castMap != ___pawn.Map) continue;
 
                     ___pawn.Rotation = barrage.lockedRotation;
@@ -279,6 +291,44 @@ namespace Embergarden
                 }
                 return true;
             }
+        }
+
+        private static void ClearPawnBarrages(Pawn pawn)
+        {
+            if (activeBarrages.Count > 0)
+                activeBarrages.RemoveWhere(barrage => ReferenceEquals(barrage.parent?.pawn, pawn) && barrage.ClearBarrage(unregister: false));
+        }
+
+        [HarmonyPatch]
+        private static class Patch_RocketBarrageLifecycle
+        {
+            [HarmonyPostfix, HarmonyPatch(typeof(MemoryUtility), nameof(MemoryUtility.ClearAllMapsAndWorld))]
+            private static void ClearWorld() => activeBarrages.Clear();
+
+            [HarmonyPostfix, HarmonyPatch(typeof(Game), nameof(Game.ClearCaches))]
+            private static void ClearCaches()
+            {
+                if (activeBarrages.Count == 0) return;
+                var maps = Current.Game?.Maps;
+                if (maps == null || maps.Count == 0) activeBarrages.Clear();
+                else activeBarrages.RemoveWhere(barrage => (barrage.remainingRockets <= 0 || barrage.castMap == null
+                    || !maps.Contains(barrage.castMap) || barrage.parent?.pawn == null
+                    || barrage.parent.pawn.Dead || barrage.parent.pawn.Destroyed) && barrage.ClearBarrage(unregister: false));
+            }
+
+            [HarmonyPostfix, HarmonyPatch(typeof(Game), nameof(Game.DeinitAndRemoveMap))]
+            private static void RemoveMap(Game __instance, Map map)
+            {
+                if (activeBarrages.Count > 0 && map != null && !__instance.Maps.Contains(map))
+                    activeBarrages.RemoveWhere(barrage => ReferenceEquals(barrage.castMap, map) && barrage.ClearBarrage(unregister: false));
+            }
+            [HarmonyPostfix, HarmonyPatch(typeof(Pawn), nameof(Pawn.DeSpawn))]
+            private static void DeSpawn(Pawn __instance) => ClearPawnBarrages(__instance);
+            [HarmonyPostfix, HarmonyPatch(typeof(Pawn), nameof(Pawn.Destroy))]
+            private static void Destroy(Pawn __instance) => ClearPawnBarrages(__instance);
+            // 双版注入健康追踪器角色
+            [HarmonyPostfix, HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.SetDead))]
+            private static void SetDead(Pawn ___pawn) => ClearPawnBarrages(___pawn);
         }
     }
 

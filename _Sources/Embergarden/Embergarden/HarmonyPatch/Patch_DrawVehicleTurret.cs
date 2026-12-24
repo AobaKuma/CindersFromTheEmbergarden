@@ -10,20 +10,25 @@ namespace Embergarden
         [HarmonyPriority(600)]
         public static bool Prefix(Pawn pawn, Vector3 drawPos, Rot4 facing, PawnRenderFlags flags)
         {
+            if (pawn == null) return true;
 
-            CompVehicleWeapon compWeapon = CompVehicleWeapon.cachedVehicldesPawns.TryGetValue(pawn)
-                ?? pawn.TryGetComp<CompVehicleWeapon>();
-
-            if (compWeapon != null)
+            CompVehicleWeapon compWeapon;
+            if (pawn.Spawned)
             {
-                Pawn vehicle = (Pawn)compWeapon.parent;
-                if (vehicle.equipment != null && vehicle.equipment.Primary != null)
-                {
-                    DrawTuret(vehicle, compWeapon, vehicle.equipment.Primary, drawPos, facing);
-                }
-                return false;
+                var vehicles = CompVehicleWeapon.cachedVehicldesPawns;
+                if (vehicles.Count == 0 || !vehicles.TryGetValue(pawn, out compWeapon) || compWeapon == null)
+                    return true;
             }
-            return true;
+            else
+            {
+                compWeapon = pawn.TryGetComp<CompVehicleWeapon>();
+                if (compWeapon == null) return true;
+            }
+
+            Thing equipment = pawn.equipment?.Primary;
+            if (equipment != null)
+                DrawTuret(pawn, compWeapon, equipment, drawPos, facing);
+            return false;
         }
         public static void DrawTuret(Pawn pawn, CompVehicleWeapon compWeapon, Thing equipment, Vector3 drawPos, Rot4 facing)
         {

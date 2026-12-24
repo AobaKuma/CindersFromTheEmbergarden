@@ -38,6 +38,18 @@ namespace Embergarden
     }
     public class HediffComp_ProtectiveShield : HediffComp_PreApplyDamage
     {
+        private static readonly IntVec3[] AdjacentOffsets8Way =
+        {
+            new IntVec3(0, 0, 1),
+            new IntVec3(1, 0, 0),
+            new IntVec3(0, 0, -1),
+            new IntVec3(-1, 0, 0),
+            new IntVec3(1, 0, -1),
+            new IntVec3(1, 0, 1),
+            new IntVec3(-1, 0, 1),
+            new IntVec3(-1, 0, -1)
+        };
+
         public float DurablePercent => Hitpoints / MaxHitpoints;
         public virtual float MaxHitpoints => maxHitpoints == 0 ? maxHitpoints = (int)(Props.hitpoints * parent.pawn.BodySize) : maxHitpoints;
         public virtual string BarLabel => $"{Hitpoints:F1} / {MaxHitpoints}";
@@ -93,11 +105,7 @@ namespace Embergarden
                 }
                 dinfo.SetAmount(dmgReduced);
                 Hitpoints -= dmg;
-                if (parent.pawn.Spawned)
-                {
-                    Props.effectOnDamaged?.SpawnMaintained(parent.pawn.Position, parent.pawn.MapHeld, 0.2f);
-                    FilthMaker.TryMakeFilth(GenAdjFast.AdjacentCells8Way(parent.pawn.Position).RandomElement().ClampInsideMap(parent.pawn.MapHeld), parent.pawn.MapHeld, Props.filthOnDamaged);
-                }
+                if (parent.pawn.Spawned) PlayDamageEffects();
             }
             if (Hitpoints <= 0)
             {
@@ -107,6 +115,19 @@ namespace Embergarden
             }
 
         }
+        private void PlayDamageEffects()
+        {
+            Map mapHeld = parent.pawn.MapHeld;
+            if (mapHeld == null) return;
+
+            Props.effectOnDamaged?.SpawnMaintained(parent.pawn.Position, mapHeld, 0.2f);
+            if (Props.filthOnDamaged != null)
+            {
+                IntVec3 offset = AdjacentOffsets8Way[Rand.Range(0, AdjacentOffsets8Way.Length)];
+                FilthMaker.TryMakeFilth((parent.pawn.Position + offset).ClampInsideMap(mapHeld), mapHeld, Props.filthOnDamaged);
+            }
+        }
+
         public override IEnumerable<Gizmo> CompGetGizmos()
         {
             if (base.CompGetGizmos() != null)
@@ -163,23 +184,122 @@ namespace Embergarden
 
     public class Comp_PreApplyDamage : ThingComp
     {
+        private const int InsertionSortLimit = 16;
+        [ThreadStatic]
+        private static List<HediffComp_PreApplyDamage> availableDamageSnapshot;
+
         public IEnumerable<HediffComp_PreApplyDamage> HediffsPreApplyDamage => ((Pawn)parent)?.health.hediffSet.GetHediffComps<HediffComp_PreApplyDamage>();
         public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
             base.PostPreApplyDamage(ref dinfo, out absorbed);
-            var comps = new List<HediffComp_PreApplyDamage>();
-            foreach (var h in HediffsPreApplyDamage)
+            List<Hediff> hediffs = (parent as Pawn)?.health?.hediffSet?.hediffs;
+            if (hediffs == null) return;
+
+            DamageBand band = FindDamageBand(hediffs);
+            if (band.Count == 0) return;
+
+            if (band.Total > 2)
             {
-                if (h != null) comps.Add(h);
+                absorbed |= ApplyDamageSnapshot(hediffs, band, ref dinfo);
+                return;
             }
-            comps.Sort((a, b) => b.AbsorbPriority.CompareTo(a.AbsorbPriority));
+
+            band.First.PreApplyDamage(ref dinfo, out bool compAbsorbed);
+            if (!compAbsorbed && band.Second != null)
+            {
+                band.Second.PreApplyDamage(ref dinfo, out compAbsorbed);
+            }
+            absorbed |= compAbsorbed;
+        }
+
+        private static DamageBand FindDamageBand(List<Hediff> hediffs)
+        {
+            DamageBand band = default;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                List<HediffComp> comps = (hediffs[i] as HediffWithComps)?.comps;
+                if (comps == null) continue;
+
+                for (int j = 0; j < comps.Count; j++)
+                {
+                    if (comps[j] is HediffComp_PreApplyDamage comp)
+                    {
+                        band.Add(comp, comp.AbsorbPriority);
+                    }
+                }
+            }
+            return band;
+        }
+
+        // 保留受击前的组件快照
+        private static bool ApplyDamageSnapshot(List<Hediff> hediffs, DamageBand band, ref DamageInfo dinfo)
+        {
+            var comps = availableDamageSnapshot ?? new List<HediffComp_PreApplyDamage>(band.Total);
+            availableDamageSnapshot = null;
+            try
+            {
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    List<HediffComp> hediffComps = (hediffs[i] as HediffWithComps)?.comps;
+                    if (hediffComps == null) continue;
+
+                    for (int j = 0; j < hediffComps.Count; j++)
+                    {
+                        if (hediffComps[j] is HediffComp_PreApplyDamage comp) comps.Add(comp);
+                    }
+                }
+                if (band.HasLower || band.Total > InsertionSortLimit)
+                {
+                    comps.Sort((a, b) => b.AbsorbPriority.CompareTo(a.AbsorbPriority));
+                }
+                return ApplyDamage(comps, ref dinfo);
+            }
+            finally
+            {
+                comps.Clear();
+                availableDamageSnapshot = comps;
+            }
+        }
+
+        private static bool ApplyDamage(List<HediffComp_PreApplyDamage> comps, ref DamageInfo dinfo)
+        {
             for (int i = 0; i < comps.Count; i++)
             {
-                comps[i].PreApplyDamage(ref dinfo, out bool compAbsorbed);
-                if (compAbsorbed)
+                comps[i].PreApplyDamage(ref dinfo, out bool absorbed);
+                if (absorbed) return true;
+            }
+            return false;
+        }
+
+        private struct DamageBand
+        {
+            public HediffComp_PreApplyDamage First;
+            public HediffComp_PreApplyDamage Second;
+            public int Count;
+            public int Total;
+            public int Priority;
+            public bool HasLower;
+
+            public void Add(HediffComp_PreApplyDamage comp, int priority)
+            {
+                Total++;
+                if (Count == 0 || priority > Priority)
                 {
-                    absorbed = true;
-                    return;
+                    HasLower |= Count > 0;
+                    Priority = priority;
+                    Second = First;
+                    First = comp;
+                    Count = 1;
+                }
+                else if (priority == Priority)
+                {
+                    if (Count == 1) Second = comp;
+                    Count++;
+                }
+                else
+                {
+                    if (Total == 2) Second = comp;
+                    HasLower = true;
                 }
             }
         }
