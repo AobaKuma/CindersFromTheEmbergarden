@@ -32,6 +32,12 @@ namespace Embergarden
                 return;
             }
 
+            // This trait's fixed permanent mood penalty must stay at -3.
+            if (group.def == Cider_DefOf.Cinder_EquivalentDispersal_CubeEradicationThought)
+            {
+                return;
+            }
+
             float rawOffset = __result;
             if (rawOffset == 0f)
             {

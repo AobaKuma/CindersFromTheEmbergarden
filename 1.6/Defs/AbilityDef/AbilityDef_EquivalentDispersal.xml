@@ -4,6 +4,18 @@
     <defName>Cinder_EquivalentDispersal</defName>
     <label>equivalent dispersal</label>
     <description>Use the miracle of the sunset to dispel all negative effects from friendly units within range and protect them for a time afterward. None of this comes without a price.</description>
+    <descriptionHyperlinks>
+      <HediffDef>Cinder_EquivalentDispersal_Deposed</HediffDef>
+      <HediffDef>Cinder_EquivalentDispersal_Grief</HediffDef>
+      <HediffDef>Cinder_EquivalentDispersal_Gluttony</HediffDef>
+      <HediffDef>Cinder_EquivalentDispersal_Illusion</HediffDef>
+      <TraitDef>Cinder_EquivalentDispersal_EmotionalImbalance</TraitDef>
+      <TraitDef>Cinder_EquivalentDispersal_MentalAnchoring</TraitDef>
+      <TraitDef>Cinder_EquivalentDispersal_RealityLock</TraitDef>
+      <TraitDef>Cinder_EquivalentDispersal_JoyDeprivation</TraitDef>
+      <TraitDef>Cinder_EquivalentDispersal_Weary</TraitDef>
+      <TraitDef>Cinder_EquivalentDispersal_CubeEradication</TraitDef>
+    </descriptionHyperlinks>
     <iconPath>UI/Abilities/EquivalentDispersal</iconPath>
     <cooldownTicksRange>600000</cooldownTicksRange> <!-- 10 days -->
     <warmupEffecter>CinderMote_Amorphous</warmupEffecter>

@@ -59,4 +59,21 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Cinder_EquivalentDispersal_CubeEradicationThought</defName>
+    <workerClass>ThoughtWorker_AlwaysActive</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <requiredTraits>
+      <li>Cinder_EquivalentDispersal_CubeEradication</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>cube eradication</label>
+        <description>I have to eat on the ground. Can't we get a cube?</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

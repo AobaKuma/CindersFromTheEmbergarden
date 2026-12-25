@@ -1,13 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
+  <Cinder_EquivalentDispersal_EmotionalImbalance.label>情感失衡</Cinder_EquivalentDispersal_EmotionalImbalance.label>
+  <Cinder_EquivalentDispersal_EmotionalImbalance.description>一種永久特性代價。正面與負面心情效果均變得不可預測。</Cinder_EquivalentDispersal_EmotionalImbalance.description>
   <Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.label>情感失衡</Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.label>
   <Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}的快樂與痛苦都變得不可預測</Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.description>
+  <Cinder_EquivalentDispersal_MentalAnchoring.label>思維錨固</Cinder_EquivalentDispersal_MentalAnchoring.label>
+  <Cinder_EquivalentDispersal_MentalAnchoring.description>一種永久特性代價。無法再學習任何新事物。</Cinder_EquivalentDispersal_MentalAnchoring.description>
   <Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.label>思維錨固</Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.label>
   <Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}不再能夠學習任何新事物</Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.description>
+  <Cinder_EquivalentDispersal_RealityLock.label>現實固鎖</Cinder_EquivalentDispersal_RealityLock.label>
+  <Cinder_EquivalentDispersal_RealityLock.description>一種永久特性代價。意識永遠無法超過99%。</Cinder_EquivalentDispersal_RealityLock.description>
   <Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.label>現實固鎖</Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.label>
   <Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}的意識永遠無法活躍</Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.description>
+  <Cinder_EquivalentDispersal_JoyDeprivation.label>樂趣剝奪</Cinder_EquivalentDispersal_JoyDeprivation.label>
+  <Cinder_EquivalentDispersal_JoyDeprivation.description>一種永久特性代價。成癮品不再提供心情增益。</Cinder_EquivalentDispersal_JoyDeprivation.description>
   <Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.label>樂趣剝奪</Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.label>
   <Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}無法從任何成癮品獲得樂趣</Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.description>
+  <Cinder_EquivalentDispersal_Weary.label>疲憊者</Cinder_EquivalentDispersal_Weary.label>
+  <Cinder_EquivalentDispersal_Weary.description>一種永久特性代價。休息值下降速度提高20%。</Cinder_EquivalentDispersal_Weary.description>
   <Cinder_EquivalentDispersal_Weary.degreeDatas.weary.label>疲憊者</Cinder_EquivalentDispersal_Weary.degreeDatas.weary.label>
   <Cinder_EquivalentDispersal_Weary.degreeDatas.weary.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}變得十分疲憊</Cinder_EquivalentDispersal_Weary.degreeDatas.weary.description>
+  <Cinder_EquivalentDispersal_CubeEradication.label>根除魔方</Cinder_EquivalentDispersal_CubeEradication.label>
+  <Cinder_EquivalentDispersal_CubeEradication.description>一種永久特性代價。金色魔方相關狀態無法再影響該角色，但心情永久-3。</Cinder_EquivalentDispersal_CubeEradication.description>
+  <Cinder_EquivalentDispersal_CubeEradication.degreeDatas.cube_eradication.label>根除魔方</Cinder_EquivalentDispersal_CubeEradication.degreeDatas.cube_eradication.label>
+  <Cinder_EquivalentDispersal_CubeEradication.degreeDatas.cube_eradication.description>{PAWN_nameDef}被偉力根除了金色魔方帶來的影響，從此{PAWN_pronoun}不會對這種東西感興趣，但{PAWN_pronoun}也永久失去了自己的樂趣所在</Cinder_EquivalentDispersal_CubeEradication.degreeDatas.cube_eradication.description>
 </LanguageData>

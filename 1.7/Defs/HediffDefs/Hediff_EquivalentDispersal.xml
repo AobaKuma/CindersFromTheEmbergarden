@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>Cinder_EquivalentDispersal_Deposed</defName>
     <label>deposed</label>
-    <description>A non-real force is cast down; this unit has been deposed.</description>
+    <description>A non-real force is cast down; this unit has been deposed.\nWhile this effect lasts, this unit is no longer affected by any negative effects.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <maxSeverity>3</maxSeverity>
@@ -92,7 +92,7 @@
   <HediffDef>
     <defName>Cinder_EquivalentDispersal_Grief</defName>
     <label>grief</label>
-    <description>Saw those things, and fell into despair.</description>
+    <description>Saw those things, and fell into despair.\nWhile this effect lasts, this unit is no longer affected by any negative effects.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <maxSeverity>3</maxSeverity>
@@ -169,7 +169,7 @@
   <HediffDef>
     <defName>Cinder_EquivalentDispersal_Gluttony</defName>
     <label>gluttony</label>
-    <description>Meat, I want to eat.</description>
+    <description>Meat, I want to eat.\nWhile this effect lasts, this unit is no longer affected by any negative effects.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <maxSeverity>3</maxSeverity>
@@ -249,7 +249,7 @@
   <HediffDef>
     <defName>Cinder_EquivalentDispersal_Illusion</defName>
     <label>illusion</label>
-    <description>Lost in a waking dream.</description>
+    <description>Lost in a waking dream.\nWhile this effect lasts, this unit is no longer affected by any negative effects.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <maxSeverity>3</maxSeverity>

@@ -30,6 +30,11 @@ namespace Embergarden
             return HasTrait(pawn, Cider_DefOf.Cinder_EquivalentDispersal_RealityLock);
         }
 
+        internal static bool HasCubeEradication(Pawn pawn)
+        {
+            return HasTrait(pawn, Cider_DefOf.Cinder_EquivalentDispersal_CubeEradication);
+        }
+
         internal static bool IsAddiction(Hediff hediff)
         {
             return hediff is Hediff_Addiction || hediff?.def?.IsAddiction == true;
@@ -63,7 +68,11 @@ namespace Embergarden
             return hediff.Part?.def?.defName == "Brain";
         }
 
-        internal static void ApplyPermanentTraits(Pawn pawn, bool clearedBrainCondition, bool clearedAddiction)
+        internal static void ApplyPermanentTraits(
+            Pawn pawn,
+            bool clearedBrainCondition,
+            bool clearedAddiction,
+            bool clearedGoldenCubeHediff)
         {
             if (pawn?.story?.traits == null || !pawn.RaceProps.Humanlike)
             {
@@ -86,6 +95,11 @@ namespace Embergarden
                     Cider_DefOf.Cinder_EquivalentDispersal_JoyDeprivation,
                     Cider_DefOf.Cinder_EquivalentDispersal_Weary);
             }
+
+            if (clearedGoldenCubeHediff)
+            {
+                GrantCubeEradication(pawn);
+            }
         }
 
         internal static bool IsDrugMoodThought(ThoughtDef thoughtDef)
@@ -104,6 +118,15 @@ namespace Embergarden
             return hediffClass != null &&
                    (typeof(Hediff_High).IsAssignableFrom(hediffClass) ||
                     typeof(Hediff_Alcohol).IsAssignableFrom(hediffClass));
+        }
+
+        private static void GrantCubeEradication(Pawn pawn)
+        {
+            TraitDef trait = Cider_DefOf.Cinder_EquivalentDispersal_CubeEradication;
+            if (trait != null && !pawn.story.traits.HasTrait(trait))
+            {
+                pawn.story.traits.GainTrait(new Trait(trait, 0));
+            }
         }
 
         private static void GrantRandomMissingTrait(Pawn pawn, params TraitDef[] traits)

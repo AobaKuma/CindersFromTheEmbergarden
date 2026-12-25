@@ -39,5 +39,9 @@ namespace Embergarden
         public static TraitDef Cinder_EquivalentDispersal_JoyDeprivation;
 
         public static TraitDef Cinder_EquivalentDispersal_Weary;
+
+        public static TraitDef Cinder_EquivalentDispersal_CubeEradication;
+
+        public static ThoughtDef Cinder_EquivalentDispersal_CubeEradicationThought;
     }
 }

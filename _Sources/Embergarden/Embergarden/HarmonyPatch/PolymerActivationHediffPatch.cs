@@ -6,7 +6,8 @@ namespace Embergarden
 {
     /// <summary>
     /// While polymer activation is active, reject standard gameplay additions of
-    /// non-injury bad hediffs. The check is done at the common AddHediff entry
+    /// non-injury bad hediffs, plus Golden Cube hediffs regardless of whether
+    /// they are marked bad. The check is done at the common AddHediff entry
     /// point, so no scanning or cleanup is needed.
     /// </summary>
     [HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
@@ -21,8 +22,16 @@ namespace Embergarden
                 return true;
             }
 
+            // Cube Eradication makes the pawn permanently unable to receive any
+            // Golden Cube hediff, good or bad.
+            if (EquivalentDispersalUtility.IsGoldenCubeHediff(hediff.def) &&
+                EquivalentDispersalTraitUtility.HasCubeEradication(___pawn))
+            {
+                return false;
+            }
+
             // Damage, missing parts, installed implants, cost hediffs, and good
-            // hediffs remain outside both rejection scopes.
+            // non-cube hediffs remain outside both rejection scopes.
             if (!EquivalentDispersalUtility.IsCleansable(hediff))
             {
                 return true;

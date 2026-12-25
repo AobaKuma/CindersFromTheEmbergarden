@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   <Cinder_EquivalentDispersal_Deposed.label>废黜</Cinder_EquivalentDispersal_Deposed.label>
-  <Cinder_EquivalentDispersal_Deposed.description>非现实的力量投下，已被废黜</Cinder_EquivalentDispersal_Deposed.description>
+  <Cinder_EquivalentDispersal_Deposed.description>非现实的力量投下，已被废黜。\n持续期间不再受任何负面效果影响。</Cinder_EquivalentDispersal_Deposed.description>
   <Cinder_EquivalentDispersal_Grief.label>哀恸</Cinder_EquivalentDispersal_Grief.label>
-  <Cinder_EquivalentDispersal_Grief.description>看到了那些，陷入绝望</Cinder_EquivalentDispersal_Grief.description>
+  <Cinder_EquivalentDispersal_Grief.description>看到了那些，陷入绝望。\n持续期间不再受任何负面效果影响。</Cinder_EquivalentDispersal_Grief.description>
   <Cinder_EquivalentDispersal_Gluttony.label>饕餮</Cinder_EquivalentDispersal_Gluttony.label>
-  <Cinder_EquivalentDispersal_Gluttony.description>肉，想吃</Cinder_EquivalentDispersal_Gluttony.description>
+  <Cinder_EquivalentDispersal_Gluttony.description>肉，想吃。\n持续期间不再受任何负面效果影响。</Cinder_EquivalentDispersal_Gluttony.description>
   <Cinder_EquivalentDispersal_Illusion.label>迷幻</Cinder_EquivalentDispersal_Illusion.label>
-  <Cinder_EquivalentDispersal_Illusion.description>沉溺幻梦</Cinder_EquivalentDispersal_Illusion.description>
+  <Cinder_EquivalentDispersal_Illusion.description>沉溺幻梦。\n持续期间不再受任何负面效果影响。</Cinder_EquivalentDispersal_Illusion.description>
 </LanguageData>

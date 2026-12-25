@@ -75,7 +75,10 @@ namespace Embergarden
             UpdateMoodThought();
             EquivalentDispersalClearResult cleared = EquivalentDispersalUtility.ClearNegativeHediffs(Pawn);
             EquivalentDispersalTraitUtility.ApplyPermanentTraits(
-                Pawn, cleared.ClearedBrainCondition, cleared.ClearedAddiction);
+                Pawn,
+                cleared.ClearedBrainCondition,
+                cleared.ClearedAddiction,
+                cleared.ClearedGoldenCubeHediff);
         }
 
         private void UpdateMoodThought()

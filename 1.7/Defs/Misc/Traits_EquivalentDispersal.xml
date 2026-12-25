@@ -2,6 +2,8 @@
 <Defs>
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_EmotionalImbalance</defName>
+    <label>emotional imbalance</label>
+    <description>A permanent trait penalty. Positive and negative mood effects are unpredictable.</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -15,6 +17,8 @@
 
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_MentalAnchoring</defName>
+    <label>mental anchoring</label>
+    <description>A permanent trait penalty. Learning is impossible.</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -31,6 +35,8 @@
 
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_RealityLock</defName>
+    <label>reality lock</label>
+    <description>A permanent trait penalty. Consciousness can never exceed 99%.</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -44,6 +50,8 @@
 
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_JoyDeprivation</defName>
+    <label>joy deprivation</label>
+    <description>A permanent trait penalty. Addictive substances no longer provide mood gains.</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -57,6 +65,8 @@
 
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_Weary</defName>
+    <label>weary</label>
+    <description>A permanent trait penalty. Rest falls 20% faster.</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -67,6 +77,21 @@
         <statFactors>
           <RestFallRateFactor>1.2</RestFallRateFactor>
         </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>Cinder_EquivalentDispersal_CubeEradication</defName>
+    <label>cube eradication</label>
+    <description>A permanent trait penalty. Golden Cube hediffs can no longer affect this person, but mood is permanently reduced by 3.</description>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>cube eradication</label>
+        <description>{PAWN_nameDef} has had the Golden Cube's influence eradicated by a great power; from now on, {PAWN_pronoun} will never again be interested in such things, but {PAWN_pronoun} has also permanently lost {PAWN_possessive} source of joy.</description>
       </li>
     </degreeDatas>
   </TraitDef>

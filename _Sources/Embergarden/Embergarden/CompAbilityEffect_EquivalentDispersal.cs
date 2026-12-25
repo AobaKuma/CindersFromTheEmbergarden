@@ -41,7 +41,10 @@ namespace Embergarden
                 EquivalentDispersalClearResult cleared = EquivalentDispersalUtility.ClearNegativeHediffs(pawn);
                 EquivalentDispersalUtility.ApplyCost(pawn, cleared.TotalSeverity);
                 EquivalentDispersalTraitUtility.ApplyPermanentTraits(
-                    pawn, cleared.ClearedBrainCondition, cleared.ClearedAddiction);
+                    pawn,
+                    cleared.ClearedBrainCondition,
+                    cleared.ClearedAddiction,
+                    cleared.ClearedGoldenCubeHediff);
             }
         }
     }

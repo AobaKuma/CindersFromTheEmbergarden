@@ -30,6 +30,19 @@
 		<defName>Cinder_ErosionAgent</defName>
 		<label>erosion agent</label>
 		<description>A drug containing large amount of amorphous polymer, which imparts special abilities after injection.</description>
+		<descriptionHyperlinks>
+			<AbilityDef>Cinder_BurnHemostasis</AbilityDef>
+			<AbilityDef>Cinder_SuffocatingWhispers</AbilityDef>
+			<AbilityDef>Cinder_EternalFearAbility</AbilityDef>
+			<AbilityDef>Cinder_FearPulse</AbilityDef>
+			<AbilityDef>Cinder_ErosionSkip</AbilityDef>
+			<AbilityDef>Cinder_AmorphousWall</AbilityDef>
+			<AbilityDef>Cinder_AmorphousIED</AbilityDef>
+			<AbilityDef>Cinder_AmorphousWinding</AbilityDef>
+			<AbilityDef>Cinder_ErodedBomb</AbilityDef>
+			<AbilityDef>Cinder_ScorchedVeil</AbilityDef>
+			<AbilityDef>Cinder_EquivalentDispersal</AbilityDef>
+		</descriptionHyperlinks>
 		<tradeability>None</tradeability>
 		<graphicData>
 			<texPath>Things/Item/ErosionAgent</texPath>

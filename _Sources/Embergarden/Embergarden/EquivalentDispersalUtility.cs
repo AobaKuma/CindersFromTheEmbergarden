@@ -10,6 +10,7 @@ namespace Embergarden
         public float TotalSeverity;
         public bool ClearedBrainCondition;
         public bool ClearedAddiction;
+        public bool ClearedGoldenCubeHediff;
     }
 
     internal static class EquivalentDispersalUtility
@@ -63,7 +64,7 @@ namespace Embergarden
 
         internal static bool IsCleansable(Hediff hediff)
         {
-            if (hediff?.def == null || !hediff.def.isBad)
+            if (hediff?.def == null)
             {
                 return false;
             }
@@ -74,7 +75,23 @@ namespace Embergarden
                 return false;
             }
 
-            return true;
+            // Golden Cube conditions are always removed by Equivalent Dispersal,
+            // even when they are neutral/good (CubeInterest is not marked as bad).
+            return hediff.def.isBad || IsGoldenCubeHediff(hediff.def);
+        }
+
+        internal static bool IsGoldenCubeHediff(HediffDef def)
+        {
+            if (def == null)
+            {
+                return false;
+            }
+
+            string defName = def.defName;
+            return defName == "CubeInterest" ||
+                   defName == "CubeWithdrawal" ||
+                   defName == "CubeComa" ||
+                   defName == "CubeRage";
         }
 
         internal static EquivalentDispersalClearResult ClearNegativeHediffs(Pawn pawn)
@@ -105,6 +122,11 @@ namespace Embergarden
                 if (EquivalentDispersalTraitUtility.IsAddiction(hediff))
                 {
                     result.ClearedAddiction = true;
+                }
+
+                if (IsGoldenCubeHediff(hediff.def))
+                {
+                    result.ClearedGoldenCubeHediff = true;
                 }
             }
 
