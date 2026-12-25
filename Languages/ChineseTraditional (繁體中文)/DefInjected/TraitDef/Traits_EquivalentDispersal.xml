@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.label>情感失衡</Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.label>
+  <Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}的快樂與痛苦都變得不可預測</Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.description>
+  <Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.label>思維錨固</Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.label>
+  <Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}不再能夠學習任何新事物</Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.description>
+  <Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.label>現實固鎖</Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.label>
+  <Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}的意識永遠無法活躍</Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.description>
+  <Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.label>樂趣剝奪</Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.label>
+  <Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}無法從任何成癮品獲得樂趣</Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.description>
+  <Cinder_EquivalentDispersal_Weary.degreeDatas.weary.label>疲憊者</Cinder_EquivalentDispersal_Weary.degreeDatas.weary.label>
+  <Cinder_EquivalentDispersal_Weary.degreeDatas.weary.description>{PAWN_nameDef}的腦結構被偉力改動，從此{PAWN_pronoun}變得十分疲憊</Cinder_EquivalentDispersal_Weary.degreeDatas.weary.description>
+</LanguageData>

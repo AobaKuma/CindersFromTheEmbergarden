@@ -11,6 +11,8 @@
   <Cinder_NerfLabel>原版平衡模式</Cinder_NerfLabel>
   
   <Cinder_NerfDesc>完全平衡了所有數值與機制，你可以享受類原版環境的對抗體驗（不再有高難度與高回報，需要重啟遊戲）</Cinder_NerfDesc>
+  <Cinder_RealityStabilizerLabel>現實穩定錨</Cinder_RealityStabilizerLabel>
+  <Cinder_RealityStabilizerDesc>搖籃啟用了現實穩定錨，代價是使該星球所有無定形物質扭曲現實的效果減弱，無論敵我，聚合物活化將被關閉對數護甲與hediff拒止，燒焦帷幕將失去被動攔截效果。侵蝕劑帶來的能力也會變得更慢恢復。</Cinder_RealityStabilizerDesc>
 
   <Cinder_DamageScaleLabel>武器與技能傷害</Cinder_DamageScaleLabel>
   <Cinder_DamageScaleDesc>調整本模組所有武器與技能的傷害倍率（50%～100%，預設80%）。\n此選項不影響 Combat Extended（CE）環境。</Cinder_DamageScaleDesc>

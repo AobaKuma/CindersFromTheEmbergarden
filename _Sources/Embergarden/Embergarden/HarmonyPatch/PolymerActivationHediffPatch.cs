@@ -1,0 +1,54 @@
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace Embergarden
+{
+    /// <summary>
+    /// While polymer activation is active, reject standard gameplay additions of
+    /// non-injury bad hediffs. The check is done at the common AddHediff entry
+    /// point, so no scanning or cleanup is needed.
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
+        new[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) })]
+    internal static class Patch_PawnHealthTracker_AddHediff_PolymerActivation
+    {
+        [HarmonyPriority(Priority.First)]
+        private static bool Prefix(Pawn ___pawn, Hediff hediff)
+        {
+            if (___pawn == null || ___pawn.Dead || hediff?.def == null)
+            {
+                return true;
+            }
+
+            // Damage, missing parts, installed implants, cost hediffs, and good
+            // hediffs remain outside both rejection scopes.
+            if (!EquivalentDispersalUtility.IsCleansable(hediff))
+            {
+                return true;
+            }
+
+            // The Equivalent Dispersal cost effect always rejects bad statuses
+            // while it is active, independently of the polymer options.
+            if (EquivalentDispersalUtility.HasCost(___pawn))
+            {
+                return false;
+            }
+
+            // The polymer rejection is disabled under the Vanilla Style Rebalance
+            // setting, or when the Reality Stabilizer mod option is enabled.
+            if (CinderMod.settings != null && (CinderMod.Nerf || CinderMod.RealityStabilizer))
+            {
+                return true;
+            }
+
+            HediffSet hediffSet = ___pawn.health?.hediffSet;
+            if (hediffSet == null || !hediffSet.HasHediff(Cider_DefOf.Cinder_PolymerActivation))
+            {
+                return true;
+            }
+
+            return false;
+        }
+    }
+}

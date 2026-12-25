@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef>
+    <defName>Cinder_EquivalentDispersal</defName>
+    <label>equivalent dispersal</label>
+    <description>Use the miracle of the sunset to dispel all negative effects from friendly units within range and protect them for a time afterward. None of this comes without a price.</description>
+    <iconPath>UI/Abilities/EquivalentDispersal</iconPath>
+    <cooldownTicksRange>600000</cooldownTicksRange> <!-- 10 days -->
+    <warmupEffecter>CinderMote_Amorphous</warmupEffecter>
+    <targetRequired>true</targetRequired>
+    <canUseAoeToGetTargets>false</canUseAoeToGetTargets>
+    <hostile>false</hostile>
+    <aiCanUse>false</aiCanUse>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EffectRadius>6</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>20</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetable>true</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+      <soundAiming>Cinder_TentacleAiming</soundAiming>
+    </verbProperties>
+    <comps>
+      <li Class="Embergarden.CompProperties_AbilityEquivalentDispersal">
+        <radius>6</radius>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

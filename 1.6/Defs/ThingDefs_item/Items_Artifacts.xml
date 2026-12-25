@@ -76,6 +76,7 @@
 					<li>Cinder_AmorphousWinding</li>
 					<li>Cinder_ErodedBomb</li>
 					<li>Cinder_ScorchedVeil</li>
+					<li>Cinder_EquivalentDispersal</li>
 				</abilityDefs>
 				<compClass>Embergarden.CompUseEffect_RandomAbilityGain</compClass>
 			</li>

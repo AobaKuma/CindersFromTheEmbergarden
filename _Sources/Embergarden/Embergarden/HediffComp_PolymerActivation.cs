@@ -22,6 +22,11 @@ namespace Embergarden
 
         public void TryReduce(ref DamageInfo dinfo)
         {
+            if (CinderMod.RealityStabilizer)
+            {
+                return;
+            }
+
             float amount = dinfo.Amount;
             if (amount < Props.threshold)
             {

@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System.Diagnostics;
 using UnityEngine;
 using Verse;
@@ -9,13 +9,14 @@ namespace Embergarden
 {
     public class Setting : ModSettings
     {
-        public bool CommaEyes = false, Nerf = false;
+        public bool CommaEyes = false, Nerf = false, RealityStabilizer = false;
         public float DamageScalePercent = 80f;
 
         public override void ExposeData()
         {
             Scribe_Values.Look(ref CommaEyes, "CommaEyes");
             Scribe_Values.Look(ref Nerf, "Nerf");
+            Scribe_Values.Look(ref RealityStabilizer, "RealityStabilizer");
             Scribe_Values.Look(ref DamageScalePercent, "DamageScalePercent", 80f);
             DamageScalePercent = Mathf.Clamp(Mathf.Round(DamageScalePercent), 50f, 100f);
         }
@@ -27,6 +28,7 @@ namespace Embergarden
         public static ModContentPack ContentPack { get; private set; }
         public static bool CommaEyes => settings.CommaEyes;
         public static bool Nerf => settings.Nerf;
+        public static bool RealityStabilizer => settings != null && settings.RealityStabilizer;
 
         private static bool? combatExtendedActive;
 
@@ -60,6 +62,7 @@ namespace Embergarden
             listing_Standard.GapLine();
             listing_Standard.CheckboxLabeled("Cinder_CommaEyesLabel".Translate(), ref settings.CommaEyes, "Cinder_CommaEyesDesc".Translate());
             listing_Standard.CheckboxLabeled("Cinder_NerfLabel".Translate(), ref settings.Nerf, "Cinder_NerfDesc".Translate());
+            listing_Standard.CheckboxLabeled("Cinder_RealityStabilizerLabel".Translate(), ref settings.RealityStabilizer, "Cinder_RealityStabilizerDesc".Translate());
             if (settings.Nerf)
             {
                 listing_Standard.Gap(4f);

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
   <!-- EN: [PAWN_nameDef] is a colonist, and [PAWN_possessive] story is yet to unfold -->
@@ -252,6 +252,13 @@
   <Cinder_Management.title>军工厂管理</Cinder_Management.title>
   <!-- EN: "cocoa" -->
   <Cinder_Management.titleShort>“可可”</Cinder_Management.titleShort>
+  
+  <!-- EN: [PAWN_nameDef] often plays Whac-A-Mole with the children in the "Long Dream," hitting quickly and accurately. In reality, [PAWN_pronoun] is operating a mortar, launching shells that blast enemy positions and living beings into ashes. -->
+  <Cinder_MortarOperator.description>[PAWN_nameDef]常常在“长梦”里和孩子们玩打地鼠，出手又快又准。但实际上，[PAWN_pronoun]正在操作迫击炮，发射的炮弹将敌方阵地和活物炸成灰烬。</Cinder_MortarOperator.description>
+  <!-- EN: MortarOperator -->
+  <Cinder_MortarOperator.title>迫击炮操作员</Cinder_MortarOperator.title>
+  <!-- EN: MortarOperator -->
+  <Cinder_MortarOperator.titleShort>迫击炮手</Cinder_MortarOperator.titleShort>
   
   <!-- EN: [PAWN_nameDef] cultivates mushrooms in the dark, sunless underground farm of the shelter, but [PAWN_pronoun] never gets to eat the mushrooms [PAWN_pronoun] grows. These mushrooms are reserved for the soldiers of the Defense Council.\n Instead, [PAWN_nameDef] can only consume putrid nutrient paste. If [PAWN_pronoun] dies, [PAWN_possessive] body will be used as new fertilizer for the mushrooms. -->
   <Cinder_MushroomSerf.description>[PAWN_nameDef]在暗无天日的避难所地下农场里培育菌菇，但[PAWN_pronoun]从来都吃不到自己种植的菌菇，这些菌菇是供给国防委员会的士兵食用的，[PAWN_nameDef]只能吃到发臭的营养膏，如果死掉，[PAWN_nameDef]的尸体就会作为菌菇的新养料。</Cinder_MushroomSerf.description>

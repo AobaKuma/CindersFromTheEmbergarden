@@ -21,5 +21,23 @@ namespace Embergarden
         public static AbilityDef Cinder_SealingMode;
 
         public static JobDef Cinder_SealMechanoid;
+
+        public static HediffDef Cinder_EquivalentDispersal_Deposed;
+
+        public static HediffDef Cinder_EquivalentDispersal_Grief;
+
+        public static HediffDef Cinder_EquivalentDispersal_Gluttony;
+
+        public static HediffDef Cinder_EquivalentDispersal_Illusion;
+
+        public static TraitDef Cinder_EquivalentDispersal_EmotionalImbalance;
+
+        public static TraitDef Cinder_EquivalentDispersal_MentalAnchoring;
+
+        public static TraitDef Cinder_EquivalentDispersal_RealityLock;
+
+        public static TraitDef Cinder_EquivalentDispersal_JoyDeprivation;
+
+        public static TraitDef Cinder_EquivalentDispersal_Weary;
     }
 }

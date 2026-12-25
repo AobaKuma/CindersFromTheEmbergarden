@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TraitDef>
+    <defName>Cinder_EquivalentDispersal_EmotionalImbalance</defName>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>emotional imbalance</label>
+        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_pronoun} experiences joy and pain unpredictably.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>Cinder_EquivalentDispersal_MentalAnchoring</defName>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>mental anchoring</label>
+        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_pronoun} can no longer learn anything new.</description>
+        <statFactors>
+          <GlobalLearningFactor>0</GlobalLearningFactor>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>Cinder_EquivalentDispersal_RealityLock</defName>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>reality lock</label>
+        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_possessive} consciousness can never be active.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>Cinder_EquivalentDispersal_JoyDeprivation</defName>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>joy deprivation</label>
+        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_pronoun} cannot derive joy from any addictive substance.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>Cinder_EquivalentDispersal_Weary</defName>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>weary</label>
+        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_pronoun} becomes extremely exhausted.</description>
+        <statFactors>
+          <RestFallRateFactor>1.2</RestFallRateFactor>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+</Defs>

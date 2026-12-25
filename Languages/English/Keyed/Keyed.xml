@@ -7,6 +7,8 @@
   
   <Cinder_NerfLabel>Vanilla style rebalance</Cinder_NerfLabel>
   <Cinder_NerfDesc>Completely balancing all values and mechanisms, you can enjoy a competitive experience similar to the original environment (no longer high difficulty and high reward)</Cinder_NerfDesc>
+  <Cinder_RealityStabilizerLabel>Reality Stabilizer</Cinder_RealityStabilizerLabel>
+  <Cinder_RealityStabilizerDesc>The Cradle has activated the Reality Stabilizer. At the cost of weakening all reality-distorting effects of amorphous matter on this planet, regardless of friend or foe, Polymer Activation will have its logarithmic armor and hediff rejection disabled, and the Scorched Veil will lose its passive interception effect. Abilities granted by the erosion agent will also recover more slowly.</Cinder_RealityStabilizerDesc>
   <!-- EN: Adjusts the damage of all weapons and abilities from this mod between 50% and 100%. The default is 80%.\nThis option does not affect Combat Extended (CE) environments. -->
   <Cinder_DamageScaleLabel>Weapon/ability damage</Cinder_DamageScaleLabel>
   <Cinder_DamageScaleDesc>Adjusts the damage of all weapons and abilities from this mod between 50% and 100%. The default is 80%.\nThis option does not affect Combat Extended (CE) environments.</Cinder_DamageScaleDesc>

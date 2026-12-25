@@ -61,7 +61,7 @@ namespace Embergarden
     {
         private static void Prefix(Pawn __instance, ref DamageInfo dinfo)
         {
-            if (!PolymerActivationMeleeContext.IsActive)
+            if (!PolymerActivationMeleeContext.IsActive || CinderMod.RealityStabilizer)
             {
                 return;
             }

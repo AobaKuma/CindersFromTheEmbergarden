@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.label>情感失衡</Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.label>
+  <Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}的快乐与痛苦都变得不可预测</Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.description>
+  <Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.label>思维锚固</Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.label>
+  <Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}不再能够学习任何新事物</Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.description>
+  <Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.label>现实固锁</Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.label>
+  <Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}的意识永远无法活跃</Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.description>
+  <Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.label>乐趣剥夺</Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.label>
+  <Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}无法从任何成瘾品获得乐趣</Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.description>
+  <Cinder_EquivalentDispersal_Weary.degreeDatas.weary.label>疲惫者</Cinder_EquivalentDispersal_Weary.degreeDatas.weary.label>
+  <Cinder_EquivalentDispersal_Weary.degreeDatas.weary.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}变得十分疲惫</Cinder_EquivalentDispersal_Weary.degreeDatas.weary.description>
+</LanguageData>

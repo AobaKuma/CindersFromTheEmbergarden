@@ -167,7 +167,7 @@ namespace Embergarden
             areaDamage = false;
             // Vanilla style rebalance: APS does not intercept at all while outside
             // active mode. Only the active-mode threshold is allowed to intercept.
-            if (CinderMod.settings != null && CinderMod.Nerf && !IsActiveModeOn)
+            if (CinderMod.settings != null && (CinderMod.Nerf || CinderMod.RealityStabilizer) && !IsActiveModeOn)
             {
                 return false;
             }

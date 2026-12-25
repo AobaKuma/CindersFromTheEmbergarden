@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <Cinder_EquivalentDispersal_DeposedThought.label>废黜</Cinder_EquivalentDispersal_DeposedThought.label>
+  <Cinder_EquivalentDispersal_DeposedThought.description>非现实的力量投下，已被废黜</Cinder_EquivalentDispersal_DeposedThought.description>
+  <Cinder_EquivalentDispersal_DeposedThought.stages.deposed.label>废黜</Cinder_EquivalentDispersal_DeposedThought.stages.deposed.label>
+  <Cinder_EquivalentDispersal_DeposedThought.stages.deposed.description>非现实的力量投下，已被废黜</Cinder_EquivalentDispersal_DeposedThought.stages.deposed.description>
+  <Cinder_EquivalentDispersal_GriefThought.label>哀恸</Cinder_EquivalentDispersal_GriefThought.label>
+  <Cinder_EquivalentDispersal_GriefThought.description>看到了那些，陷入绝望</Cinder_EquivalentDispersal_GriefThought.description>
+  <Cinder_EquivalentDispersal_GriefThought.stages.grief.label>哀恸</Cinder_EquivalentDispersal_GriefThought.stages.grief.label>
+  <Cinder_EquivalentDispersal_GriefThought.stages.grief.description>看到了那些，陷入绝望</Cinder_EquivalentDispersal_GriefThought.stages.grief.description>
+  <Cinder_EquivalentDispersal_GluttonyThought.label>饕餮</Cinder_EquivalentDispersal_GluttonyThought.label>
+  <Cinder_EquivalentDispersal_GluttonyThought.description>肉，想吃</Cinder_EquivalentDispersal_GluttonyThought.description>
+  <Cinder_EquivalentDispersal_GluttonyThought.stages.gluttony.label>饕餮</Cinder_EquivalentDispersal_GluttonyThought.stages.gluttony.label>
+  <Cinder_EquivalentDispersal_GluttonyThought.stages.gluttony.description>肉，想吃</Cinder_EquivalentDispersal_GluttonyThought.stages.gluttony.description>
+  <Cinder_EquivalentDispersal_IllusionThought.label>迷幻</Cinder_EquivalentDispersal_IllusionThought.label>
+  <Cinder_EquivalentDispersal_IllusionThought.description>沉溺幻梦</Cinder_EquivalentDispersal_IllusionThought.description>
+  <Cinder_EquivalentDispersal_IllusionThought.stages.illusion.label>迷幻</Cinder_EquivalentDispersal_IllusionThought.stages.illusion.label>
+  <Cinder_EquivalentDispersal_IllusionThought.stages.illusion.description>沉溺幻梦</Cinder_EquivalentDispersal_IllusionThought.stages.illusion.description>
+</LanguageData>

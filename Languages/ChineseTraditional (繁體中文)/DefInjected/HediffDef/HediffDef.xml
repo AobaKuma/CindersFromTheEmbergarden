@@ -132,7 +132,7 @@
     <!-- EN: polymer activation -->
   <Cinder_PolymerActivation.label>聚合物活化</Cinder_PolymerActivation.label>
   <!-- EN: The amorphous polymer inside this unit has been activated, resulting in a significant increase in armor strength.\n\nIt can greatly reduce damage from high-damage single melee attacks. -->
-  <Cinder_PolymerActivation.description>這個單位身上的無定形聚合物被活化了，顯著的增加了它的裝甲強度。\n\n能極大程度減少來自高額單次近戰攻擊的傷害。</Cinder_PolymerActivation.description>
+  <Cinder_PolymerActivation.description>這個單位身上的無定形聚合物被活化了，顯著的增加了它的裝甲強度。\n\n能極大程度減少來自高額單次近戰攻擊的傷害。\n\n由於未知原因，該單位的現實正在被部分隔絕。</Cinder_PolymerActivation.description>
   <!-- EN: polymer activation -->
   <Cinder_PolymerActivation.labelNoun>聚合物活化</Cinder_PolymerActivation.labelNoun>
   

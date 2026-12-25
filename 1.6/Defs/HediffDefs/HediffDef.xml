@@ -324,7 +324,7 @@
 		<defName>Cinder_PolymerActivation</defName>
 		<label>polymer activation</label>
 		<labelNoun>polymer activation</labelNoun>
-		<description>The amorphous polymer inside this unit has been activated, resulting in a significant increase in armor strength.\n\nIt can greatly reduce damage from high-damage single melee attacks.</description>
+		<description>The amorphous polymer inside this unit has been activated, resulting in a significant increase in armor strength.\n\nIt can greatly reduce damage from high-damage single melee attacks.\n\nFor unknown reasons, this unit's reality is being partially isolated.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(254, 216, 130)</defaultLabelColor>
 		<maxSeverity>1</maxSeverity>

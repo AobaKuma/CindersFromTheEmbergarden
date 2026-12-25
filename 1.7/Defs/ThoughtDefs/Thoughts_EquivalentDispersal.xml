@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>Cinder_EquivalentDispersal_DeposedThought</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <label>deposed</label>
+    <description>I have been deposed by a non-real force.</description>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>deposed</label>
+        <description>I have been deposed by a non-real force.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Cinder_EquivalentDispersal_GriefThought</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <label>grief</label>
+    <description>I saw those things, and fell into despair.</description>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>grief</label>
+        <description>I saw those things, and fell into despair.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Cinder_EquivalentDispersal_GluttonyThought</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <label>gluttony</label>
+    <description>Meat, I want to eat.</description>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>gluttony</label>
+        <description>Meat, I want to eat.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Cinder_EquivalentDispersal_IllusionThought</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <label>illusion</label>
+    <description>Lost in a waking dream.</description>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>illusion</label>
+        <description>Lost in a waking dream.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
