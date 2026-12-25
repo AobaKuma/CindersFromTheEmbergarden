@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System.Collections.Generic;
 using System.Reflection;
 using Verse;
@@ -114,13 +114,36 @@ namespace Embergarden
 
         void HediffPurge(Pawn pawn)
         {
+            bool clearedAddiction = false;
+            bool clearedBrainCondition = false;
             for (int i = pawn.health.hediffSet.hediffs.Count; i > 0; i--)
             {
                 var hediff = pawn.health.hediffSet.hediffs[i - 1];
                 if (hediff.def.isBad)
                 {
+                    if (EquivalentDispersalTraitUtility.IsAddiction(hediff))
+                    {
+                        clearedAddiction = true;
+                    }
+                    if (EquivalentDispersalUtility.IsCleansable(hediff) &&
+                        EquivalentDispersalTraitUtility.IsBrainCondition(hediff))
+                    {
+                        clearedBrainCondition = true;
+                    }
                     pawn.health.RemoveHediff(hediff);
                 }
+            }
+
+            if (clearedAddiction)
+            {
+                EquivalentDispersalTraitUtility.ApplyAddictionCostTrait(pawn);
+            }
+
+            if (clearedBrainCondition &&
+                CinderMod.settings != null &&
+                CinderMod.Nerf)
+            {
+                EquivalentDispersalTraitUtility.ApplyBrainConditionCostTrait(pawn);
             }
         }
 

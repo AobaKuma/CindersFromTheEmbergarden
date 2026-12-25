@@ -30,6 +30,30 @@ namespace Embergarden
                 return false;
             }
 
+            // Neurotransmitter Replacement makes the pawn permanently unable
+            // to receive any hediff brought by a drug.
+            if (EquivalentDispersalTraitUtility.HasNeurotransmitterReplacement(___pawn) &&
+                EquivalentDispersalTraitUtility.IsDrugHediff(hediff.def))
+            {
+                return false;
+            }
+
+            // Weary makes the pawn permanently unable to become addicted to
+            // anything.
+            if (EquivalentDispersalTraitUtility.HasWeary(___pawn) &&
+                EquivalentDispersalTraitUtility.IsAddictionDef(hediff.def))
+            {
+                return false;
+            }
+
+            // While any Equivalent Dispersal cost hediff is active, drug
+            // hediffs are rejected completely, including beneficial highs.
+            if (EquivalentDispersalUtility.HasCost(___pawn) &&
+                EquivalentDispersalTraitUtility.IsDrugHediff(hediff.def))
+            {
+                return false;
+            }
+
             // Damage, missing parts, installed implants, cost hediffs, and good
             // non-cube hediffs remain outside both rejection scopes.
             if (!EquivalentDispersalUtility.IsCleansable(hediff))

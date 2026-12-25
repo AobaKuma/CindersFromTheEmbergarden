@@ -51,14 +51,14 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_JoyDeprivation</defName>
     <label>joy deprivation</label>
-    <description>A permanent trait penalty. Addictive substances no longer provide mood gains.</description>
+    <description>A permanent trait penalty. Addictive substances no longer provide mood gains; their hediffs last half as long, and permanent effects are limited to 2 days.</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
       <li>
         <degree>0</degree>
         <label>joy deprivation</label>
-        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_pronoun} cannot derive joy from any addictive substance.</description>
+        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_pronoun} cannot derive joy from any addictive substance, and the effects of such substances are greatly reduced.\nBecause of the neural circuit disorder caused by drug addiction, the nerves cannot recover during repair.</description>
       </li>
     </degreeDatas>
   </TraitDef>
@@ -66,14 +66,14 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_Weary</defName>
     <label>weary</label>
-    <description>A permanent trait penalty. Rest falls 20% faster.</description>
+    <description>A permanent trait penalty. Rest falls 20% faster. When gained, existing drug-related hediffs are removed; using drugs again grants a permanent "Weary -5" mood thought. Drug hediffs last a quarter as long, permanent drug effects are limited to 1 day, and the pawn can never become addicted to anything. The effects of addictive substances are greatly weakened.</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
       <li>
         <degree>0</degree>
         <label>weary</label>
-        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_pronoun} becomes extremely exhausted.</description>
+        <description>{PAWN_nameDef}'s brain structure has been altered by a great power; from now on, {PAWN_pronoun} becomes extremely exhausted and grows to hate addictive substances; {PAWN_pronoun} can never become addicted to anything again; the effects of addictive substances are greatly weakened.\nBecause of the neural circuit disorder caused by drug addiction, the nerves cannot recover during repair.</description>
         <statFactors>
           <RestFallRateFactor>1.2</RestFallRateFactor>
         </statFactors>
@@ -92,6 +92,21 @@
         <degree>0</degree>
         <label>cube eradication</label>
         <description>{PAWN_nameDef} has had the Golden Cube's influence eradicated by a great power; from now on, {PAWN_pronoun} will never again be interested in such things, but {PAWN_pronoun} has also permanently lost {PAWN_possessive} source of joy.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>Cinder_EquivalentDispersal_NeurotransmitterReplacement</defName>
+    <label>neurotransmitter replacement</label>
+    <description>A permanent trait penalty. All drug-related hediffs are removed and can no longer be added; drugs no longer provide any enhancement.</description>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>neurotransmitter replacement</label>
+        <description>{PAWN_nameDef}'s neurotransmitters and body structure have been altered by a great power; from now on, {PAWN_pronoun} can no longer gain any enhancement from any drug.\nBecause of the neural circuit disorder caused by drug addiction, the nerves cannot recover during repair.</description>
       </li>
     </degreeDatas>
   </TraitDef>

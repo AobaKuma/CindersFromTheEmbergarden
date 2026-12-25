@@ -42,6 +42,10 @@ namespace Embergarden
 
         public static TraitDef Cinder_EquivalentDispersal_CubeEradication;
 
+        public static TraitDef Cinder_EquivalentDispersal_NeurotransmitterReplacement;
+
         public static ThoughtDef Cinder_EquivalentDispersal_CubeEradicationThought;
+
+        public static ThoughtDef Cinder_EquivalentDispersal_WearyDrugThought;
     }
 }

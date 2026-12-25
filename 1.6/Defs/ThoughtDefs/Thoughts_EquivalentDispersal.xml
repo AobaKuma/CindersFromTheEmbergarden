@@ -76,4 +76,19 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Cinder_EquivalentDispersal_WearyDrugThought</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <label>weary</label>
+    <description>I hate these drugs. Don't make me use them.</description>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>weary</label>
+        <description>I hate these drugs. Don't make me use them.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -20,4 +20,8 @@
   <Cinder_EquivalentDispersal_CubeEradicationThought.description>我不得不在地上吃饭，我们就不能弄张魔方吗？</Cinder_EquivalentDispersal_CubeEradicationThought.description>
   <Cinder_EquivalentDispersal_CubeEradicationThought.stages.cube_eradication.label>根除魔方</Cinder_EquivalentDispersal_CubeEradicationThought.stages.cube_eradication.label>
   <Cinder_EquivalentDispersal_CubeEradicationThought.stages.cube_eradication.description>我不得不在地上吃饭，我们就不能弄张魔方吗？</Cinder_EquivalentDispersal_CubeEradicationThought.stages.cube_eradication.description>
+  <Cinder_EquivalentDispersal_WearyDrugThought.label>疲惫者</Cinder_EquivalentDispersal_WearyDrugThought.label>
+  <Cinder_EquivalentDispersal_WearyDrugThought.description>我讨厌这些成瘾品，不要让我使用它们</Cinder_EquivalentDispersal_WearyDrugThought.description>
+  <Cinder_EquivalentDispersal_WearyDrugThought.stages.weary.label>疲惫者</Cinder_EquivalentDispersal_WearyDrugThought.stages.weary.label>
+  <Cinder_EquivalentDispersal_WearyDrugThought.stages.weary.description>我讨厌这些成瘾品，不要让我使用它们</Cinder_EquivalentDispersal_WearyDrugThought.stages.weary.description>
 </LanguageData>

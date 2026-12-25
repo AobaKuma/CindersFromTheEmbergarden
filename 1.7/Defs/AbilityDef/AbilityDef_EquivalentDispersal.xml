@@ -15,6 +15,7 @@
       <TraitDef>Cinder_EquivalentDispersal_JoyDeprivation</TraitDef>
       <TraitDef>Cinder_EquivalentDispersal_Weary</TraitDef>
       <TraitDef>Cinder_EquivalentDispersal_CubeEradication</TraitDef>
+      <TraitDef>Cinder_EquivalentDispersal_NeurotransmitterReplacement</TraitDef>
     </descriptionHyperlinks>
     <iconPath>UI/Abilities/EquivalentDispersal</iconPath>
     <cooldownTicksRange>600000</cooldownTicksRange> <!-- 10 days -->

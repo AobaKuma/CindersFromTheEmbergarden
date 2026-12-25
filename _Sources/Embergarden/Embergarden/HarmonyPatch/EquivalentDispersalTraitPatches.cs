@@ -32,8 +32,9 @@ namespace Embergarden
                 return;
             }
 
-            // This trait's fixed permanent mood penalty must stay at -3.
-            if (group.def == Cider_DefOf.Cinder_EquivalentDispersal_CubeEradicationThought)
+            // Fixed trait mood penalties must stay at their configured values.
+            if (group.def == Cider_DefOf.Cinder_EquivalentDispersal_CubeEradicationThought ||
+                group.def == Cider_DefOf.Cinder_EquivalentDispersal_WearyDrugThought)
             {
                 return;
             }
@@ -127,6 +128,64 @@ namespace Embergarden
             {
                 __result = Mathf.Min(__result, 0.99f);
             }
+        }
+    }
+
+    // Neurotransmitter Replacement / Weary: apply their drug-clearing effects
+    // as soon as the trait is gained, regardless of how it was added.
+    [HarmonyPatch(typeof(TraitSet), nameof(TraitSet.GainTrait))]
+    internal static class Patch_TraitSet_GainTrait_EquivalentDispersalTraits
+    {
+        private static void Postfix(Trait trait, Pawn ___pawn)
+        {
+            if (trait?.def == Cider_DefOf.Cinder_EquivalentDispersal_NeurotransmitterReplacement)
+            {
+                EquivalentDispersalTraitUtility.ApplyNeurotransmitterReplacementEffect(___pawn);
+            }
+            else if (trait?.def == Cider_DefOf.Cinder_EquivalentDispersal_Weary)
+            {
+                EquivalentDispersalTraitUtility.ApplyWearyTraitEffect(___pawn);
+            }
+            else if (trait?.def == Cider_DefOf.Cinder_EquivalentDispersal_JoyDeprivation)
+            {
+                EquivalentDispersalTraitUtility.ApplyJoyDeprivationTraitEffect(___pawn);
+            }
+        }
+    }
+
+    // Weary: using a drug after gaining the trait adds a permanent -5 mood
+    // thought, once.
+    [HarmonyPatch(typeof(Thing), nameof(Thing.Ingested))]
+    internal static class Patch_Thing_Ingested_WearyDrug
+    {
+        private static void Postfix(Thing __instance, Pawn ingester)
+        {
+            if (__instance?.def?.IsDrug != true ||
+                ingester == null ||
+                !EquivalentDispersalTraitUtility.HasWeary(ingester))
+            {
+                return;
+            }
+
+            MemoryThoughtHandler memories = ingester.needs?.mood?.thoughts?.memories;
+            ThoughtDef thoughtDef = Cider_DefOf.Cinder_EquivalentDispersal_WearyDrugThought;
+            if (memories == null || thoughtDef == null)
+            {
+                return;
+            }
+
+            List<Thought_Memory> currentMemories = memories.Memories;
+            for (int i = 0; i < currentMemories.Count; i++)
+            {
+                if (currentMemories[i]?.def == thoughtDef)
+                {
+                    return;
+                }
+            }
+
+            Thought_Memory thought = ThoughtMaker.MakeThought(thoughtDef, 0);
+            thought.permanent = true;
+            memories.TryGainMemory(thought);
         }
     }
 }
