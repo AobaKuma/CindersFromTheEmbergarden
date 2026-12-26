@@ -3,7 +3,7 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_EmotionalImbalance</defName>
     <label>emotional imbalance</label>
-    <description>A permanent trait penalty. Positive and negative mood effects are unpredictable.</description>
+    <description>This person's brain structure has been altered by a great power; from now on, this person experiences joy and pain unpredictably.\n\nActual effects:\n- Each positive mood group is randomized between -10 and 30\n- Each negative mood group is randomized between -30 and 10</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -18,7 +18,7 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_MentalAnchoring</defName>
     <label>mental anchoring</label>
-    <description>A permanent trait penalty. Learning is impossible.</description>
+    <description>This person's brain structure has been altered by a great power; from now on, this person can no longer learn anything new.\n\nActual effects:\n- Learning rate ×0%</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -36,7 +36,7 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_RealityLock</defName>
     <label>reality lock</label>
-    <description>A permanent trait penalty. Consciousness can never exceed 99%.</description>
+    <description>This person's brain structure has been altered by a great power; from now on, this person's consciousness can never be active.\n\nActual effects:\n- Consciousness is capped at 99%</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -51,7 +51,7 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_JoyDeprivation</defName>
     <label>joy deprivation</label>
-    <description>A permanent trait penalty. Addictive substances no longer provide mood gains; their hediffs last half as long, and permanent effects are limited to 2 days.</description>
+    <description>This person's brain structure has been altered by a great power; from now on, this person cannot derive joy from any addictive substance, and the effects of such substances are greatly reduced.\nBecause of the neural circuit disorder caused by drug addiction, the nerves cannot recover during repair.\n\nActual effects:\n- Addictive substances no longer provide positive mood\n- Drug hediffs last half as long\n- Permanent drug effects last 2 days</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -66,7 +66,7 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_Weary</defName>
     <label>weary</label>
-    <description>A permanent trait penalty. Rest falls 20% faster. When gained, existing drug-related hediffs are removed; using drugs again grants a permanent "Weary -5" mood thought. Drug hediffs last a quarter as long, permanent drug effects are limited to 1 day, and the pawn can never become addicted to anything. The effects of addictive substances are greatly weakened.</description>
+    <description>This person's brain structure has been altered by a great power; from now on, this person becomes extremely exhausted and grows to hate addictive substances; this person can never become addicted to anything again; the effects of addictive substances are greatly weakened.\nBecause of the neural circuit disorder caused by drug addiction, the nerves cannot recover during repair.\n\nActual effects:\n- Rest fall rate ×120%\n- Clears existing drug-related hediffs when gained\n- Using drugs again grants a permanent "Weary -5" mood thought once; it does not stack\n- Drug hediffs last one quarter as long\n- Permanent drug effects last 1 day\n- The pawn can never become addicted to anything again</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -84,7 +84,7 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_CubeEradication</defName>
     <label>cube eradication</label>
-    <description>A permanent trait penalty. Golden Cube hediffs can no longer affect this person, but mood is permanently reduced by 3.</description>
+    <description>This person has had the Golden Cube's influence eradicated by a great power; from now on, this person will never again be interested in such things, but this person has also permanently lost this person's source of joy.\n\nActual effects:\n- Golden Cube-related hediffs can no longer be added\n- Permanently gains the "Cube Eradication -3" mood thought</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>
@@ -99,7 +99,7 @@
   <TraitDef>
     <defName>Cinder_EquivalentDispersal_NeurotransmitterReplacement</defName>
     <label>neurotransmitter replacement</label>
-    <description>A permanent trait penalty. All drug-related hediffs are removed and can no longer be added; drugs no longer provide any enhancement.</description>
+    <description>This person's neurotransmitters and body structure have been altered by a great power; from now on, this person can no longer gain any enhancement from any drug.\nBecause of the neural circuit disorder caused by drug addiction, the nerves cannot recover during repair.\n\nActual effects:\n- Clears all drug-related hediffs when gained\n- Permanently prevents any new drug-related hediffs\n- The pawn can no longer gain any enhancement from drugs</description>
     <commonality>0</commonality>
     <canBeSuppressed>false</canBeSuppressed>
     <degreeDatas>

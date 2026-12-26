@@ -109,7 +109,7 @@
   <!-- EN: crystallization coma -->
   <Cinder_ResurrectComa.label>晶化昏迷</Cinder_ResurrectComa.label>
   <!-- EN: The amorphous polymer completely crystallized this person's body, This person is now almost identical to a cluster of high hardness polymer rather than a biological entity，making them indestructible. -->
-  <Cinder_ResurrectComa.description>無定形聚合物完全晶化了這個人的身體，這個人現在幾乎是一團高強度聚合物，而不是一個生物，其幾乎堅不可摧。</Cinder_ResurrectComa.description>
+  <Cinder_ResurrectComa.description>無定形聚合物完全晶化了這個人的身體，這個人現在幾乎是一團高強度聚合物，而不是一個生物，其幾乎堅不可摧。\n{Cinder_ResurrectComaExtra}</Cinder_ResurrectComa.description>
   
   <!-- EN: strange solution -->
   <Cinder_SrangeSolution.label>奇怪的溶液</Cinder_SrangeSolution.label>

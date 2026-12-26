@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   <Cinder_EquivalentDispersal_EmotionalImbalance.label>情感失衡</Cinder_EquivalentDispersal_EmotionalImbalance.label>
-  <Cinder_EquivalentDispersal_EmotionalImbalance.description>一种永久特性代价。正面与负面心情效果均变得不可预测。</Cinder_EquivalentDispersal_EmotionalImbalance.description>
+  <Cinder_EquivalentDispersal_EmotionalImbalance.description>此人的脑结构被伟力改动，从此此人的快乐与痛苦都变得不可预测\n\n实际效果：\n- 每条正面心情组在 -10 到 30 之间随机\n- 每条负面心情组在 -30 到 10 之间随机</Cinder_EquivalentDispersal_EmotionalImbalance.description>
   <Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.label>情感失衡</Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.label>
   <Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}的快乐与痛苦都变得不可预测</Cinder_EquivalentDispersal_EmotionalImbalance.degreeDatas.emotional_imbalance.description>
   <Cinder_EquivalentDispersal_MentalAnchoring.label>思维锚固</Cinder_EquivalentDispersal_MentalAnchoring.label>
-  <Cinder_EquivalentDispersal_MentalAnchoring.description>一种永久特性代价。无法再学习任何新事物。</Cinder_EquivalentDispersal_MentalAnchoring.description>
+  <Cinder_EquivalentDispersal_MentalAnchoring.description>此人的脑结构被伟力改动，从此此人不再能够学习任何新事物\n\n实际效果：\n- 学习能力 ×0%</Cinder_EquivalentDispersal_MentalAnchoring.description>
   <Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.label>思维锚固</Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.label>
   <Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}不再能够学习任何新事物</Cinder_EquivalentDispersal_MentalAnchoring.degreeDatas.mental_anchoring.description>
   <Cinder_EquivalentDispersal_RealityLock.label>现实固锁</Cinder_EquivalentDispersal_RealityLock.label>
-  <Cinder_EquivalentDispersal_RealityLock.description>一种永久特性代价。意识永远无法超过99%。</Cinder_EquivalentDispersal_RealityLock.description>
+  <Cinder_EquivalentDispersal_RealityLock.description>此人的脑结构被伟力改动，从此此人的意识永远无法活跃\n\n实际效果：\n- 意识最大 99%</Cinder_EquivalentDispersal_RealityLock.description>
   <Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.label>现实固锁</Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.label>
   <Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}的意识永远无法活跃</Cinder_EquivalentDispersal_RealityLock.degreeDatas.reality_lock.description>
   <Cinder_EquivalentDispersal_JoyDeprivation.label>乐趣剥夺</Cinder_EquivalentDispersal_JoyDeprivation.label>
-  <Cinder_EquivalentDispersal_JoyDeprivation.description>一种永久特性代价。成瘾品不再提供正向心情；成瘾品带来的hediff持续时间减半，永久效果改为持续2天。</Cinder_EquivalentDispersal_JoyDeprivation.description>
+  <Cinder_EquivalentDispersal_JoyDeprivation.description>此人的脑结构被伟力改动，从此此人无法从任何成瘾品获得乐趣，并且这些成瘾品的效果也会大打折扣。\n由于药物成瘾带来的神经回路错乱，修复时神经无法复原\n\n实际效果：\n- 成瘾品不再提供正向心情\n- 成瘾品带来的hediff持续时间减半\n- 永久成瘾品效果改为持续2天</Cinder_EquivalentDispersal_JoyDeprivation.description>
   <Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.label>乐趣剥夺</Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.label>
   <Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}无法从任何成瘾品获得乐趣，并且这些成瘾品的效果也会大打折扣。\n由于药物成瘾带来的神经回路错乱，修复时神经无法复原</Cinder_EquivalentDispersal_JoyDeprivation.degreeDatas.joy_deprivation.description>
   <Cinder_EquivalentDispersal_Weary.label>疲惫者</Cinder_EquivalentDispersal_Weary.label>
-  <Cinder_EquivalentDispersal_Weary.description>一种永久特性代价。休息值下降速度提高20%。获得时清除已有的成瘾品相关hediff；再次使用成瘾品会永久获得“疲惫者 -5”心情想法。成瘾品带来的hediff持续时间改为四分之一，永久效果改为1天，且无法再对任何东西成瘾。成瘾品的效果将会被极大削弱。</Cinder_EquivalentDispersal_Weary.description>
+  <Cinder_EquivalentDispersal_Weary.description>此人的脑结构被伟力改动，从此此人变得十分疲惫，并且变得讨厌成瘾品；此人无法再对任何东西成瘾；成瘾品的效果将会被极大削弱\n由于药物成瘾带来的神经回路错乱，修复时神经无法复原\n\n实际效果：\n- 休息值下降速度 ×120%\n- 获得时清除已有的成瘾品相关hediff\n- 再次使用成瘾品获得一次永久“疲惫者 -5”心情想法，不叠加\n- 成瘾品带来的hediff持续时间改为四分之一\n- 永久成瘾品效果改为持续1天\n- 永远无法再对任何东西成瘾</Cinder_EquivalentDispersal_Weary.description>
   <Cinder_EquivalentDispersal_Weary.degreeDatas.weary.label>疲惫者</Cinder_EquivalentDispersal_Weary.degreeDatas.weary.label>
   <Cinder_EquivalentDispersal_Weary.degreeDatas.weary.description>{PAWN_nameDef}的脑结构被伟力改动，从此{PAWN_pronoun}变得十分疲惫，并且变得讨厌成瘾品；{PAWN_pronoun}无法再对任何东西成瘾；成瘾品的效果将会被极大削弱\n由于药物成瘾带来的神经回路错乱，修复时神经无法复原</Cinder_EquivalentDispersal_Weary.degreeDatas.weary.description>
   <Cinder_EquivalentDispersal_CubeEradication.label>根除魔方</Cinder_EquivalentDispersal_CubeEradication.label>
-  <Cinder_EquivalentDispersal_CubeEradication.description>一种永久特性代价。金色魔方相关状态无法再影响该角色，但心情永久-3。</Cinder_EquivalentDispersal_CubeEradication.description>
+  <Cinder_EquivalentDispersal_CubeEradication.description>此人被伟力根除了金色魔方带来的影响，从此此人不会对这种东西感兴趣，但此人也永久失去了自己的乐趣所在\n\n实际效果：\n- 无法再被添加任何金色魔方相关hediff\n- 永久获得“根除魔方 -3”心情想法</Cinder_EquivalentDispersal_CubeEradication.description>
   <Cinder_EquivalentDispersal_CubeEradication.degreeDatas.cube_eradication.label>根除魔方</Cinder_EquivalentDispersal_CubeEradication.degreeDatas.cube_eradication.label>
   <Cinder_EquivalentDispersal_CubeEradication.degreeDatas.cube_eradication.description>{PAWN_nameDef}被伟力根除了金色魔方带来的影响，从此{PAWN_pronoun}不会对这种东西感兴趣，但{PAWN_pronoun}也永久失去了自己的乐趣所在</Cinder_EquivalentDispersal_CubeEradication.degreeDatas.cube_eradication.description>
   <Cinder_EquivalentDispersal_NeurotransmitterReplacement.label>递质替换</Cinder_EquivalentDispersal_NeurotransmitterReplacement.label>
-  <Cinder_EquivalentDispersal_NeurotransmitterReplacement.description>一种永久特性代价。清除所有成瘾品带来的hediff，且成瘾品无法再对其生效。</Cinder_EquivalentDispersal_NeurotransmitterReplacement.description>
+  <Cinder_EquivalentDispersal_NeurotransmitterReplacement.description>此人的神经递质与身体结构已被伟力改动，从此此人无法从任何药品里得到增强\n由于药物成瘾带来的神经回路错乱，修复时神经无法复原\n\n实际效果：\n- 获得时清除所有成瘾品相关hediff\n- 永久阻止任何成瘾品带来的hediff\n- 无法再从任何药品里得到增强</Cinder_EquivalentDispersal_NeurotransmitterReplacement.description>
   <Cinder_EquivalentDispersal_NeurotransmitterReplacement.degreeDatas.neurotransmitter_replacement.label>递质替换</Cinder_EquivalentDispersal_NeurotransmitterReplacement.degreeDatas.neurotransmitter_replacement.label>
   <Cinder_EquivalentDispersal_NeurotransmitterReplacement.degreeDatas.neurotransmitter_replacement.description>{PAWN_nameDef}的神经递质与身体结构已被伟力改动，从此{PAWN_pronoun}无法从任何药品里得到增强\n由于药物成瘾带来的神经回路错乱，修复时神经无法复原</Cinder_EquivalentDispersal_NeurotransmitterReplacement.degreeDatas.neurotransmitter_replacement.description>
 </LanguageData>

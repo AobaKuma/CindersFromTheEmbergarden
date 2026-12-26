@@ -4,7 +4,7 @@
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/AbilityDef[defName="Cinder_LaunchHellfireMissile"]/verbProperties/range</xpath>
 		<value>
-           <range>62.9</range>
+           <range>83.9</range>
 		</value>
 	</Operation>
 	
@@ -12,7 +12,7 @@
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/AbilityDef[defName="Cinder_LaunchHellfireMissileB"]/verbProperties/range</xpath>
 		<value>
-           <range>62.9</range>
+           <range>83.9</range>
 		</value>
 	</Operation>
 </Patch>

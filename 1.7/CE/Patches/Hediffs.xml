@@ -48,6 +48,7 @@
 				<totalBleedFactor>0.9</totalBleedFactor>
 				<statFactors>
 					<Suppressability>0.25</Suppressability>
+					<IncomingDamageFactor>0.8</IncomingDamageFactor>
 			</statFactors>
 			</li>
 		  </stages>

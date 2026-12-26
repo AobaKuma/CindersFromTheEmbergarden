@@ -40,4 +40,8 @@
   <!-- EN: Stopping power offset -->
   <StatsReport_AdditionalStoppingPower>抑止能力偏移</StatsReport_AdditionalStoppingPower>
   <Cinder_ActiveDefenseSystem_ThresholdInfo>达到或高于{0}的伤害会被拦截</Cinder_ActiveDefenseSystem_ThresholdInfo>
+  <!-- EN: The reshaping of the nervous system will suffer severe errors due to addiction. -->
+  <Cinder_ResurrectComaExtra>对于神经系统的重塑会因为成瘾导致严重错误</Cinder_ResurrectComaExtra>
+  <!-- EN: The reshaping of the nervous system will suffer severe errors due to addiction, brain neurological diseases, and other factors. -->
+  <Cinder_ResurrectComaExtraNerf>对于神经系统的重塑会因为成瘾，大脑神经疾病等导致严重错误</Cinder_ResurrectComaExtraNerf>
 </LanguageData>

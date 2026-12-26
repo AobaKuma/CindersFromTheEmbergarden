@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Cinder_HellfireATGM_Launch"]/verbProperties/range</xpath>
+		<value>
+			<range>64.9</range>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_HellfireATGM"]/verbs/li[verbClass="Embergarden.Verb_HellfireATGM"]/range</xpath>
+		<value>
+			<range>64.9</range>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cinder_Gun_HellfireATGM"]/verbs/li[1]/range</xpath>
+		<value>
+			<range>83.9</range>
+		</value>
+	</Operation>
+</Patch>

@@ -174,15 +174,15 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="Cinder_Mech_WarAttacker"]/statBases</xpath>
 		<value>
-			<ArmorRating_Blunt>485</ArmorRating_Blunt>
+			<ArmorRating_Blunt>727.5</ArmorRating_Blunt>
 		</value>
 	</Operation>
 
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="Cinder_Mech_WarAttacker"]/statBases</xpath>
 		<value>
-			<ArmorRating_Sharp>45</ArmorRating_Sharp>
-			<ArmorRating_Heat>2.00</ArmorRating_Heat>
+			<ArmorRating_Sharp>67.5</ArmorRating_Sharp>
+			<ArmorRating_Heat>2.0</ArmorRating_Heat>
 		</value>
 	</Operation>
 

@@ -188,7 +188,15 @@
 		<label>crystallization coma</label>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.9, 1.0, 0.35)</defaultLabelColor>
-		<description>The amorphous polymer completely crystallized this person's body, This person is now almost identical to a cluster of high hardness polymer rather than a biological entity，making them indestructible.</description>
+		<description>The amorphous polymer completely crystallized this person's body, This person is now almost identical to a cluster of high hardness polymer rather than a biological entity，making them indestructible.\n{Cinder_ResurrectComaExtra}</description>
+		<descriptionHyperlinks>
+			<TraitDef>Cinder_EquivalentDispersal_EmotionalImbalance</TraitDef>
+			<TraitDef>Cinder_EquivalentDispersal_MentalAnchoring</TraitDef>
+			<TraitDef>Cinder_EquivalentDispersal_RealityLock</TraitDef>
+			<TraitDef>Cinder_EquivalentDispersal_JoyDeprivation</TraitDef>
+			<TraitDef>Cinder_EquivalentDispersal_Weary</TraitDef>
+			<TraitDef>Cinder_EquivalentDispersal_NeurotransmitterReplacement</TraitDef>
+		</descriptionHyperlinks>
 		<alwaysAllowMothballCached>true</alwaysAllowMothballCached>
 		<maxSeverity>4</maxSeverity>
 		<initialSeverity>4</initialSeverity>

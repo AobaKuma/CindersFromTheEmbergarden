@@ -18,7 +18,7 @@
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[@Name="Cinder_BaseTurretWalker"]/statBases/ArmorRating_Heat</xpath>
 		<value>
-			<ArmorRating_Heat>0.5</ArmorRating_Heat>
+			<ArmorRating_Heat>2.0</ArmorRating_Heat>
 		</value>
 	</Operation>
 

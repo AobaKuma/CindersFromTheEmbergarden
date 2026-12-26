@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Ascension Megacorp</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="Cinder_Mech_StiltCrossbow" or defName="Cinder_Mech_Krepost" or defName="Cinder_Mech_Tombstone"]/damageMultipliers</xpath>
+					<value>
+						<li>
+							<damageDef>UASC_Radiotoxicity</damageDef>
+							<multiplier>0</multiplier>
+						</li>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

@@ -273,7 +273,7 @@
 		<statBases>
 			<Mass>140</Mass>
 			<Bulk>58</Bulk>
-			<RangedWeapon_Cooldown>0.72</RangedWeapon_Cooldown>
+			<RangedWeapon_Cooldown>0.54</RangedWeapon_Cooldown>
 			<SightsEfficiency>2.596</SightsEfficiency>
 			<ShotSpread>0.01</ShotSpread>
 			<SwayFactor>1.72</SwayFactor>
@@ -283,7 +283,7 @@
 			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 			<hasStandardCommand>true</hasStandardCommand>
 			<defaultProjectile>Bullet_57x348mmSR_Sabot</defaultProjectile>
-			<warmupTime>1.65</warmupTime>
+			<warmupTime>1.2375</warmupTime>
 			<range>65</range>
 			<burstShotCount>1</burstShotCount>
 			<soundCast>Cinder_Shot_2A72A</soundCast>
