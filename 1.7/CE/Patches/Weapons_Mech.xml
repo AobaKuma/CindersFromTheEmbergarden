@@ -16,7 +16,7 @@
 			<hasStandardCommand>true</hasStandardCommand>
 			<defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
 			<warmupTime>2.3</warmupTime>
-			<range>78</range>
+			<range>72.9</range>
 			<ticksBetweenBurstShots>7</ticksBetweenBurstShots>
 			<burstShotCount>3</burstShotCount>
 			<soundCast>HeavyMG</soundCast>
@@ -51,7 +51,7 @@
 			<hasStandardCommand>true</hasStandardCommand>
 			<defaultProjectile>Bullet_RPG7Grenade_HEAT</defaultProjectile>
 			<warmupTime>3.5</warmupTime>
-			<range>40</range>
+			<range>64.9</range>
 			<burstShotCount>2</burstShotCount>
 			<ticksBetweenBurstShots>50</ticksBetweenBurstShots>
 			<soundCast>InfernoCannon_Fire</soundCast>

@@ -19,5 +19,7 @@
   <Cinder_ActiveDefenseSystem_ThresholdInfo>Damage of {0} or more will be intercepted.</Cinder_ActiveDefenseSystem_ThresholdInfo>
   <Cinder_ResurrectComaExtra>The reshaping of the nervous system will suffer severe errors due to addiction.</Cinder_ResurrectComaExtra>
   <Cinder_ResurrectComaExtraNerf>The reshaping of the nervous system will suffer severe errors due to addiction, brain neurological diseases, and other factors.</Cinder_ResurrectComaExtraNerf>
+  <Cinder_TraitGainedByCrystallizationComa>{PAWN} gained the {TRAIT} trait from Crystallization Coma.</Cinder_TraitGainedByCrystallizationComa>
+  <Cinder_TraitGainedByEquivalentDispersal>{PAWN} gained the {TRAIT} trait from Equivalent Dispersal.</Cinder_TraitGainedByEquivalentDispersal>
 </LanguageData>
 

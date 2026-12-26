@@ -44,6 +44,12 @@ namespace Embergarden
 
         public static TraitDef Cinder_EquivalentDispersal_NeurotransmitterReplacement;
 
+        public static TraitDef Cinder_DeathStillness;
+
+        public static TraitDef Cinder_Rage;
+
+        public static TraitDef Cinder_HollowShell;
+
         public static ThoughtDef Cinder_EquivalentDispersal_CubeEradicationThought;
 
         public static ThoughtDef Cinder_EquivalentDispersal_WearyDrugThought;

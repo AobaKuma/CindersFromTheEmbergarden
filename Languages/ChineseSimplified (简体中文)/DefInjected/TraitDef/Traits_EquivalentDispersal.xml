@@ -28,4 +28,22 @@
   <Cinder_EquivalentDispersal_NeurotransmitterReplacement.description>此人的神经递质与身体结构已被伟力改动，从此此人无法从任何药品里得到增强\n由于药物成瘾带来的神经回路错乱，修复时神经无法复原\n\n实际效果：\n- 获得时清除所有成瘾品相关hediff\n- 永久阻止任何成瘾品带来的hediff\n- 无法再从任何药品里得到增强</Cinder_EquivalentDispersal_NeurotransmitterReplacement.description>
   <Cinder_EquivalentDispersal_NeurotransmitterReplacement.degreeDatas.neurotransmitter_replacement.label>递质替换</Cinder_EquivalentDispersal_NeurotransmitterReplacement.degreeDatas.neurotransmitter_replacement.label>
   <Cinder_EquivalentDispersal_NeurotransmitterReplacement.degreeDatas.neurotransmitter_replacement.description>{PAWN_nameDef}的神经递质与身体结构已被伟力改动，从此{PAWN_pronoun}无法从任何药品里得到增强\n由于药物成瘾带来的神经回路错乱，修复时神经无法复原</Cinder_EquivalentDispersal_NeurotransmitterReplacement.degreeDatas.neurotransmitter_replacement.description>
+  <Cinder_DeathStillness.label>死寂</Cinder_DeathStillness.label>
+  <Cinder_DeathStillness.description>此人的躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 语言能力 ×50%</Cinder_DeathStillness.description>
+  <Cinder_DeathStillness.degreeDatas.0.label>死寂</Cinder_DeathStillness.degreeDatas.0.label>
+  <Cinder_DeathStillness.degreeDatas.0.description>{PAWN_nameDef}从漫长的痛苦与迷惘中重回现实，{PAWN_possessive}躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，{PAWN_pronoun}不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 语言能力 ×50%</Cinder_DeathStillness.degreeDatas.0.description>
+  <Cinder_DeathStillness.degreeDatas.death_stillness.label>死寂</Cinder_DeathStillness.degreeDatas.death_stillness.label>
+  <Cinder_DeathStillness.degreeDatas.death_stillness.description>{PAWN_nameDef}从漫长的痛苦与迷惘中重回现实，{PAWN_possessive}躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，{PAWN_pronoun}不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 语言能力 ×50%</Cinder_DeathStillness.degreeDatas.death_stillness.description>
+  <Cinder_Rage.label>暴怒</Cinder_Rage.label>
+  <Cinder_Rage.description>此人的躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 打架几率系数 ×200%\n- 暴力崩溃系数 ×200%\n- 操作能力 ×80%</Cinder_Rage.description>
+  <Cinder_Rage.degreeDatas.0.label>暴怒</Cinder_Rage.degreeDatas.0.label>
+  <Cinder_Rage.degreeDatas.0.description>{PAWN_nameDef}从庞大难以想象的愤怒中重回现实，{PAWN_possessive}躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，{PAWN_pronoun}不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 打架几率系数 ×200%\n- 暴力崩溃系数 ×200%\n- 操作能力 ×80%</Cinder_Rage.degreeDatas.0.description>
+  <Cinder_Rage.degreeDatas.rage.label>暴怒</Cinder_Rage.degreeDatas.rage.label>
+  <Cinder_Rage.degreeDatas.rage.description>{PAWN_nameDef}从庞大难以想象的愤怒中重回现实，{PAWN_possessive}躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，{PAWN_pronoun}不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 打架几率系数 ×200%\n- 暴力崩溃系数 ×200%\n- 操作能力 ×80%</Cinder_Rage.degreeDatas.rage.description>
+  <Cinder_HollowShell.label>空壳</Cinder_HollowShell.label>
+  <Cinder_HollowShell.description>此人的躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 永远无法对他人产生看法\n- 不会打架</Cinder_HollowShell.description>
+  <Cinder_HollowShell.degreeDatas.0.label>空壳</Cinder_HollowShell.degreeDatas.0.label>
+  <Cinder_HollowShell.degreeDatas.0.description>{PAWN_nameDef}从无尽的孤独中重回现实，{PAWN_possessive}躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，{PAWN_pronoun}不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 永远无法对他人产生看法\n- 不会打架</Cinder_HollowShell.degreeDatas.0.description>
+  <Cinder_HollowShell.degreeDatas.hollow_shell.label>空壳</Cinder_HollowShell.degreeDatas.hollow_shell.label>
+  <Cinder_HollowShell.degreeDatas.hollow_shell.description>{PAWN_nameDef}从无尽的孤独中重回现实，{PAWN_possessive}躯体在噩梦般的改造中被扭曲，现在已被伟力重塑，{PAWN_pronoun}不再能被变成黑暗超凡变种。\n\n- 无法被执行食尸鬼手术\n- 无法变为黑暗超凡变种\n- 无法从事简单工作与研究工作\n- 永远无法对他人产生看法\n- 不会打架</Cinder_HollowShell.degreeDatas.hollow_shell.description>
 </LanguageData>

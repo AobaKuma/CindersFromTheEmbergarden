@@ -9,8 +9,11 @@ namespace Embergarden
     {
         public float TotalSeverity;
         public bool ClearedBrainCondition;
-        public bool ClearedAddiction;
+        public int ClearedAddictionCount;
         public bool ClearedGoldenCubeHediff;
+        public bool ClearedGhoul;
+
+        public bool ClearedAddiction => ClearedAddictionCount > 0;
     }
 
     internal static class EquivalentDispersalUtility
@@ -103,6 +106,8 @@ namespace Embergarden
                 return result;
             }
 
+            result.ClearedGhoul = EquivalentDispersalTraitUtility.ClearGhoul(pawn);
+
             var toRemove = new List<Hediff>();
             for (int i = 0; i < hediffSet.hediffs.Count; i++)
             {
@@ -121,7 +126,7 @@ namespace Embergarden
 
                 if (EquivalentDispersalTraitUtility.IsAddiction(hediff))
                 {
-                    result.ClearedAddiction = true;
+                    result.ClearedAddictionCount++;
                 }
 
                 if (IsGoldenCubeHediff(hediff.def))

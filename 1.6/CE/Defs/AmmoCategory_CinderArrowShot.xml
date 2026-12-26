@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<CombatExtended.AmmoCategoryDef>
+		<defName>Cinder_ArrowShot</defName>
+		<label>arrow shot</label>
+		<labelShort>arrow</labelShort>
+		<description>Filled with several arrow-shot pellets which spread in a tight pattern.</description>
+	</CombatExtended.AmmoCategoryDef>
+</Defs>

@@ -29,12 +29,12 @@
   <!-- EN: M81A “Oak” -->
   <Cinder_MechGun_M81A.label>橡樹</Cinder_MechGun_M81A.label>
   <!-- EN: A 152mm short-barreled gun-launcher mounted on the stilt crossbow. Fires heavy large-bore canister shells capable of devastating both infantry and armored targets in a single blast. -->
-  <Cinder_MechGun_M81A.description>安裝在高蹺弩上的 152mm 短管火炮。可發射重型大口徑霰彈，一次爆炸便能同時摧毀步兵與裝甲目標。</Cinder_MechGun_M81A.description>
+  <Cinder_MechGun_M81A.description>安裝在高蹺弩上的 152mm 短管火炮。可發射重型大口徑霰射箭彈，一次爆炸便能同時摧毀步兵與裝甲目標。</Cinder_MechGun_M81A.description>
   <!-- EN: M81A “Oak” 152mm short-barreled gun -->
   <Cinder_MechGun_M81A.verbs.Verb_Shoot.label>M81A “橡樹” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_Shoot.label>
   <Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>M81A “橡樹” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>
   <!-- EN: M81A 152mm canister blast -->
-  <CinderBullet_M81A.label>M81A 152mm 霰彈</CinderBullet_M81A.label>
+  <CinderBullet_M81A.label>M81A 152mm 霰射箭彈</CinderBullet_M81A.label>
 
   <!-- EN: 2A90A “Derivatsiya” -->
   <Cinder_MechGun_2A90A.label>偏流</Cinder_MechGun_2A90A.label>

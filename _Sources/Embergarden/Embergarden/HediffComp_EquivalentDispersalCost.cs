@@ -77,8 +77,10 @@ namespace Embergarden
             EquivalentDispersalTraitUtility.ApplyPermanentTraits(
                 Pawn,
                 cleared.ClearedBrainCondition,
-                cleared.ClearedAddiction,
-                cleared.ClearedGoldenCubeHediff);
+                cleared.ClearedAddictionCount,
+                cleared.ClearedGoldenCubeHediff,
+                cleared.ClearedGhoul,
+                TraitGainSource.EquivalentDispersal);
         }
 
         private void UpdateMoodThought()

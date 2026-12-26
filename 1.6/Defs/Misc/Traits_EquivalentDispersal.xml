@@ -110,4 +110,65 @@
       </li>
     </degreeDatas>
   </TraitDef>
+  <TraitDef>
+    <defName>Cinder_DeathStillness</defName>
+    <label>deathly stillness</label>
+    <description>{PAWN_nameDef} has returned to reality from a long torment and haze. {PAWN_possessive} body was twisted by nightmare-like alterations, but has now been reshaped by a great power. {PAWN_pronoun} can no longer be turned into a dark transcendent mutant.\n\n- Cannot undergo ghoul infusion surgery\n- Cannot become a dark transcendent mutant\n- Cannot do simple work or research\n- Talking ×50%</description>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <disabledWorkTags>ManualDumb, Intellectual</disabledWorkTags>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>deathly stillness</label>
+        <description>{PAWN_nameDef} has returned to reality from a long torment and haze. {PAWN_possessive} body was twisted by nightmare-like alterations, but has now been reshaped by a great power. {PAWN_pronoun} can no longer be turned into a dark transcendent mutant.\n\n- Cannot undergo ghoul infusion surgery\n- Cannot become a dark transcendent mutant\n- Cannot do simple work or research\n- Talking ×50%</description>
+        <statFactors>
+          <WorkSpeedGlobal>0.5</WorkSpeedGlobal>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+          <PsychicSensitivity>0.3</PsychicSensitivity>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>Cinder_Rage</defName>
+    <label>rage</label>
+    <description>{PAWN_nameDef} has returned to reality from an immense and unimaginable rage. {PAWN_possessive} body was twisted by nightmare-like alterations, but has now been reshaped by a great power. {PAWN_pronoun} can no longer be turned into a dark transcendent mutant.\n\n- Cannot undergo ghoul infusion surgery\n- Cannot become a dark transcendent mutant\n- Cannot do simple work or research\n- Social fight chance ×200%\n- Violent mental break chance ×200%\n- Manipulation ×80%</description>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <disabledWorkTags>ManualDumb, Intellectual</disabledWorkTags>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>rage</label>
+        <description>{PAWN_nameDef} has returned to reality from an immense and unimaginable rage. {PAWN_possessive} body was twisted by nightmare-like alterations, but has now been reshaped by a great power. {PAWN_pronoun} can no longer be turned into a dark transcendent mutant.\n\n- Cannot undergo ghoul infusion surgery\n- Cannot become a dark transcendent mutant\n- Cannot do simple work or research\n- Social fight chance ×200%\n- Violent mental break chance ×200%\n- Manipulation ×80%</description>
+        <socialFightChanceFactor>2</socialFightChanceFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+          <PsychicSensitivity>0.3</PsychicSensitivity>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>Cinder_HollowShell</defName>
+    <label>hollow shell</label>
+    <description>{PAWN_nameDef} has returned to reality from endless loneliness. {PAWN_possessive} body was twisted by nightmare-like alterations, but has now been reshaped by a great power. {PAWN_pronoun} can no longer be turned into a dark transcendent mutant.\n\n- Cannot undergo ghoul infusion surgery\n- Cannot become a dark transcendent mutant\n- Cannot do simple work or research\n- Can never form opinions about others\n- Never social-fights</description>
+    <commonality>0</commonality>
+    <canBeSuppressed>false</canBeSuppressed>
+    <disabledWorkTags>ManualDumb, Intellectual</disabledWorkTags>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>hollow shell</label>
+        <description>{PAWN_nameDef} has returned to reality from endless loneliness. {PAWN_possessive} body was twisted by nightmare-like alterations, but has now been reshaped by a great power. {PAWN_pronoun} can no longer be turned into a dark transcendent mutant.\n\n- Cannot undergo ghoul infusion surgery\n- Cannot become a dark transcendent mutant\n- Cannot do simple work or research\n- Can never form opinions about others\n- Never social-fights</description>
+        <socialFightChanceFactor>0</socialFightChanceFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+          <PsychicSensitivity>0.3</PsychicSensitivity>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
 </Defs>

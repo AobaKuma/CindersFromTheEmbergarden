@@ -43,8 +43,10 @@ namespace Embergarden
                 EquivalentDispersalTraitUtility.ApplyPermanentTraits(
                     pawn,
                     cleared.ClearedBrainCondition,
-                    cleared.ClearedAddiction,
-                    cleared.ClearedGoldenCubeHediff);
+                    cleared.ClearedAddictionCount,
+                    cleared.ClearedGoldenCubeHediff,
+                    cleared.ClearedGhoul,
+                    TraitGainSource.EquivalentDispersal);
             }
         }
     }

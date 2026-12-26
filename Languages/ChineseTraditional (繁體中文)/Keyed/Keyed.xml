@@ -43,4 +43,6 @@
   <Cinder_ResurrectComaExtra>對於神經系統的重塑會因為成癮導致嚴重錯誤</Cinder_ResurrectComaExtra>
   <!-- EN: The reshaping of the nervous system will suffer severe errors due to addiction, brain neurological diseases, and other factors. -->
   <Cinder_ResurrectComaExtraNerf>對於神經系統的重塑會因為成癮，大腦神經疾病等導致嚴重錯誤</Cinder_ResurrectComaExtraNerf>
+  <Cinder_TraitGainedByCrystallizationComa>{PAWN}因為晶化昏迷獲得了{TRAIT}特性</Cinder_TraitGainedByCrystallizationComa>
+  <Cinder_TraitGainedByEquivalentDispersal>{PAWN}因為等價驅散獲得了{TRAIT}特性</Cinder_TraitGainedByEquivalentDispersal>
 </LanguageData>

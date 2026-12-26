@@ -91,4 +91,20 @@
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>Cinder_HollowShellThought</defName>
+    <workerClass>ThoughtWorker_AlwaysActive</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <requiredTraits>
+      <li>Cinder_HollowShell</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>hollow shell</label>
+        <description>Everything feels empty and distant.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -114,7 +114,8 @@ namespace Embergarden
 
         void HediffPurge(Pawn pawn)
         {
-            bool clearedAddiction = false;
+            bool clearedGhoul = EquivalentDispersalTraitUtility.ClearGhoul(pawn);
+            int clearedAddictionCount = 0;
             bool clearedBrainCondition = false;
             for (int i = pawn.health.hediffSet.hediffs.Count; i > 0; i--)
             {
@@ -123,7 +124,7 @@ namespace Embergarden
                 {
                     if (EquivalentDispersalTraitUtility.IsAddiction(hediff))
                     {
-                        clearedAddiction = true;
+                        clearedAddictionCount++;
                     }
                     if (EquivalentDispersalUtility.IsCleansable(hediff) &&
                         EquivalentDispersalTraitUtility.IsBrainCondition(hediff))
@@ -134,16 +135,30 @@ namespace Embergarden
                 }
             }
 
-            if (clearedAddiction)
+            if (clearedGhoul)
             {
-                EquivalentDispersalTraitUtility.ApplyAddictionCostTrait(pawn);
+                EquivalentDispersalTraitUtility.ApplyGhoulCostTrait(
+                    pawn,
+                    TraitGainSource.CrystallizationComa);
+                return;
             }
 
-            if (clearedBrainCondition &&
-                CinderMod.settings != null &&
-                CinderMod.Nerf)
+            if (clearedAddictionCount > 0)
             {
-                EquivalentDispersalTraitUtility.ApplyBrainConditionCostTrait(pawn);
+                EquivalentDispersalTraitUtility.ApplyDependencyCostTraits(
+                    pawn,
+                    clearedAddictionCount,
+                    TraitGainSource.CrystallizationComa);
+            }
+
+            if ((clearedBrainCondition &&
+                 CinderMod.settings != null &&
+                 CinderMod.Nerf) ||
+                clearedGhoul)
+            {
+                EquivalentDispersalTraitUtility.ApplyBrainConditionCostTrait(
+                    pawn,
+                    TraitGainSource.CrystallizationComa);
             }
         }
 

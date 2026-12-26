@@ -48,7 +48,7 @@
 			<texPath>Things/Ammo/Cannon/Tank/Canister</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
-		<ammoClass>BuckShot</ammoClass>
+		<ammoClass>Cinder_ArrowShot</ammoClass>
 		<cookOffProjectile>Bullet_Cinder152mmM81A_Canister</cookOffProjectile>
 	</ThingDef>
 
@@ -152,10 +152,10 @@
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
 			<damageDef>Bullet</damageDef>
 			<speed>120</speed>
-			<damageAmountBase>80</damageAmountBase>
-			<pelletCount>34</pelletCount>
-			<armorPenetrationSharp>7</armorPenetrationSharp>
-			<armorPenetrationBlunt>28</armorPenetrationBlunt>
+			<damageAmountBase>60</damageAmountBase>
+			<pelletCount>45</pelletCount>
+			<armorPenetrationSharp>21</armorPenetrationSharp>
+			<armorPenetrationBlunt>250</armorPenetrationBlunt>
 			<spreadMult>60</spreadMult>
 			<dropsCasings>false</dropsCasings>
 			<trajectoryWorker>CombatExtended.LerpedTrajectoryWorker_ExactPosDrawing</trajectoryWorker>
@@ -277,11 +277,20 @@
 				</filter>
 				<count>4</count>
 			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_AmorphousPolymer</li>
+					</thingDefs>
+				</filter>
+				<count>90</count>
+			</li>
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>Steel</li>
 				<li>FSX</li>
+				<li>Cinder_AmorphousPolymer</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
