@@ -102,8 +102,8 @@
 		</value>
 	</Operation>
 
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="Cinder_Mech_ErodedEXO"]/statBases/MoveSpeed</xpath>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cinder_Mech_ErodedEXO"]/statBases</xpath>
 		<value>
 			<MoveSpeed>4.6</MoveSpeed>
 		</value>
