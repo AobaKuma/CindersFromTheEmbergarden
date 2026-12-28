@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <LetterDef>
+    <defName>Cinder_CradleDeclaration</defName>
+    <letterClass>Embergarden.ChoiceLetter_CinderDeclaration</letterClass>
+    <color>(204,196,135)</color>
+    <flashColor>(210,198,106)</flashColor>
+    <flashInterval>40</flashInterval>
+    <arriveSound>LetterArrive_BadUrgentSmall</arriveSound>
+  </LetterDef>
+</Defs>

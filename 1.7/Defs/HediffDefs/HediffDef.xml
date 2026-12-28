@@ -344,12 +344,11 @@
 			<li>
 				<minSeverity>0</minSeverity>
 				<statFactors>
-					<IncomingDamageFactor>0.45</IncomingDamageFactor>
+					<IncomingDamageFactor>0.5</IncomingDamageFactor>
 					<StaggerDurationFactor>0</StaggerDurationFactor>
 					<MeleeCooldownFactor>0.5</MeleeCooldownFactor>
 				</statFactors>
 				<statOffsets>
-					<ArmorRating_Sharp>0.2</ArmorRating_Sharp>
 					<ArmorRating_Blunt>0.2</ArmorRating_Blunt>
 					<ArmorRating_Heat>1</ArmorRating_Heat>
 					<MoveSpeed>-0.5</MoveSpeed>

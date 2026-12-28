@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Cinder_Resolution</defName>
+    <label>Resolution</label>
+    <description>A database for storing technical data and resolutions. It appears to be a massive, extremely durable carrier designed for interstellar communications, with complex encryption and verification algorithms. Such steles are used by Cradle for interplanetary data transmission. This stele has been retrofitted with a complete decryption system. The first line contains newly added resolution information and looks like a temporary draft.</description>
+    <graphicData>
+      <texPath>Things/Building/Resolution</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(1.8, 4.5, 1.8)</volume>
+        <offset>(0, 0, 0)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Things/Building/Resolution</uiIconPath>
+    <altitudeLayer>ItemImportant</altitudeLayer>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>Cinder_ResolutionMinified</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <Mass>200</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <alwaysUninstallable>true</alwaysUninstallable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <ResearchSpeedFactor>0.1</ResearchSpeedFactor>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+      </li>
+      <li Class="Embergarden.CompProperties_CinderResolution" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MinifiedThing">
+    <defName>Cinder_ResolutionMinified</defName>
+    <label>Resolution</label>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>Cinder_ResolutionSkyfaller</defName>
+    <label>Resolution (falling)</label>
+    <graphicData>
+      <texPath>Things/Building/Resolution_Skyfaller</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawSize>(16,16)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <size>(2,2)</size>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+      <angleCurve>
+        <points>
+          <li>(0,-45)</li>
+          <li>(1,-45)</li>
+        </points>
+      </angleCurve>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(8,8)</shadowSize>
+      <ticksToImpactRange>240~300</ticksToImpactRange>
+      <anticipationSound>DropPod_Fall</anticipationSound>
+      <anticipationSoundTicks>300</anticipationSoundTicks>
+      <impactSound>DropPod_Impact</impactSound>
+      <motesPerCell>0</motesPerCell>
+      <explosionRadius>4</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+    </skyfaller>
+  </ThingDef>
+
+  <JobDef>
+    <defName>Cinder_InvestigateResolution</defName>
+    <driverClass>Embergarden.JobDriver_InvestigateResolution</driverClass>
+    <reportString>investigating the Resolution.</reportString>
+  </JobDef>
+</Defs>

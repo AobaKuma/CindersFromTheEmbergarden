@@ -573,6 +573,7 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>CinderBullet_M81A</defaultProjectile>
 				<warmupTime>3</warmupTime>
+				<minRange>5</minRange>
 				<range>39.9</range>
 				<burstShotCount>1</burstShotCount>
 				<soundCast>Cinder_Shot_M81A</soundCast>
@@ -586,6 +587,12 @@
 	<ThingDef ParentName="BaseBullet">
 		<defName>CinderBullet_M81A</defName>
 		<label>M81A 152mm canister blast</label>
+    <thingClass>Embergarden.Projectile_CinderPenetratingBullet</thingClass>
+    <modExtensions>
+      <li Class="Embergarden.CinderPenetrationExtension">
+        <cells>4</cells>
+      </li>
+    </modExtensions>
 		<graphicData>
 			<texPath>Things/Projectile/Bullet_Shotgun</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -644,6 +651,7 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>CinderBullet_2A90A</defaultProjectile>
 				<warmupTime>3</warmupTime>
+				<minRange>4.5</minRange>
 				<range>39.9</range>
 				<burstShotCount>1</burstShotCount>
 				<soundCast>Cinder_Shot_2A90A</soundCast>
@@ -660,6 +668,12 @@
 	<ThingDef ParentName="BaseBullet">
 		<defName>CinderBullet_2A90A</defName>
 		<label>2A90A 57mm APFSDS</label>
+    <thingClass>Embergarden.Projectile_CinderPenetratingBullet</thingClass>
+    <modExtensions>
+      <li Class="Embergarden.CinderPenetrationExtension">
+        <cells>3</cells>
+      </li>
+    </modExtensions>
 		<graphicData>
 			<texPath>Things/Weapons/57APFSDS</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

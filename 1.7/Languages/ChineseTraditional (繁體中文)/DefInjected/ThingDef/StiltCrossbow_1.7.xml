@@ -4,7 +4,7 @@
   <!-- EN: Stilt crossbow -->
   <Cinder_Mech_StiltCrossbow.label>高蹺弩</Cinder_Mech_StiltCrossbow.label>
   <!-- EN: A towering ultra-heavy walker built on long stilt-like legs, mounting a twin 2A42A autocannon and a 40mm shotgun pod. It supports friendly forces with rocket barrages, demolition bombing and crushing jumps, dominating the battlefield from a distance. -->
-  <Cinder_Mech_StiltCrossbow.description>一種建立在修長高蹺狀步足上的重裝甲超重型步行機甲，裝備雙聯 2A42A 自動機炮與 40mm 霰彈武器艙與220mm多管火箭發射器。它能以火箭雨、破拆炸彈和碾壓跳躍支援友軍，從遠距離主宰戰場，這種機兵被用做主戰坦克。\n\n它的設計可以追溯到歐羅巴衝突之前，是歐亞共同體協定研發的無定形聚合物肌肉驅動系統的一次應用，它放棄攜帶長身管主炮，重量被用在裝甲系統上，在巷戰中極度危險。</Cinder_Mech_StiltCrossbow.description>
+  <Cinder_Mech_StiltCrossbow.description>一種建立在修長高蹺狀步足上的重裝甲超重型步行機甲，主武器裝備雙聯2A42自動機炮，2A90自動機炮或是M81短管火炮，固定武裝為40mm霰彈武器艙與220mm多管火箭發射器。它能以火箭雨、破拆炸彈和碾壓跳躍支援友軍，從遠距離主宰戰場，這種機兵被用做主戰坦克。\n\n它的設計可以追溯到歐羅巴衝突之前，是歐亞共同體協定研發的無定形聚合物肌肉驅動系統的一次應用，它採用大容量燃料電池/蓄電池，放棄攜帶長身管主炮，重量被用在裝甲系統上，在巷戰中極度危險。\n\n它的觸手腿可以自由變形，本意是用作在複雜地形進行攀爬，越牆等操作，但是人們發現可以指揮它用觸手做一些工作，只不過這可讓機械師有的忙了。</Cinder_Mech_StiltCrossbow.description>
   <!-- EN: crash -->
   <Cinder_Mech_StiltCrossbow.tools.crash.label>撞擊</Cinder_Mech_StiltCrossbow.tools.crash.label>
   <!-- EN: Left tentacle -->

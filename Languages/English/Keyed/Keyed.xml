@@ -12,6 +12,10 @@
   <!-- EN: Adjusts the damage of all weapons and abilities from this mod between 50% and 100%. The default is 80%.\nThis option does not affect Combat Extended (CE) environments. -->
   <Cinder_DamageScaleLabel>Weapon/ability damage</Cinder_DamageScaleLabel>
   <Cinder_DamageScaleDesc>Adjusts the damage of all weapons and abilities from this mod between 50% and 100%. The default is 80%.\nThis option does not affect Combat Extended (CE) environments.</Cinder_DamageScaleDesc>
+
+  <Cinder_DevTestLabel>Developer test</Cinder_DevTestLabel>
+  <Cinder_DevTestButton>Open faction naming (reset "Cradle" declaration)</Cinder_DevTestButton>
+  <Cinder_DevTestNeedsGame>This test button can only be used in-game.</Cinder_DevTestNeedsGame>
   
   <Cinder_NeedResurrectOrRegen>People with amorphous regeneration ability are required to use it</Cinder_NeedResurrectOrRegen>
   <Cinder_AllAbilityGained>Already acquired all abilities</Cinder_AllAbilityGained>

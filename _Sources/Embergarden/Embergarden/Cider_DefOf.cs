@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Embergarden
@@ -21,6 +22,18 @@ namespace Embergarden
         public static AbilityDef Cinder_SealingMode;
 
         public static JobDef Cinder_SealMechanoid;
+
+        public static LetterDef Cinder_CradleDeclaration;
+
+        public static ThingDef Cinder_Resolution;
+
+        public static ThingDef Cinder_ResolutionSkyfaller;
+
+        public static ThingDef Cinder_ResolutionMinified;
+
+        public static JobDef Cinder_InvestigateResolution;
+
+        public static WorldObjectDef Cinder_AbandonedDistressSettlement;
 
         public static HediffDef Cinder_EquivalentDispersal_Deposed;
 

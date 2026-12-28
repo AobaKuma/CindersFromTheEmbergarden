@@ -66,6 +66,7 @@
       <baseBodySize>4</baseBodySize>
       <baseHealthScale>5.45</baseHealthScale>
       <mechWeightClass>UltraHeavy</mechWeightClass>
+      <maxMechEnergy>200</maxMechEnergy>
       <detritusLeavings>
         <li>
           <def>Cinder_ChunkSlag</def>
@@ -377,6 +378,7 @@
       <baseBodySize>4</baseBodySize>
       <baseHealthScale>5</baseHealthScale>
 	   <mechWeightClass>UltraHeavy</mechWeightClass>
+      <maxMechEnergy>200</maxMechEnergy>
       <detritusLeavings>
         <li>
           <def>Cinder_ChunkSlag</def>

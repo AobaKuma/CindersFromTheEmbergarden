@@ -5,7 +5,7 @@
     <defName>Cinder_Mech_StiltCrossbow</defName>
 	<thingClass>Pawn</thingClass>
     <label>Stilt crossbow</label>
-    <description>A towering ultra-heavy walker built on long stilt-like legs, mounting a twin 2A42A autocannon and a 40mm shotgun pod. It supports friendly forces with rocket barrages, demolition bombing and crushing jumps, dominating the battlefield from a distance.\n\nIts design can be traced back to before the Europa conflict, as an application of the amorphous polymer muscle drive system developed by the Eurasian Community Agreement. It abandoned carrying a long barreled main gun and its weight was used in armored systems, making it extremely dangerous in urban warfare.</description>
+    <description>A towering ultra-heavy walker built on long stilt-like legs. Its primary armament is a twin 2A42 autocannon, a 2A90 autocannon, or an M81 short-barreled gun, with a fixed armament of a 40mm shotgun pod and a 220mm multiple rocket launcher. It supports friendly forces with rocket barrages, demolition bombs, and crushing jumps, dominating the battlefield from a distance; these machines are used as main battle tanks.\n\nIts design can be traced back to before the Europa conflict, as an application of the amorphous polymer muscle drive system developed by the Eurasian Community Agreement. It uses a high-capacity fuel cell/battery and gives up carrying a long-barreled main gun, using the weight for its armor system instead, making it extremely dangerous in urban warfare.\n\nIts tentacle legs can freely reshape themselves; they were originally intended for climbing and wall-vaulting in difficult terrain, but people discovered they could direct it to use its tentacles to do some work, though this can keep its mechanitor quite busy.</description>
     <statBases>
       <MoveSpeed>4.3</MoveSpeed>
       <ArmorRating_Sharp>1.6</ArmorRating_Sharp>
@@ -65,11 +65,16 @@
     </damageMultipliers>
     <race>
       <mechFixedSkillLevel>12</mechFixedSkillLevel>
+      <mechEnabledWorkTypes>
+        <li>Hauling</li>
+        <li>Growing</li>
+      </mechEnabledWorkTypes>
 	  <thinkTreeMain>Mechanoid</thinkTreeMain>
       <body>Cinder_StiltCrossbow</body>
       <baseBodySize>6</baseBodySize>
       <baseHealthScale>6</baseHealthScale>
       <mechWeightClass>UltraHeavy</mechWeightClass>
+      <maxMechEnergy>300</maxMechEnergy>
       <detritusLeavings>
         <li>
           <def>Cinder_ChunkSlag</def>

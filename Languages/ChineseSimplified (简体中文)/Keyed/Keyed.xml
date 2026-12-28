@@ -17,6 +17,10 @@
 
   <Cinder_DamageScaleLabel>武器与技能伤害</Cinder_DamageScaleLabel>
   <Cinder_DamageScaleDesc>调整本模组所有武器与技能的伤害倍率（50%～100%，默认80%）。\n此选项不影响 Combat Extended（CE）环境。</Cinder_DamageScaleDesc>
+
+  <Cinder_DevTestLabel>开发者测试</Cinder_DevTestLabel>
+  <Cinder_DevTestButton>打开派系命名（重置“摇篮”声明）</Cinder_DevTestButton>
+  <Cinder_DevTestNeedsGame>此测试按钮需要在游戏内使用。</Cinder_DevTestNeedsGame>
   
   <!-- EN: People with amorphous regeneration ability are required to use it -->
   <Cinder_NeedResurrectOrRegen>需要具有无定形再生能力的人使用</Cinder_NeedResurrectOrRegen>

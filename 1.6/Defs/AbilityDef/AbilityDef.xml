@@ -6,7 +6,8 @@
 		<label>Hellfire Missile</label>
 		<description>Launch Missile</description>
 		<iconPath>UI/Abilities/Hellfire</iconPath>
-		<cooldownTicksRange>300000</cooldownTicksRange>
+		<cooldownTicksRange>180000</cooldownTicksRange>
+		<cooldownPerCharge>true</cooldownPerCharge>
 		<charges>4</charges>
 		<aiCanUse>true</aiCanUse>
 		<verbProperties>
@@ -48,7 +49,8 @@
 		<label>Hellfire Missile</label>
 		<description>Launch Missile</description>
 		<iconPath>UI/Abilities/Hellfire</iconPath>
-		<cooldownTicksRange>300000</cooldownTicksRange>
+		<cooldownTicksRange>180000</cooldownTicksRange>
+		<cooldownPerCharge>true</cooldownPerCharge>
 		<charges>8</charges>
 		<aiCanUse>true</aiCanUse>
 		<verbProperties>
@@ -807,6 +809,11 @@
 				<impactRadius>3</impactRadius>
 			</li>
 		</modExtensions>
+		<comps>
+			<li Class="Embergarden.CompProperties_AbilityUseInterval">
+				<cooldownTicks>600</cooldownTicks>
+			</li>
+		</comps>
 	</AbilityDef>
 
 	

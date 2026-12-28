@@ -115,6 +115,7 @@
 				</li>
 			</lifeStageAges>
 			<mechWeightClass>Heavy</mechWeightClass>
+			<maxMechEnergy>150</maxMechEnergy>
 		</race>
 		<butcherProducts>
 			<Cinder_AmorphousPolymer>75</Cinder_AmorphousPolymer>
@@ -161,6 +162,9 @@
 			</li>
 		</tools>
 		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+			</mechEnabledWorkTypes>
 			<renderTree>Cinder_ErodedExo</renderTree>
 			<body>Cinder_ErodedEXO</body>
 			<baseHealthScale>4</baseHealthScale>
