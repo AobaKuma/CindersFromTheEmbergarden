@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 using Verse.AI;
 
@@ -103,6 +104,36 @@ namespace Embergarden.Storytelling
                 Log.ErrorOnce($"[CinderStory] 大型威胁筛选异常 {ex}", ErrorKey);
                 return true;
             }
+        }
+
+        // 兼容兜底：队列中的某个外部事件可能把目标设为世界地图，
+        // 但其 Worker 只接受 Map，会在 TryFire 中触发 World -> Map 强转崩溃。
+        // 只吞掉这一种精确异常，正常的地图事件和其他异常继续抛出。
+        private const int WorldTargetFinalizerErrorKey = 0x434509;
+
+        public static Exception Finalizer(Exception __exception, ref bool __result, FiringIncident fi)
+        {
+            if (__exception is InvalidCastException &&
+                fi?.parms?.target is World &&
+                fi.def != null &&
+                __exception.Message.IndexOf("RimWorld.Planet.World", StringComparison.Ordinal) >= 0 &&
+                __exception.Message.IndexOf("Verse.Map", StringComparison.Ordinal) >= 0)
+            {
+                __result = false;
+                Log.ErrorOnce(
+                    $"[CinderStory] 已跳过队列中的世界目标事件 {fi.def.defName} "
+                    + $"(definitionMod={fi.def.modContentPack?.Name ?? "未知"}, "
+                    + $"target={fi.parms.target.GetType().Name}, "
+                    + $"source={fi.source?.GetType().Name ?? "null"})。\n"
+                    + "【非本模组错误】这不是 Cinders of the Embergarden / Embergarden.Storyteller "
+                    + "导致的问题：外部模组的事件 Worker 把 World 目标当作 Map 执行，才产生此异常。"
+                    + "本模组仅捕获并跳过该事件以避免游戏崩溃，请向事件来源模组反馈。\n"
+                    + __exception,
+                    WorldTargetFinalizerErrorKey);
+                return null;
+            }
+
+            return __exception;
         }
     }
 

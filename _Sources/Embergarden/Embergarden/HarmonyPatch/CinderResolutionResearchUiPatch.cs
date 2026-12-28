@@ -53,7 +53,9 @@ namespace Embergarden
             TextAnchor anchor = Text.Anchor;
             Text.Anchor = TextAnchor.MiddleCenter;
             Widgets.Label(fillRect,
-                $"决议调查：{comp.CurrentProject.LabelCap}  {comp.CurrentProject.ProgressPercent:P1}");
+                "Cinder_Resolution_ResearchBar".Translate(
+                    comp.CurrentProject.LabelCap,
+                    comp.CurrentProject.ProgressPercent.ToString("P1")).ToString());
             Text.Anchor = anchor;
         }
 

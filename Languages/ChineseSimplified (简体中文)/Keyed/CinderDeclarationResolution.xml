@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <Cinder_CradleName>摇篮</Cinder_CradleName>
+
+  <Cinder_Declaration_DateUnknown>未知日期</Cinder_Declaration_DateUnknown>
+  <Cinder_Declaration_DateFormat>{0}年 第{1}象限 第{2}日</Cinder_Declaration_DateFormat>
+  <Cinder_Declaration_Title>{0}声明</Cinder_Declaration_Title>
+  <Cinder_Declaration_Body>S/DI/{0}/{1}\n\n{2}代表联合国武装力量，发表声明如下:\n{2}重申其根据《联合国宪章》及《指令》被给予的结束一切武装冲突和消灭一切战争潜力的首要职责。\n{2}严密注视并谴责{3}持续扩充自身武装力量的行为。{2}裁定，此类行为加剧了地区紧张局势，并构成战争之威胁。\n{2}要求{3}立刻停止一切形式的军事扩张，消除超出正当自卫需求的武装力量。\n{2}同时要求{3}对经独立核查确认、由扩军行为引发的经济损失提供充分赔偿。\n{2}进一步要求{3}无条件接受维和部队占领，以便在相关地区建立绝对的武力存在，并监督停火安排。{2}命令{3}予以完全配合，保障维和部队人员安全、安保与行动自由。\n{2}警告，若{3}不遵守本声明所载要求，{2}将随时准备考虑派遣清扫部队，采取一切必要措施以抹除任何可用于战争之力量。{2}强调，此类进一步措施的唯一目的是消灭一切潜在战争威胁，而非寻求冲突。\n{2}将在60天内对{3}遵行情况设立独立核查并提出报告。\n{2}将持续关注并处理此案。</Cinder_Declaration_Body>
+  <Cinder_Declaration_MediumFile>群发文件</Cinder_Declaration_MediumFile>
+  <Cinder_Declaration_MediumBroadcast>广播</Cinder_Declaration_MediumBroadcast>
+  <Cinder_Declaration_Reply>许久...对方完全没有回应，似乎这是一条自动发送的{0}。\n\n{1}</Cinder_Declaration_Reply>
+  <Cinder_Declaration_AfterwordFile>这份格式规整，措辞混乱极端的声明文件，看起来就像是一个清醒的精神病用木炭在病房床单上写的，充满逻辑又毫无逻辑，你有理由相信，无论你做什么它都不会改变自己的行为。但是不管如何理解，它都在说它要来了…</Cinder_Declaration_AfterwordFile>
+  <Cinder_Declaration_AfterwordBroadcast>这场格式规整，措辞混乱极端的声明广播，听起来就像是一个清醒的精神病用木炭在病房床单上写的，充满逻辑又毫无逻辑，你有理由相信，无论你做什么它都不会改变自己的行为。但是不管如何理解，它都在说它要来了…</Cinder_Declaration_AfterwordBroadcast>
+  <Cinder_Declaration_ChoiceWhy>为什么？</Cinder_Declaration_ChoiceWhy>
+  <Cinder_Declaration_ChoiceWhat>你是什么东西？</Cinder_Declaration_ChoiceWhat>
+  <Cinder_Declaration_ChoiceReady>做好准备</Cinder_Declaration_ChoiceReady>
+
+  <Cinder_Resolution_EventLabel>淡金石碑</Cinder_Resolution_EventLabel>
+  <Cinder_Resolution_EventText>一个异常坚硬，闪着金色辉光的石碑状物体从天而降</Cinder_Resolution_EventText>
+  <Cinder_Resolution_Title>联合国武装力量决议</Cinder_Resolution_Title>
+  <Cinder_Resolution_Body>S/RES/{0}（{1}）\n\n{3}，\n回顾其{2}声明，其中{4}严密注视并谴责{5}扩大武装力量的举动，要求{5}立即停止军事扩充、裁撤超出正当自卫需求的武装力量，提供充分赔偿并接受维和部队入驻，\n\n重申《联合国宪章》与《指令》赋予{3}维护消灭一切战争潜力的首要职责，\n认定{5}持续无视{3}上述要求，拒不停止军事扩充、拒不消除武装力量、拒不支付赔偿、拒不接受维和部队占领，其行为已构成战争威胁，\n认定{5}的不遵守行为表明，{3}此前采取的和平手段已不足以实现上述要求，\n铭记《宪章》及《指令》授权{3}采取一切必要之军事行动，以消灭一切战争潜力。\n\n根据《联合国宪章》第七章采取行动:\n1.谴责{5}对{2}声明所载要求的一贯无视与拒不遵守；\n2.要求{5}立即、无条件停止一切军事扩充，立刻启动消除超出正当自卫需求的武装力量的进程；\n3.要求{5}立即根据{3}裁定之经济损失，支付赔偿；\n4.要求{5}立刻无条件同意维和部队占领，保障维和部队人员安全、安保与行动自由；\n5.授权武装力量编组为清扫部队，采取一切必要措施，强制落实上文第2段至第4段所载要求，并恢复该地区的和平与安全；\n6.要求清扫部队在执行本决议过程中严格遵守人道主义法和人权法，并确保军事行动严格限于实现本决议目标；\n7.决定继续处理此决议。</Cinder_Resolution_Body>
+  <Cinder_Resolution_FollowUp>这份决议逻辑上到处都是漏洞，{0}的人员武器规模根本称不上是一支军队，但它依旧在派兵进攻，并且用一个储存介质充当信纸，行事风格十分诡异。</Cinder_Resolution_FollowUp>
+  <Cinder_Resolution_FallbackColony>殖民地</Cinder_Resolution_FallbackColony>
+  <Cinder_Resolution_ViewLabel>查看决议</Cinder_Resolution_ViewLabel>
+  <Cinder_Resolution_ViewDesc>查看决议</Cinder_Resolution_ViewDesc>
+  <Cinder_Resolution_AutoLabel>自动开启调查</Cinder_Resolution_AutoLabel>
+  <Cinder_Resolution_AutoDesc>调查这个石碑，殖民者可以从这里面学到有用的科技</Cinder_Resolution_AutoDesc>
+  <Cinder_Resolution_PriorityInvestigate>优先调查决议</Cinder_Resolution_PriorityInvestigate>
+  <Cinder_Resolution_InspectCooldown>决议调查冷却中：{0}</Cinder_Resolution_InspectCooldown>
+  <Cinder_Resolution_InspectWaiting>自动调查：等待可用科技</Cinder_Resolution_InspectWaiting>
+  <Cinder_Resolution_InspectAutoPrefix>自动调查</Cinder_Resolution_InspectAutoPrefix>
+  <Cinder_Resolution_InspectManualPrefix>决议调查</Cinder_Resolution_InspectManualPrefix>
+  <Cinder_Resolution_InspectProgress>{0}：{1}（{2} / {3}）</Cinder_Resolution_InspectProgress>
+  <Cinder_Resolution_ResearchBar>决议调查：{0}  {1}</Cinder_Resolution_ResearchBar>
+</LanguageData>

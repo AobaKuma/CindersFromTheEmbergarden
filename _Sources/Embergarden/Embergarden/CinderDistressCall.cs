@@ -227,17 +227,39 @@ namespace Embergarden
                 return 0f;
             }
 
+            // ApproxDistanceInTiles indexes both tiles in the first tile's layer.
+            // Player settlements/caravans may be on another planet layer, whose
+            // tile IDs are much larger than the candidate layer's tile count.
+            PlanetLayer layer = tile.Layer;
+            if (layer == null || tile.tileId < 0 || tile.tileId >= layer.TilesCount)
+            {
+                return 0f;
+            }
+
             float min = float.MaxValue;
+            bool foundSameLayer = false;
             for (int i = 0; i < playerTiles.Count; i++)
             {
-                float distance = Find.WorldGrid.ApproxDistanceInTiles(tile, playerTiles[i]);
+                PlanetTile playerTile = playerTiles[i];
+                if (!playerTile.Valid ||
+                    !ReferenceEquals(playerTile.Layer, layer) ||
+                    playerTile.tileId < 0 ||
+                    playerTile.tileId >= layer.TilesCount)
+                {
+                    continue;
+                }
+
+                foundSameLayer = true;
+                float distance = Find.WorldGrid.ApproxDistanceInTiles(tile, playerTile);
                 if (distance < min)
                 {
                     min = distance;
                 }
             }
 
-            return min;
+            // No player presence on this layer: treat the destination as far
+            // rather than comparing tile IDs across incompatible layers.
+            return foundSameLayer ? min : float.PositiveInfinity;
         }
 
         private static bool TryCreateNewBase(

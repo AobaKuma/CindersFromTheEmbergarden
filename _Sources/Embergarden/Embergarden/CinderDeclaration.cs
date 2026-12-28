@@ -124,6 +124,11 @@ namespace Embergarden
             {
                 awaitingFirstCradleRaid = true;
             }
+
+            if (!declarationSent && scheduledTick < 0)
+            {
+                ScheduleDeclaration();
+            }
         }
 
         private void TickResolutionMonitor()
@@ -142,8 +147,10 @@ namespace Embergarden
 
         internal string DeclarationDateText =>
             declarationYear < 0
-                ? "未知日期"
-                : $"{declarationYear}年 第{declarationQuadrum + 1}象限 第{declarationDay}日";
+                ? "Cinder_Declaration_DateUnknown".Translate().ToString()
+                : "Cinder_Declaration_DateFormat"
+                    .Translate(declarationYear, declarationQuadrum + 1, declarationDay)
+                    .ToString();
 
         internal int ResolutionSerial => resolutionSerial;
 
@@ -172,8 +179,8 @@ namespace Embergarden
             if (SpawnResolutionSkyfaller(map, cell))
             {
                 Find.LetterStack.ReceiveLetter(
-                    "淡金石碑",
-                    "一个异常坚硬，闪着金色辉光的石碑状物体从天而降",
+                    "Cinder_Resolution_EventLabel".Translate().ToString(),
+                    "Cinder_Resolution_EventText".Translate().ToString(),
                     LetterDefOf.NeutralEvent,
                     new LookTargets(cell, map));
             }
@@ -463,20 +470,14 @@ namespace Embergarden
             int serial = Rand.RangeInclusive(100, 999);
             string factionName = player.Name.Colorize(player.Color);
             Color cradleGold = new Color(0.90f, 0.76f, 0.42f, 1f);
-            string quotedCradle = "“" + "摇篮".Colorize(cradleGold) + "”";
-            string text =
-                $"S/DI/{year}/{serial}\n\n" +
-                $"{quotedCradle}代表联合国武装力量，发表声明如下:\n" +
-                $"{quotedCradle}重申其根据《联合国宪章》及《指令》被给予的结束一切武装冲突和消灭一切战争潜力的首要职责。\n" +
-                $"{quotedCradle}严密注视并谴责{factionName}持续扩充自身武装力量的行为。{quotedCradle}裁定，此类行为加剧了地区紧张局势，并构成战争之威胁。\n" +
-                $"{quotedCradle}要求{factionName}立刻停止一切形式的军事扩张，消除超出正当自卫需求的武装力量。\n" +
-                $"{quotedCradle}同时要求{factionName}对经独立核查确认、由扩军行为引发的经济损失提供充分赔偿。\n" +
-                $"{quotedCradle}进一步要求{factionName}无条件接受维和部队占领，以便在相关地区建立绝对的武力存在，并监督停火安排。{quotedCradle}命令{factionName}予以完全配合，保障维和部队人员安全、安保与行动自由。\n" +
-                $"{quotedCradle}警告，若{factionName}不遵守本声明所载要求，{quotedCradle}将随时准备考虑派遣清扫部队，采取一切必要措施以抹除任何可用于战争之力量。{quotedCradle}强调，此类进一步措施的唯一目的是消灭一切潜在战争威胁，而非寻求冲突。\n" +
-                $"{quotedCradle}将在60天内对{factionName}遵行情况设立独立核查并提出报告。\n" +
-                $"{quotedCradle}将持续关注并处理此案。";
+            string cradleName = "Cinder_CradleName".Translate().ToString();
+            string quotedCradle = "“" + cradleName.Colorize(cradleGold) + "”";
+            string text = "Cinder_Declaration_Body"
+                .Translate(year, serial, quotedCradle, factionName)
+                .ToString();
+            string title = "Cinder_Declaration_Title".Translate(quotedCradle).ToString();
 
-            Find.LetterStack.ReceiveLetter($"{quotedCradle}声明", text, Cider_DefOf.Cinder_CradleDeclaration);
+            Find.LetterStack.ReceiveLetter(title, text, Cider_DefOf.Cinder_CradleDeclaration);
         }
     }
 
@@ -486,10 +487,14 @@ namespace Embergarden
         {
             get
             {
-                string medium = CommsConsoleUtility.PlayerHasPoweredCommsConsole()
-                    ? "群发文件"
-                    : "广播";
-                return $"许久...对方完全没有回应，似乎这是一条自动发送的{medium}。";
+                bool hasComms = CommsConsoleUtility.PlayerHasPoweredCommsConsole();
+                string medium = hasComms
+                    ? "Cinder_Declaration_MediumFile".Translate().ToString()
+                    : "Cinder_Declaration_MediumBroadcast".Translate().ToString();
+                string afterword = hasComms
+                    ? "Cinder_Declaration_AfterwordFile".Translate().ToString()
+                    : "Cinder_Declaration_AfterwordBroadcast".Translate().ToString();
+                return "Cinder_Declaration_Reply".Translate(medium, afterword).ToString();
             }
         }
 
@@ -497,8 +502,8 @@ namespace Embergarden
         {
             get
             {
-                yield return MakeReplyOption("为什么？");
-                yield return MakeReplyOption("你是什么东西？");
+                yield return MakeReplyOption("Cinder_Declaration_ChoiceWhy".Translate().ToString());
+                yield return MakeReplyOption("Cinder_Declaration_ChoiceWhat".Translate().ToString());
             }
         }
 
@@ -511,7 +516,9 @@ namespace Embergarden
                 {
                     Find.LetterStack.RemoveLetter(this);
                     DiaNode node = new DiaNode(ReplyText);
-                    node.options.Add(DiaOption.DefaultOK);
+                    DiaOption ready = new DiaOption("Cinder_Declaration_ChoiceReady".Translate().ToString());
+                    ready.resolveTree = true;
+                    node.options.Add(ready);
                     Find.WindowStack.Add(new Dialog_NodeTree(node));
                 }
             };

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cinder_Resolution.label>決議</Cinder_Resolution.label>
+  <Cinder_Resolution.description>一種用於儲存技術數據與決議的資料庫，似乎是用於星際通訊的巨大堅固載體。這種石碑設計有複雜的加密與校驗算法，被用於搖籃星系間的非重要數據傳輸。&#10;這塊石碑被後續加裝了完整的破譯系統，第一行就是新增的決議信息，看起來就像是寫在一份臨時抽走的草稿紙上。</Cinder_Resolution.description>
+  <Cinder_ResolutionMinified.label>決議</Cinder_ResolutionMinified.label>
+  <Cinder_ResolutionSkyfaller.label>淡金石碑（墜落中）</Cinder_ResolutionSkyfaller.label>
+</LanguageData>

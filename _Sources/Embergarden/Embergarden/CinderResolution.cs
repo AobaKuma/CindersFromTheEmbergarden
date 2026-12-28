@@ -159,16 +159,23 @@ namespace Embergarden
 
             if (now < cooldownUntilTick)
             {
-                return $"决议调查冷却中：{(cooldownUntilTick - now).ToStringTicksToPeriod()}";
+                return "Cinder_Resolution_InspectCooldown"
+                    .Translate((cooldownUntilTick - now).ToStringTicksToPeriod())
+                    .ToString();
             }
 
             if (currentProject == null)
             {
-                return "自动调查：等待可用科技";
+                return "Cinder_Resolution_InspectWaiting".Translate().ToString();
             }
 
-            string prefix = autoInvestigation ? "自动调查：" : "决议调查：";
-            return $"{prefix}{currentProject.LabelCap}（{currentProject.ProgressApparentString} / {currentProject.CostApparent:F0}）";
+            string prefix = autoInvestigation
+                ? "Cinder_Resolution_InspectAutoPrefix".Translate().ToString()
+                : "Cinder_Resolution_InspectManualPrefix".Translate().ToString();
+            return "Cinder_Resolution_InspectProgress"
+                .Translate(prefix, currentProject.LabelCap,
+                    currentProject.ProgressApparentString, currentProject.CostApparent.ToString("F0"))
+                .ToString();
         }
 
         public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
@@ -193,7 +200,7 @@ namespace Embergarden
             }
 
             yield return FloatMenuUtility.DecoratePrioritizedTask(
-                new FloatMenuOption("优先调查决议", delegate
+                new FloatMenuOption("Cinder_Resolution_PriorityInvestigate".Translate().ToString(), delegate
                 {
                     OrderPriorityInvestigation(selPawn);
                 }, MenuOptionPriority.High),
@@ -253,8 +260,8 @@ namespace Embergarden
 
             yield return new Command_Toggle
             {
-                defaultLabel = "自动开启调查",
-                defaultDesc = "调查这个石碑，殖民者可以从这里面学到有用的科技",
+                defaultLabel = "Cinder_Resolution_AutoLabel".Translate().ToString(),
+                defaultDesc = "Cinder_Resolution_AutoDesc".Translate().ToString(),
                 icon = ContentFinder<Texture2D>.Get("UI/Icon/Investigating stela", false),
                 isActive = () => autoInvestigation,
                 toggleAction = delegate
@@ -265,8 +272,8 @@ namespace Embergarden
 
             yield return new Command_Action
             {
-                defaultLabel = "查看决议",
-                defaultDesc = "查看决议",
+                defaultLabel = "Cinder_Resolution_ViewLabel".Translate().ToString(),
+                defaultDesc = "Cinder_Resolution_ViewDesc".Translate().ToString(),
                 icon = ContentFinder<Texture2D>.Get("UI/Icon/ReviewResolution", false),
                 action = OpenResolution
             };
@@ -477,8 +484,19 @@ namespace Embergarden
         private void OpenResolution()
         {
             DiaNode node = new DiaNode(CinderResolutionText.Build());
-            node.options.Add(DiaOption.DefaultOK);
-            Find.WindowStack.Add(new Dialog_NodeTree(node, title: "联合国武装力量决议"));
+            DiaOption confirm = new DiaOption("OK".Translate())
+            {
+                resolveTree = true,
+                action = delegate
+                {
+                    DiaNode followUp = new DiaNode(CinderResolutionText.BuildFollowUp());
+                    followUp.options.Add(DiaOption.DefaultOK);
+                    Find.WindowStack.Add(new Dialog_NodeTree(followUp));
+                }
+            };
+            node.options.Add(confirm);
+            Find.WindowStack.Add(new Dialog_NodeTree(node,
+                title: "Cinder_Resolution_Title".Translate().ToString()));
         }
     }
 
@@ -490,35 +508,37 @@ namespace Embergarden
             GameComponent_CinderDeclaration data =
                 Current.Game?.GetComponent<GameComponent_CinderDeclaration>();
 
-            string factionName = player?.Name ?? "殖民地";
+            string factionName = player?.Name
+                ?? "Cinder_Resolution_FallbackColony".Translate().ToString();
             if (player != null)
             {
                 factionName = factionName.Colorize(player.Color);
             }
 
             Color gold = new Color(0.90f, 0.76f, 0.42f, 1f);
-            string cradle = "摇篮".Colorize(gold);
+            string cradle = "Cinder_CradleName".Translate().ToString().Colorize(gold);
             string quotedCradle = "“" + cradle + "”";
-            string date = data?.DeclarationDateText ?? "未知日期";
+            string date = data?.DeclarationDateText
+                ?? "Cinder_Declaration_DateUnknown".Translate().ToString();
             int year = data?.ResolutionYear ?? 0;
             int serial = data?.ResolutionSerial ?? 0;
 
-            return
-                $"S/RES/{serial:0000}（{year}）\n\n" +
-                $"{quotedCradle}，\n" +
-                $"回顾其{date}声明，其中{cradle}严密注视并谴责{factionName}扩大武装力量的举动，要求{factionName}立即停止军事扩充、裁撤超出正当自卫需求的武装力量，提供充分赔偿并接受维和部队入驻，\n\n" +
-                $"重申《联合国宪章》与《指令》赋予{quotedCradle}维护消灭一切战争潜力的首要职责，\n" +
-                $"认定{factionName}持续无视{quotedCradle}上述要求，拒不停止军事扩充、拒不消除武装力量、拒不支付赔偿、拒不接受维和部队占领，其行为已构成战争威胁，\n" +
-                $"认定{factionName}的不遵守行为表明，{quotedCradle}此前采取的和平手段已不足以实现上述要求，\n" +
-                $"铭记《宪章》及《指令》授权{quotedCradle}采取一切必要之军事行动，以消灭一切战争潜力。\n\n" +
-                "根据《联合国宪章》第七章采取行动:\n" +
-                $"1.谴责{factionName}对{date}声明所载要求的一贯无视与拒不遵守；\n" +
-                $"2.要求{factionName}立即、无条件停止一切军事扩充，立刻启动消除超出正当自卫需求的武装力量的进程；\n" +
-                $"3.要求{factionName}立即根据{quotedCradle}裁定之经济损失，支付赔偿；\n" +
-                $"4.要求{factionName}立刻无条件同意维和部队占领，保障维和部队人员安全、安保与行动自由；\n" +
-                "5.授权武装力量编组为清扫部队，采取一切必要措施，强制落实上文第2段至第4段所载要求，并恢复该地区的和平与安全；\n" +
-                "6.要求清扫部队在执行本决议过程中严格遵守人道主义法和人权法，并确保军事行动严格限于实现本决议目标；\n" +
-                "7.决定继续处理此决议。";
+            return "Cinder_Resolution_Body"
+                .Translate(serial.ToString("0000"), year, date, quotedCradle, cradle, factionName)
+                .ToString();
+        }
+
+        internal static string BuildFollowUp()
+        {
+            Faction player = Faction.OfPlayer;
+            string factionName = player?.Name
+                ?? "Cinder_Resolution_FallbackColony".Translate().ToString();
+            if (player != null)
+            {
+                factionName = factionName.Colorize(player.Color);
+            }
+
+            return "Cinder_Resolution_FollowUp".Translate(factionName).ToString();
         }
     }
 

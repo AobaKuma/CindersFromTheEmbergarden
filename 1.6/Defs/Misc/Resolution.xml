@@ -3,7 +3,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Cinder_Resolution</defName>
     <label>Resolution</label>
-    <description>A database for storing technical data and resolutions. It appears to be a massive, extremely durable carrier designed for interstellar communications, with complex encryption and verification algorithms. Such steles are used by Cradle for interplanetary data transmission. This stele has been retrofitted with a complete decryption system. The first line contains newly added resolution information and looks like a temporary draft.</description>
+    <description>A database for storing technical data and resolutions, apparently a massive, sturdy carrier used for interstellar communications. These steles are designed with complex encryption and verification algorithms and are used for non-critical data transmission between the Cradle star systems.&#10;This stele has since been retrofitted with a complete decryption system; the first line contains the newly added resolution information, looking as if it were written on a piece of draft paper temporarily pulled out.</description>
     <graphicData>
       <texPath>Things/Building/Resolution</texPath>
       <graphicClass>Graphic_Single</graphicClass>
