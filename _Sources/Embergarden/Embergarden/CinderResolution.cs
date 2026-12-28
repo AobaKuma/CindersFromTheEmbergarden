@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using LudeonTK;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -21,10 +22,16 @@ namespace Embergarden
     {
         private const int InvestigationTicksPerDay = 2500;
 
+        // Vanilla monolith rate: 5 study interactions, 1 knowledge total,
+        // 600 ticks per interaction before ResearchSpeed. This is a fixed
+        // baseline; no monolith needs to exist on the map.
+        private const float MonolithKnowledgePerInteraction = 0.2f;
+
         private bool autoInvestigation;
         private int lastInvestigationDay = -1;
         private bool investigationActive;
         private ResearchProjectDef currentProject;
+        private ResearchProjectDef debugForcedProject;
         private int investigationDay = -1;
         private int investigationTicksToday;
         private int cooldownUntilTick;
@@ -41,6 +48,7 @@ namespace Embergarden
             Scribe_Values.Look(ref autoInvestigation, "autoInvestigation", false);
             Scribe_Values.Look(ref lastInvestigationDay, "lastInvestigationDay", -1);
             Scribe_Defs.Look(ref currentProject, "currentProject");
+            Scribe_Defs.Look(ref debugForcedProject, "debugForcedProject");
             Scribe_Values.Look(ref investigationDay, "investigationDay", -1);
             Scribe_Values.Look(ref investigationTicksToday, "investigationTicksToday", 0);
             Scribe_Values.Look(ref cooldownUntilTick, "cooldownUntilTick", 0);
@@ -233,17 +241,42 @@ namespace Embergarden
 
             foreach (ResearchProjectDef project in DefDatabase<ResearchProjectDef>.AllDefs)
             {
-                if (project != null &&
-                    !project.IsFinished &&
-                    !project.IsHidden &&
-                    project.baseCost > 0f &&
-                    project.techLevel >= TechLevel.Industrial)
+                if (IsInvestigableProject(project))
                 {
                     return true;
                 }
             }
 
             return false;
+        }
+
+        private static bool IsKnowledgeProject(ResearchProjectDef project)
+        {
+            return project != null &&
+                   project.baseCost <= 0f &&
+                   project.knowledgeCost > 0f;
+        }
+
+        private static bool IsInvestigableProject(ResearchProjectDef project)
+        {
+            if (project == null || project.IsFinished)
+            {
+                return false;
+            }
+
+            if (IsKnowledgeProject(project))
+            {
+                // Anomaly knowledge projects (including DMS sealed projects)
+                // are allowed even while hidden by discovery gating. The
+                // project is still completed through ResearchManager's normal
+                // FinishProject path, so DMS post-completion hooks run.
+                return ModsConfig.AnomalyActive &&
+                       project.knowledgeCategory != null;
+            }
+
+            return !project.IsHidden &&
+                   project.baseCost > 0f &&
+                   project.techLevel >= TechLevel.Industrial;
         }
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -306,6 +339,15 @@ namespace Embergarden
                 return;
             }
 
+            if (IsKnowledgeProject(project))
+            {
+                bool useMonolithRate = ModsConfig.AnomalyActive &&
+                    ResearchTabDefOf.Anomaly != null &&
+                    project.tab == ResearchTabDefOf.Anomaly;
+                AddKnowledgeProgress(project, researcher, delta, now, useMonolithRate);
+                return;
+            }
+
             float amount = researcher.GetStatValue(StatDefOf.ResearchSpeed);
             amount *= GetInvestigationSpeedFactor();
             amount *= delta;
@@ -341,6 +383,107 @@ namespace Embergarden
 
                 currentProject = null;
             }
+        }
+
+        private void AddKnowledgeProgress(ResearchProjectDef project, Pawn researcher,
+            int delta, int now, bool useMonolithRate)
+        {
+            if (!ModsConfig.AnomalyActive || project.knowledgeCategory == null)
+            {
+                currentProject = null;
+                return;
+            }
+
+            bool prerequisitesWereCompleted = project.PrerequisitesCompleted;
+            float amount;
+            if (useMonolithRate)
+            {
+                float researchSpeed = researcher.GetStatValue(StatDefOf.ResearchSpeed);
+                float studyEfficiency = researcher.GetStatValue(StatDefOf.StudyEfficiency);
+                float studyTicks = 600f / Mathf.Max(researchSpeed, 0.001f);
+                amount = MonolithKnowledgePerInteraction * studyEfficiency * delta / studyTicks;
+            }
+            else
+            {
+                amount = researcher.GetStatValue(StatDefOf.ResearchSpeed);
+                amount *= GetInvestigationSpeedFactor();
+                amount *= delta;
+                amount *= 0.00825f;
+                amount *= Find.Storyteller.difficulty.researchSpeedFactor;
+                if (researcher.Faction != null)
+                {
+                    amount /= project.CostFactor(researcher.Faction.def.techLevel);
+                }
+
+                if (DebugSettings.fastResearch)
+                {
+                    amount *= 500f;
+                }
+
+                researcher.records?.AddTo(RecordDefOf.ResearchPointsResearched, amount);
+            }
+
+            bool finishedByKnowledge = Find.ResearchManager.ApplyKnowledge(
+                project, amount, out float remainder);
+            researcher.skills?.Learn(SkillDefOf.Intellectual, 0.1f * delta);
+
+            investigationTicksToday++;
+            if (investigationTicksToday >= InvestigationTicksPerDay)
+            {
+                cooldownUntilTick = now + 60000;
+            }
+
+            if (finishedByKnowledge &&
+                remainder > 0f &&
+                project.knowledgeCategory.overflowCategory != null)
+            {
+                Find.ResearchManager.ApplyKnowledge(
+                    project.knowledgeCategory.overflowCategory, remainder);
+            }
+
+            if (project.IsFinished)
+            {
+                if (!prerequisitesWereCompleted)
+                {
+                    FinishProjectIgnoringPrerequisites(project, researcher);
+                }
+
+                currentProject = null;
+            }
+        }
+
+        internal void DebugSetCurrentProject(ResearchProjectDef project)
+        {
+            debugForcedProject = project;
+            currentProject = project;
+            int now = GenTicks.TicksGame;
+            investigationDay = now / 60000;
+            investigationTicksToday = 0;
+            cooldownUntilTick = 0;
+            lastInvestigationDay = -1;
+        }
+
+        internal bool DebugCompleteCurrentProject(out ResearchProjectDef project)
+        {
+            project = currentProject ?? debugForcedProject;
+            if (project == null)
+            {
+                return false;
+            }
+
+            if (!project.IsFinished)
+            {
+                FinishProjectIgnoringPrerequisites(project, null);
+            }
+
+            currentProject = null;
+            debugForcedProject = null;
+            int now = GenTicks.TicksGame;
+            investigationDay = now / 60000;
+            investigationTicksToday = 0;
+            cooldownUntilTick = 0;
+            lastInvestigationDay = -1;
+            return true;
         }
 
         internal bool CanInvestigateNow()
@@ -394,14 +537,23 @@ namespace Embergarden
 
         private bool EnsureCurrentProject()
         {
+            if (debugForcedProject != null)
+            {
+                if (!debugForcedProject.IsFinished)
+                {
+                    currentProject = debugForcedProject;
+                    return true;
+                }
+
+                debugForcedProject = null;
+            }
+
             List<ResearchProjectDef> candidates = new List<ResearchProjectDef>();
             foreach (ResearchProjectDef project in DefDatabase<ResearchProjectDef>.AllDefs)
             {
                 if (project == null ||
                     project.IsFinished ||
-                    project.IsHidden ||
-                    project.baseCost <= 0f ||
-                    project.techLevel < TechLevel.Industrial)
+                    !IsInvestigableProject(project))
                 {
                     continue;
                 }
@@ -438,7 +590,7 @@ namespace Embergarden
             }
 
             currentProject = PreferNonActiveProject(candidates).RandomElementByWeight(
-                project => TechLevelSelectionWeight(project.techLevel));
+                ProjectSelectionWeight);
             return true;
         }
 
@@ -454,6 +606,17 @@ namespace Embergarden
             List<ResearchProjectDef> alternatives =
                 candidates.Where(project => project != activeProject).ToList();
             return alternatives.Count > 0 ? alternatives : candidates;
+        }
+
+        private static float ProjectSelectionWeight(ResearchProjectDef project)
+        {
+            if (IsKnowledgeProject(project) && project.techLevel < TechLevel.Industrial)
+            {
+                // Vanilla Anomaly projects usually leave techLevel Undefined.
+                return 1f;
+            }
+
+            return TechLevelSelectionWeight(project.techLevel);
         }
 
         private static float TechLevelSelectionWeight(TechLevel techLevel)
@@ -615,6 +778,195 @@ namespace Embergarden
                 return true;
             });
             yield return wait;
+        }
+    }
+
+    internal static class DebugAction_CinderResolutionTest
+    {
+        [DebugAction("General", "Cinder test: set Resolution research project", false, false, false, false, false, 0, false,
+            actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void SetResolutionResearchProject()
+        {
+            CompCinderResolution comp = FindResolutionComp();
+            if (comp == null)
+            {
+                Messages.Message("Cinder test: no player Resolution found.",
+                    MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            OpenTabPicker(comp);
+        }
+
+        [DebugAction("General", "Cinder test: instantly complete Resolution project", false, false, false, false, false, 0, false,
+            actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void CompleteResolutionProject()
+        {
+            CompCinderResolution comp = FindResolutionComp();
+            if (comp == null)
+            {
+                Messages.Message("Cinder test: no player Resolution found.",
+                    MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            if (!comp.DebugCompleteCurrentProject(out ResearchProjectDef project))
+            {
+                Messages.Message("Cinder test: the Resolution has no current research target.",
+                    MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            Messages.Message(
+                $"Cinder test: completed {project.LabelCap} ({project.defName}).",
+                MessageTypeDefOf.TaskCompletion, false);
+        }
+
+        private static CompCinderResolution FindResolutionComp()
+        {
+            foreach (Map map in Find.Maps)
+            {
+                if (map == null)
+                {
+                    continue;
+                }
+
+                foreach (Thing thing in map.listerThings.ThingsOfDef(
+                             Cider_DefOf.Cinder_Resolution))
+                {
+                    if (thing == null || thing.Faction != Faction.OfPlayer)
+                    {
+                        continue;
+                    }
+
+                    CompCinderResolution comp =
+                        thing.TryGetComp<CompCinderResolution>();
+                    if (comp != null)
+                    {
+                        return comp;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private static List<ResearchProjectDef> GetDebugProjects(ResearchTabDef tab,
+            bool allProjects)
+        {
+            return DefDatabase<ResearchProjectDef>.AllDefsListForReading
+                .Where(project =>
+                    project != null &&
+                    !project.IsFinished &&
+                    (project.baseCost > 0f || project.knowledgeCost > 0f) &&
+                    (allProjects || project.tab == tab))
+                .OrderBy(project => project.LabelCap.ToString())
+                .ToList();
+        }
+
+        private static void OpenTabPicker(CompCinderResolution comp)
+        {
+            List<ResearchProjectDef> projects = GetDebugProjects(null, allProjects: true);
+            if (projects.Count == 0)
+            {
+                Messages.Message("Cinder test: no unfinished research projects.",
+                    MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            List<ResearchTabDef> tabs = projects
+                .Where(project => project.tab != null)
+                .Select(project => project.tab)
+                .Distinct()
+                .OrderBy(tab => tab.LabelCap.ToString())
+                .ToList();
+
+            DiaNode node = new DiaNode(
+                "Select a research category for the Resolution. "
+                + "DMS sealed projects are under Occultech; Anomaly projects are under Anomaly. "
+                + "Hidden/undiscovered projects are included.");
+            foreach (ResearchTabDef tab in tabs)
+            {
+                ResearchTabDef capturedTab = tab;
+                int count = projects.Count(project => project.tab == capturedTab);
+                node.options.Add(new DiaOption(
+                    $"{capturedTab.LabelCap} [{count}]")
+                {
+                    resolveTree = true,
+                    action = delegate { OpenProjectPicker(comp, capturedTab, false); }
+                });
+            }
+
+            node.options.Add(new DiaOption($"All research projects [{projects.Count}]")
+            {
+                resolveTree = true,
+                action = delegate { OpenProjectPicker(comp, null, true); }
+            });
+            node.options.Add(new DiaOption("Cancel") { resolveTree = true });
+            Find.WindowStack.Add(new Dialog_NodeTree(node,
+                title: "Cinder test: Resolution research"));
+        }
+
+        private static void OpenProjectPicker(CompCinderResolution comp,
+            ResearchTabDef tab, bool allProjects)
+        {
+            List<ResearchProjectDef> projects = GetDebugProjects(tab, allProjects);
+            if (projects.Count == 0)
+            {
+                Messages.Message("Cinder test: no unfinished projects in this category.",
+                    MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            string header = allProjects
+                ? "All research projects"
+                : $"Research category: {tab.LabelCap}";
+            DiaNode node = new DiaNode(
+                header + "\n\nSelect the technology the Resolution should investigate next.");
+            foreach (ResearchProjectDef project in projects)
+            {
+                ResearchProjectDef capturedProject = project;
+                string flags = string.Empty;
+                if (project.knowledgeCost > 0f)
+                {
+                    flags += " [knowledge]";
+                }
+
+                if (project.IsHidden)
+                {
+                    flags += " [hidden]";
+                }
+
+                node.options.Add(new DiaOption(
+                    $"{project.LabelCap} ({project.defName}){flags}")
+                {
+                    resolveTree = true,
+                    action = delegate
+                    {
+                        if (capturedProject.IsFinished)
+                        {
+                            Messages.Message(
+                                "Cinder test: that project is already finished.",
+                                MessageTypeDefOf.RejectInput, false);
+                            return;
+                        }
+
+                        comp.DebugSetCurrentProject(capturedProject);
+                        Messages.Message(
+                            $"Cinder test: Resolution target set to {capturedProject.LabelCap} ({capturedProject.defName}).",
+                            MessageTypeDefOf.TaskCompletion, false);
+                    }
+                });
+            }
+
+            node.options.Add(new DiaOption("Back to categories")
+            {
+                resolveTree = true,
+                action = delegate { OpenTabPicker(comp); }
+            });
+            node.options.Add(new DiaOption("Cancel") { resolveTree = true });
+            Find.WindowStack.Add(new Dialog_NodeTree(node,
+                title: "Cinder test: Resolution research"));
         }
     }
 }
