@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  
+  <!-- EN: Transformation -->
+  <Ability_Transformation_Hellfire.label>紮根</Ability_Transformation_Hellfire.label>
+  <!-- EN: Transform to a turret. -->
+  <Ability_Transformation_Hellfire.description>在原地部署為炮塔形態，可以開火。</Ability_Transformation_Hellfire.description>
+  
+  <!-- EN: CanisterShot -->
+  <Cinder_2A72A_CanisterShot.label>霰彈齊射</Cinder_2A72A_CanisterShot.label>
+  <!-- EN: TODO -->
+  <Cinder_2A72A_CanisterShot.description>炮身上長出觸手，向前方連續噴射多波霰彈，對扇形區域內的目標造成大範圍破片傷害。</Cinder_2A72A_CanisterShot.description>
+  
+  <!-- EN: Hellfire Missile -->
+  <Cinder_HellfireATGM_Launch.label>地獄火導彈</Cinder_HellfireATGM_Launch.label>
+  <!-- EN: Launch Missile -->
+  <Cinder_HellfireATGM_Launch.description>鎖定併發射地獄火導彈。</Cinder_HellfireATGM_Launch.description>
+  
+  <!-- EN: Armor-piercing rocket barrage -->
+  <Cinder_ArmorPiercingRocketBarrage.label>穿甲火箭雨</Cinder_ArmorPiercingRocketBarrage.label>
+  <!-- EN: Rain a barrage of armor-piercing rockets on the target area, devastating armored targets and structures. -->
+  <Cinder_ArmorPiercingRocketBarrage.description>向目標區域傾瀉一輪穿甲火箭彈幕，重創裝甲目標與建築。</Cinder_ArmorPiercingRocketBarrage.description>
+  
+  <!-- EN: Incendiary rocket barrage -->
+  <Cinder_IncendiaryRocketBarrage.label>燃燒火箭雨</Cinder_IncendiaryRocketBarrage.label>
+  <!-- EN: Rain a barrage of incendiary rockets on the target area, igniting everything in a wide radius. -->
+  <Cinder_IncendiaryRocketBarrage.description>向目標區域傾瀉一輪燃燒火箭彈幕，點燃大範圍內的所有目標。</Cinder_IncendiaryRocketBarrage.description>
+  
+  <!-- EN: Demolition bombing -->
+  <Cinder_DemolitionBombing.label>破拆炸彈</Cinder_DemolitionBombing.label>
+  <!-- EN: Launch a rolling demolition bomb that travels along the ground and detonates 1 second after stopping, dealing massive demolish and erosion damage. -->
+  <Cinder_DemolitionBombing.description>發射一枚沿地面滾動前進的16kg高能聚合物裝藥破拆炸彈，抵達目標或遇阻停止2秒後引爆，造成大範圍鉅額破拆與侵蝕傷害。</Cinder_DemolitionBombing.description>
+  
+  <!-- EN: Super-heavy jump -->
+  <Cinder_SuperHeavyJump.label>超重型跳躍</Cinder_SuperHeavyJump.label>
+  <!-- EN: Leap toward a target location with heavy thrusters, crushing, knocking back and stunning all surrounding units on landing. -->
+  <Cinder_SuperHeavyJump.description>藉助重型步足躍向目標位置，落地時對周圍所有單位造成碾壓傷害，並將其擊退與擊暈3秒。</Cinder_SuperHeavyJump.description>
+  
+</LanguageData>

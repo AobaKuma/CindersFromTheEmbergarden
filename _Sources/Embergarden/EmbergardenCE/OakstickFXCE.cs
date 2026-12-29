@@ -271,12 +271,24 @@ namespace EmbergardenCE
                 Vector3 center = thing.Position.ToVector3ShiftedWithAltitude(0.5f);
                 float radius = shield.Props.radius;
                 if ((shield.Props.interceptOutgoingProjectiles || (center - from).sqrMagnitude > radius * radius) &&
-                    CE_Utility.IntersectionPoint(from, to, center, radius, out _))
+                    ShieldIntersectsSegment(from, to, center, radius))
                 {
                     return true;
                 }
             }
             return false;
+        }
+
+        private static bool ShieldIntersectsSegment(Vector3 from, Vector3 to, Vector3 center, float radius)
+        {
+#if RW_1_7
+            // Combat Extended 1.7 replaced the old bool/out-array signature with
+            // a nullable intersection point. Keep the 1.6 and 1.7 call sites
+            // compiled against their respective CE assemblies.
+            return CE_Utility.IntersectionPoint(from, to, center, radius) != null;
+#else
+            return CE_Utility.IntersectionPoint(from, to, center, radius, out _);
+#endif
         }
 
         private static bool SceneryBlocks(ProjectileCE projectile, Vector3 from, Vector3 to, bool wallsOnly)

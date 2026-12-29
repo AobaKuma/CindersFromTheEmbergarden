@@ -1,59 +1,59 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: assault helmet -->
-  <Cinder_HeadGear_AssaultHelmet.label>突击头盔</Cinder_HeadGear_AssaultHelmet.label>
+  <Cinder_HeadGear_AssaultHelmet.label>突擊頭盔</Cinder_HeadGear_AssaultHelmet.label>
   <!-- EN: A bulletproof helmet for assault missions, reinforced with plasteel, heavy but capable of providing effective defense. -->
-  <Cinder_HeadGear_AssaultHelmet.description>一种用于突击任务的防弹头盔，用玻璃钢加固，很重，但能够提供有效的防御。</Cinder_HeadGear_AssaultHelmet.description>
+  <Cinder_HeadGear_AssaultHelmet.description>一種用於突擊任務的防彈頭盔，用玻璃鋼加固，很重，但能夠提供有效的防禦。</Cinder_HeadGear_AssaultHelmet.description>
   
   <!-- EN: assault helmet tan -->
-  <Cinder_HeadGear_AssaultHelmetTan.label>阻断突击头盔</Cinder_HeadGear_AssaultHelmetTan.label>
+  <Cinder_HeadGear_AssaultHelmetTan.label>阻斷突擊頭盔</Cinder_HeadGear_AssaultHelmetTan.label>
   <!-- EN: A helmet made entirely of amorphous polymer as a bulletproof material.It can completely blocks psychic flows to prevent the user from being affected by psycast. -->
-  <Cinder_HeadGear_AssaultHelmetTan.description>一种完全由无定形聚合物制成的防弹头盔。它可以完全阻断灵能流，防止使用者被灵能影响。</Cinder_HeadGear_AssaultHelmetTan.description>
+  <Cinder_HeadGear_AssaultHelmetTan.description>一種完全由無定形聚合物製成的防彈頭盔。它可以完全阻斷靈能流，防止使用者被靈能影響。</Cinder_HeadGear_AssaultHelmetTan.description>
   
   <!-- EN: broken mask -->
   <Cinder_HeadGear_BrokenMask.label>破碎面具</Cinder_HeadGear_BrokenMask.label>
   <!-- EN: The damaged mask recovered from the battlefield is already worn out, but there is still a little protective ability. -->
-  <Cinder_HeadGear_BrokenMask.description>这个已经损坏的面具是从战场上回收的，已经破烂不堪了，但是还是能提供一些防御。</Cinder_HeadGear_BrokenMask.description>
+  <Cinder_HeadGear_BrokenMask.description>這個已經損壞的面具是從戰場上回收的，已經破爛不堪了，但是還是能提供一些防禦。</Cinder_HeadGear_BrokenMask.description>
   
   <!-- EN: damaged scarf -->
-  <Cinder_HeadGear_DamagedScarf.label>破烂围巾</Cinder_HeadGear_DamagedScarf.label>
+  <Cinder_HeadGear_DamagedScarf.label>破爛圍巾</Cinder_HeadGear_DamagedScarf.label>
   <!-- EN: A scarf with burnt edges and metal chain armor wrapped inside can provide some protection for the neck. -->
-  <Cinder_HeadGear_DamagedScarf.description>一条边缘烧焦的围巾，里面包着的金属链甲可以为颈部提供一些保护。</Cinder_HeadGear_DamagedScarf.description>
+  <Cinder_HeadGear_DamagedScarf.description>一條邊緣燒焦的圍巾，裡面包著的金屬鍊甲可以為頸部提供一些保護。</Cinder_HeadGear_DamagedScarf.description>
   
   <!-- EN: exotic veil -->
-  <Cinder_HeadGear_ExoticVeil.label>异域面纱</Cinder_HeadGear_ExoticVeil.label>
+  <Cinder_HeadGear_ExoticVeil.label>異域面紗</Cinder_HeadGear_ExoticVeil.label>
   <!-- EN: A faintly visible dancer's veil, paired with a golden headpiece, evokes vivid imagination. -->
-  <Cinder_HeadGear_ExoticVeil.description>若隐若现的舞娘面纱，搭配金制头冠，让人浮想联翩。</Cinder_HeadGear_ExoticVeil.description>
+  <Cinder_HeadGear_ExoticVeil.description>若隱若現的舞娘面紗，搭配金制頭冠，讓人浮想聯翩。</Cinder_HeadGear_ExoticVeil.description>
   
   <!-- EN: fully enclosed mask -->
-  <Cinder_HeadGear_FullyEnclosedMask.label>全封闭面具</Cinder_HeadGear_FullyEnclosedMask.label>
+  <Cinder_HeadGear_FullyEnclosedMask.label>全封閉面具</Cinder_HeadGear_FullyEnclosedMask.label>
   <!-- EN: A fully covered heavy-duty bulletproof mask reinforced with amorphous polymer, capable of providing protection for the entire head and resisting toxic environments. But its field of view is limited, affecting shooting accuracy. -->
-  <Cinder_HeadGear_FullyEnclosedMask.description>一个全覆盖的重型防弹面罩，用无定形聚合物加固，能够为整个头部提供保护，并抵抗有毒环境。但它的视野有限，影响了射击精度。</Cinder_HeadGear_FullyEnclosedMask.description>
+  <Cinder_HeadGear_FullyEnclosedMask.description>一個全覆蓋的重型防彈面罩，用無定形聚合物加固，能夠為整個頭部提供保護，並抵抗有毒環境。但它的視野有限，影響了射擊精度。</Cinder_HeadGear_FullyEnclosedMask.description>
   
   <!-- EN: ghost veil -->
-  <Cinder_HeadGear_GhostVeil.label>幽灵面纱</Cinder_HeadGear_GhostVeil.label>
+  <Cinder_HeadGear_GhostVeil.label>幽靈面紗</Cinder_HeadGear_GhostVeil.label>
   <!-- EN: A strange ghost veil that looks like some kind of Halloween costume. -->
-  <Cinder_HeadGear_GhostVeil.description>一件奇怪的幽灵面纱，看起来像是某种万圣节装扮。</Cinder_HeadGear_GhostVeil.description>
+  <Cinder_HeadGear_GhostVeil.description>一件奇怪的幽靈面紗，看起來像是某種萬聖節裝扮。</Cinder_HeadGear_GhostVeil.description>
   
   <!-- EN: ghoul unit helmet -->
-  <Cinder_HeadGear_GhoulUnitHelmet.label>尸鬼单位头盔</Cinder_HeadGear_GhoulUnitHelmet.label>
+  <Cinder_HeadGear_GhoulUnitHelmet.label>屍鬼單位頭盔</Cinder_HeadGear_GhoulUnitHelmet.label>
   <!-- EN: The thermal imaging helmet used by the Ghoul unit can scan targets in complex tunnels. -->
-  <Cinder_HeadGear_GhoulUnitHelmet.description>尸鬼单位使用的热成像头盔，可以扫描复杂地道中的目标。</Cinder_HeadGear_GhoulUnitHelmet.description>
+  <Cinder_HeadGear_GhoulUnitHelmet.description>屍鬼單位使用的熱成像頭盔，可以掃描複雜地道中的目標。</Cinder_HeadGear_GhoulUnitHelmet.description>
   
   <!-- EN: maid headwear -->
-  <Cinder_HeadGear_MaidHeadwear.label>女仆头饰</Cinder_HeadGear_MaidHeadwear.label>
+  <Cinder_HeadGear_MaidHeadwear.label>女僕頭飾</Cinder_HeadGear_MaidHeadwear.label>
   <!-- EN: A delicate maid headpiece. -->
-  <Cinder_HeadGear_MaidHeadwear.description>一件精致的女仆头饰</Cinder_HeadGear_MaidHeadwear.description>
+  <Cinder_HeadGear_MaidHeadwear.description>一件精緻的女僕頭飾</Cinder_HeadGear_MaidHeadwear.description>
   
   <!-- EN: night service veil -->
-  <Cinder_HeadGear_NightServiceVeil.label>夜间面纱</Cinder_HeadGear_NightServiceVeil.label>
+  <Cinder_HeadGear_NightServiceVeil.label>夜間面紗</Cinder_HeadGear_NightServiceVeil.label>
   <!-- EN: A silver crown and silk veil, evokes vivid imagination. -->
-  <Cinder_HeadGear_NightServiceVeil.description>银制的头冠和丝绸面纱，让人浮想联翩。</Cinder_HeadGear_NightServiceVeil.description>
+  <Cinder_HeadGear_NightServiceVeil.description>銀製的頭冠和絲綢面紗，讓人浮想聯翩。</Cinder_HeadGear_NightServiceVeil.description>
   
   <!-- EN: projection visor -->
   <Cinder_HeadGear_ProjectionVisor.label>投影面甲</Cinder_HeadGear_ProjectionVisor.label>
   <!-- EN: A sturdy mask that covers the user's mouth. -->
-  <Cinder_HeadGear_ProjectionVisor.description>一个覆盖使用者嘴部的坚固面具</Cinder_HeadGear_ProjectionVisor.description>
+  <Cinder_HeadGear_ProjectionVisor.description>一個覆蓋使用者嘴部的堅固面具</Cinder_HeadGear_ProjectionVisor.description>
   
 </LanguageData>

@@ -25,5 +25,12 @@
   <Cinder_ResurrectComaExtraNerf>The reshaping of the nervous system will suffer severe errors due to addiction, brain neurological diseases, and other factors.</Cinder_ResurrectComaExtraNerf>
   <Cinder_TraitGainedByCrystallizationComa>{PAWN} gained the {TRAIT} trait from Crystallization Coma.</Cinder_TraitGainedByCrystallizationComa>
   <Cinder_TraitGainedByEquivalentDispersal>{PAWN} gained the {TRAIT} trait from Equivalent Dispersal.</Cinder_TraitGainedByEquivalentDispersal>
+  <Stat_ThingUniqueWeaponTrait_Label>Traits</Stat_ThingUniqueWeaponTrait_Label>
+  <Stat_ThingUniqueWeaponTrait_Desc>This weapon's individual traits.</Stat_ThingUniqueWeaponTrait_Desc>
+  <WeaponTraits>Weapon traits</WeaponTraits>
+  <StatsReport_WeaponTraits>Weapon traits</StatsReport_WeaponTraits>
+  <StatsReport_BurstShotCountMultiplier>Burst shot count multiplier</StatsReport_BurstShotCountMultiplier>
+  <StatsReport_BurstShotSpeedMultiplier>Fire rate multiplier</StatsReport_BurstShotSpeedMultiplier>
+  <StatsReport_AdditionalStoppingPower>Stopping power offset</StatsReport_AdditionalStoppingPower>
 </LanguageData>
 

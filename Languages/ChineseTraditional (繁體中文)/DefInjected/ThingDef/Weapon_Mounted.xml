@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: anti air turret -->
@@ -6,13 +6,10 @@
   <!-- EN: TODO -->
   <Cinder_Mounted_AA.description>一種用於對空的霰彈武器艙。</Cinder_Mounted_AA.description>
   <!-- EN: anti air turret -->
-  <Cinder_Mounted_AA.verbs.Verb_ShootCE.label>霰彈武器艙</Cinder_Mounted_AA.verbs.Verb_ShootCE.label>
-  
   <Cinder_Mounted_Tentacle.label>觸手武器艙</Cinder_Mounted_Tentacle.label>
   <!-- EN: TODO -->
   <Cinder_Mounted_Tentacle.description>一種用於近距離單位發動觸手攻擊的武器艙。</Cinder_Mounted_Tentacle.description>
   <!-- EN: anti air turret -->
-  <Cinder_Mounted_Tentacle.verbs.Verb_ShootCE.label>觸手武器艙</Cinder_Mounted_Tentacle.verbs.Verb_ShootCE.label>
   <Cinder_Mounted_Tentacle.verbs.Verb_Shoot.label>觸手武器艙</Cinder_Mounted_Tentacle.verbs.Verb_Shoot.label>
   <!-- UNUSED -->
   <Cinder_Mounted_AA.verbs.Verb_Shoot.label>霰彈武器艙</Cinder_Mounted_AA.verbs.Verb_Shoot.label>
@@ -21,7 +18,6 @@
   <!-- EN: TODO -->
   <Cinder_Mounted_KPVTurret.description>一種大口徑重機槍炮塔，上面長了奇怪的觸手。</Cinder_Mounted_KPVTurret.description>
   <!-- EN: anti air turret -->
-  <Cinder_Mounted_KPVTurret.verbs.Verb_ShootCE.label>被侵蝕的重機槍</Cinder_Mounted_KPVTurret.verbs.Verb_ShootCE.label>
   <Cinder_Mounted_KPVTurret.verbs.Verb_Shoot.label>被侵蝕的重機槍</Cinder_Mounted_KPVTurret.verbs.Verb_Shoot.label>
   
   <!-- EN: exoskeleton minigun -->
@@ -29,8 +25,6 @@
   <!-- EN: TODO -->
   <Cinder_Mounted_EXOminigun.description>一種小口徑的速射機槍，用於壓制近距離的步兵。</Cinder_Mounted_EXOminigun.description>
   <!-- EN: exoskeleton minigun -->
-  <Cinder_Mounted_EXOminigun.verbs.Verb_ShootCE.label>速射機槍</Cinder_Mounted_EXOminigun.verbs.Verb_ShootCE.label>
-  
   <!-- UNUSED -->
   <Cinder_Mounted_EXOminigun.verbs.Verb_Shoot.label>速射機槍</Cinder_Mounted_EXOminigun.verbs.Verb_Shoot.label>
   
@@ -39,8 +33,6 @@
   <!-- EN: TODO -->
   <Cinder_Mounted_EXOturret.description>一種用於對近距離目標的霰彈武器艙。</Cinder_Mounted_EXOturret.description>
   <!-- EN: exoskeleton turret -->
-  <Cinder_Mounted_EXOturret.verbs.Verb_ShootCE.label>霰彈武器艙</Cinder_Mounted_EXOturret.verbs.Verb_ShootCE.label>
-  
   <!-- UNUSED -->
   <Cinder_Mounted_EXOturret.verbs.Verb_Shoot.label>霰彈武器艙</Cinder_Mounted_EXOturret.verbs.Verb_Shoot.label>
   
@@ -49,8 +41,6 @@
   <!-- EN: TODO -->
   <Cinder_Mounted_Rocket.description>發射小型火箭的火箭巢。</Cinder_Mounted_Rocket.description>
   <!-- EN: rocket pod -->
-  <Cinder_Mounted_Rocket.verbs.Verb_ShootCE.label>火箭巢</Cinder_Mounted_Rocket.verbs.Verb_ShootCE.label>
-  
   <!-- UNUSED -->
   <Cinder_Mounted_Rocket.verbs.Verb_Shoot.label>火箭巢</Cinder_Mounted_Rocket.verbs.Verb_Shoot.label>
   

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_DistressCall_Title>Desperate Plea for Help</Cinder_DistressCall_Title>
+  <Cinder_AbandonedDistressSettlement_LabelSuffix> ({0} days remaining)</Cinder_AbandonedDistressSettlement_LabelSuffix>
+  <Cinder_AbandonedDistressSettlement_InspectString>Abandoned settlement time remaining: {0} days</Cinder_AbandonedDistressSettlement_InspectString>
+  <Cinder_DistressCall_Text1>Mayday, mayday, this is {0}. We are under attack by an unknown force: heavy armor, heavy firepower. Requesting...
+A scream, and the transmission is cut off. Only static remains.</Cinder_DistressCall_Text1>
+  <Cinder_DistressCall_Text2>"This is {0}. We are engaging unknown armed forces!"
+"Rear area clear!"
+"Rocket hit! No—it's not working—"
+An explosion, and the radio signal vanishes.</Cinder_DistressCall_Text2>
+  <Cinder_DistressCall_Text3>"Anyone on this channel—this is {0}, we are under attack! There! They're coming over the top! Open fire! No, no—"
+A terrified scream, and the transmission is cut off.</Cinder_DistressCall_Text3>
+  <Cinder_DistressCall_Text4>"This is... {0}..." The speaker sounds terribly weak. "We were attacked... all resistance... has been broken... everyone's dead... requesting..."
+A dying groan, then silence on the radio.</Cinder_DistressCall_Text4>
+  <Cinder_DistressCall_Text5>"This is {0}. We are engaging unknown hostile forces. They have heavy mechanoids of an unidentified model. Please hurry—rockets, get down!"
+An explosion and a burst of static, and the radio falls silent.</Cinder_DistressCall_Text5>
+  <Cinder_DistressCall_Text6>"Retreat! Retreat! This is {0}—the line is broken! The enemy is... unknown troops with heavy mechanoids! We need... damn it, aaargh..."
+A long scream, then the transmission goes quiet.</Cinder_DistressCall_Text6>
+  <Cinder_DistressCall_Text7>The speaker on the radio lowers their voice:
+"Ha... help, help! I'm at {0}, we're under attack, their firepower is... everyone who resisted is dead, please hurry... Eek! I surrender! Don't kill me..."
+A scream and what sounds like someone being dragged away come over the radio, then silence.</Cinder_DistressCall_Text7>
+  <Cinder_DistressCall_Text8>"Open fire! Keep firing! This is the commander of {0}. We are exchanging fire with unknown forces and holding out in our fortifications. We need fire support, coordinates—"
+"Sir! The machine guns aren't working against that three-legged thing! The shells are—"
+"Is that... interception...? Damn it, it's looking at us!"
+An explosion and screams come over the radio, then silence.</Cinder_DistressCall_Text8>
+</LanguageData>

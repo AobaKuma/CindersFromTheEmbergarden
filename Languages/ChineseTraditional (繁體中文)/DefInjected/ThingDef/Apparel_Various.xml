@@ -1,34 +1,51 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: bulletproof equipment -->
-  <Cinder_Apparel_BulletproofEquipment.label>防弹套装</Cinder_Apparel_BulletproofEquipment.label>
+  <Cinder_Apparel_BulletproofEquipment.label>防彈套裝</Cinder_Apparel_BulletproofEquipment.label>
   <!-- EN: A lightweight bulletproof suit consisting of a bulletproof vest and a sturdy fabric outer garment, which will not affect daily work and movement, and can defend the whole body, but the armor is generally not as good as a flak vest. -->
-  <Cinder_Apparel_BulletproofEquipment.description>由防弹背心和坚固的织物外衣组成的轻便防弹服，不会影响日常工作和运动，可以保护全身，但防御力通常不如防弹背心好。</Cinder_Apparel_BulletproofEquipment.description>
+  <Cinder_Apparel_BulletproofEquipment.description>由防彈背心和堅固的織物外衣組成的輕便防彈服，不會影響日常工作和運動，可以保護全身，但防禦力通常不如防彈背心好。</Cinder_Apparel_BulletproofEquipment.description>
   
   <!-- EN: heavy armor dress -->
-  <Cinder_Apparel_HeavyArmorDress.label>重型装甲套装</Cinder_Apparel_HeavyArmorDress.label>
+  <Cinder_Apparel_HeavyArmorDress.label>重型裝甲套裝</Cinder_Apparel_HeavyArmorDress.label>
   <!-- EN: Heavy armored equipment with additional plasteel chest armor and servo motor power frame, with astonishing defensive power and acceptable weight. -->
-  <Cinder_Apparel_HeavyArmorDress.description>重型装甲装备，配有额外的玻璃钢胸甲和伺服电机动力架，具有惊人的防御能力和可接受的重量。</Cinder_Apparel_HeavyArmorDress.description>
+  <Cinder_Apparel_HeavyArmorDress.description>重型裝甲裝備，配有額外的玻璃鋼胸甲和伺服電機動力架，具有驚人的防禦能力和可接受的重量。</Cinder_Apparel_HeavyArmorDress.description>
   
   <!-- EN: Ink -->
   <Cinder_Apparel_Ink.label>水墨</Cinder_Apparel_Ink.label>
   <!-- EN: A traditional style quilted jacket，often worn in winter. -->
-  <Cinder_Apparel_Ink.description>一套传统风格的厚实棉袄，常在冬天穿着。</Cinder_Apparel_Ink.description>
+  <Cinder_Apparel_Ink.description>一套傳統風格的厚實棉襖，常在冬天穿著。</Cinder_Apparel_Ink.description>
   
   <!-- EN: low visibility dress -->
-  <Cinder_Apparel_LowVisibilityDress.label>低可视套装</Cinder_Apparel_LowVisibilityDress.label>
+  <Cinder_Apparel_LowVisibilityDress.label>低可視套裝</Cinder_Apparel_LowVisibilityDress.label>
   <!-- EN: A piece of armor equipment using amorphous polymer as a bulletproof material, providing effective defense while protecting the user from psycast interference. -->
-  <Cinder_Apparel_LowVisibilityDress.description>一种使用无定形聚合物作为防弹材料的装甲套装，在保护使用者免受灵能干扰的同时提供有效的防御。</Cinder_Apparel_LowVisibilityDress.description>
+  <Cinder_Apparel_LowVisibilityDress.description>一種使用無定形聚合物作為防彈材料的裝甲套裝，在保護使用者免受靈能干擾的同時提供有效的防禦。</Cinder_Apparel_LowVisibilityDress.description>
   
   <!-- EN: scav heavy coat -->
   <Cinder_Apparel_ScavHeavyCoat.label>拾荒者重大衣</Cinder_Apparel_ScavHeavyCoat.label>
   <!-- EN: A tattered scavenger coat made of a blend of metal plates and fabric, much more durable than it looks. -->
-  <Cinder_Apparel_ScavHeavyCoat.description>一件破旧的拾荒者外套，由金属板和织物混合而成，比看起来耐用得多。</Cinder_Apparel_ScavHeavyCoat.description>
+  <Cinder_Apparel_ScavHeavyCoat.description>一件破舊的拾荒者外套，由金屬板和織物混合而成，比看起來耐用得多。</Cinder_Apparel_ScavHeavyCoat.description>
   
   <!-- EN: workwear jacket -->
-  <Cinder_Apparel_WorkwearJacket.label>工装外套</Cinder_Apparel_WorkwearJacket.label>
+  <Cinder_Apparel_WorkwearJacket.label>工裝外套</Cinder_Apparel_WorkwearJacket.label>
   <!-- EN: A sturdy jacket with embedded metal plates to prevent accidental injuries. -->
-  <Cinder_Apparel_WorkwearJacket.description>带有嵌入式金属板的坚固夹克，可防止意外伤害。</Cinder_Apparel_WorkwearJacket.description>
+  <Cinder_Apparel_WorkwearJacket.description>帶有嵌入式金屬板的堅固夾克，可防止意外傷害。</Cinder_Apparel_WorkwearJacket.description>
   
+<Cinder_Apparel_Exotic.label>異域</Cinder_Apparel_Exotic.label>
+  <Cinder_Apparel_Exotic.description>一條異域風情的舞娘服裝，完全沒有防禦力，上面似乎安裝有一種奇怪的藥物散發設備，穿著它的人會不受控制的性慾高漲。</Cinder_Apparel_Exotic.description>
+  
+  <Cinder_Apparel_GhostCloak.label>幽靈斗篷</Cinder_Apparel_GhostCloak.label>
+  <Cinder_Apparel_GhostCloak.description>一件奇怪的斗篷，看起來像是某種萬聖節服裝。</Cinder_Apparel_GhostCloak.description>
+  
+  <Cinder_Apparel_GhostUnderwear.label>幽靈</Cinder_Apparel_GhostUnderwear.label>
+  <Cinder_Apparel_GhostUnderwear.description>一件奇怪的鏤空內衣，完全沒有防禦力，但很能修飾身體曲線。上面似乎安裝有一種奇怪的藥物散發設備，穿著它的人會不受控制的性慾高漲。</Cinder_Apparel_GhostUnderwear.description>
+  
+   <Cinder_Apparel_MaidCostume.label>女僕</Cinder_Apparel_MaidCostume.label>
+  <Cinder_Apparel_MaidCostume.description>一套精緻的特殊女僕裝，布料很少，完全沒有防禦力，上面似乎安裝有一種奇怪的藥物散發設備，穿著它的人會不受控制的性慾高漲。</Cinder_Apparel_MaidCostume.description>
+  
+  <Cinder_Apparel_NightService.label>夜間服務</Cinder_Apparel_NightService.label>
+  <Cinder_Apparel_NightService.description>一件覆蓋全身的絲質緊身衣，只需要摸一下質感就能讓人想入非非，完全沒有防禦力，上面似乎安裝有一種奇怪的藥物散發設備，穿著它的人會不受控制的性慾高漲。</Cinder_Apparel_NightService.description>
+  
+  <Cinder_Apparel_Projection.label>投影</Cinder_Apparel_Projection.label>
+  <Cinder_Apparel_Projection.description>一套富有科技感的投影服，但奇怪的是，半透明的投影沒有遮住任何東西。上面似乎安裝有一種奇怪的藥物散發設備，穿著它的人會不受控制的性慾高漲。</Cinder_Apparel_Projection.description>
 </LanguageData>

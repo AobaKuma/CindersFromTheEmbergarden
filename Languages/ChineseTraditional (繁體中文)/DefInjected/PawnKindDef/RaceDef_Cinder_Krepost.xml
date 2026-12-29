@@ -1,10 +1,10 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: eroded"Krepost" -->
   <Cinder_Mech_Krepost.label>墓碑</Cinder_Mech_Krepost.label>
   
-  <Cinder_Mech_Tombstone.label>仿制墓碑</Cinder_Mech_Tombstone.label>
+  <Cinder_Mech_Tombstone.label>仿製墓碑</Cinder_Mech_Tombstone.label>
   
-  <Cinder_Mech_MPTombstone.label>量产墓碑</Cinder_Mech_MPTombstone.label>
+  <Cinder_Mech_MPTombstone.label>量產墓碑</Cinder_Mech_MPTombstone.label>
 </LanguageData>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   <Cinder_EquivalentDispersal_EmotionalImbalance.label>情感失衡</Cinder_EquivalentDispersal_EmotionalImbalance.label>
   <Cinder_EquivalentDispersal_EmotionalImbalance.description>此人的腦結構被偉力改動，從此此人的快樂與痛苦都變得不可預測\n\n實際效果：\n- 每條正面心情組在 -10 到 30 之間隨機\n- 每條負面心情組在 -30 到 10 之間隨機</Cinder_EquivalentDispersal_EmotionalImbalance.description>
@@ -32,18 +32,12 @@
   <Cinder_DeathStillness.description>此人的軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 語言能力 ×50%</Cinder_DeathStillness.description>
   <Cinder_DeathStillness.degreeDatas.0.label>死寂</Cinder_DeathStillness.degreeDatas.0.label>
   <Cinder_DeathStillness.degreeDatas.0.description>{PAWN_nameDef}從漫長的痛苦與迷惘中重回現實，{PAWN_possessive}軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，{PAWN_pronoun}不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 語言能力 ×50%</Cinder_DeathStillness.degreeDatas.0.description>
-  <Cinder_DeathStillness.degreeDatas.death_stillness.label>死寂</Cinder_DeathStillness.degreeDatas.death_stillness.label>
-  <Cinder_DeathStillness.degreeDatas.death_stillness.description>{PAWN_nameDef}從漫長的痛苦與迷惘中重回現實，{PAWN_possessive}軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，{PAWN_pronoun}不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 語言能力 ×50%</Cinder_DeathStillness.degreeDatas.death_stillness.description>
   <Cinder_Rage.label>暴怒</Cinder_Rage.label>
   <Cinder_Rage.description>此人的軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 打架幾率係數 ×200%\n- 暴力崩潰係數 ×200%\n- 操作能力 ×80%</Cinder_Rage.description>
-  <Cinder_Rage.degreeDatas.0.label>暴怒</Cinder_Rage.degreeDatas.0.label>
-  <Cinder_Rage.degreeDatas.0.description>{PAWN_nameDef}從龐大難以想象的憤怒中重回現實，{PAWN_possessive}軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，{PAWN_pronoun}不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 打架幾率係數 ×200%\n- 暴力崩潰係數 ×200%\n- 操作能力 ×80%</Cinder_Rage.degreeDatas.0.description>
   <Cinder_Rage.degreeDatas.rage.label>暴怒</Cinder_Rage.degreeDatas.rage.label>
   <Cinder_Rage.degreeDatas.rage.description>{PAWN_nameDef}從龐大難以想象的憤怒中重回現實，{PAWN_possessive}軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，{PAWN_pronoun}不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 打架幾率係數 ×200%\n- 暴力崩潰係數 ×200%\n- 操作能力 ×80%</Cinder_Rage.degreeDatas.rage.description>
   <Cinder_HollowShell.label>空殼</Cinder_HollowShell.label>
   <Cinder_HollowShell.description>此人的軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 永遠無法對他人產生看法\n- 不會打架</Cinder_HollowShell.description>
-  <Cinder_HollowShell.degreeDatas.0.label>空殼</Cinder_HollowShell.degreeDatas.0.label>
-  <Cinder_HollowShell.degreeDatas.0.description>{PAWN_nameDef}從無盡的孤獨中重回現實，{PAWN_possessive}軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，{PAWN_pronoun}不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 永遠無法對他人產生看法\n- 不會打架</Cinder_HollowShell.degreeDatas.0.description>
   <Cinder_HollowShell.degreeDatas.hollow_shell.label>空殼</Cinder_HollowShell.degreeDatas.hollow_shell.label>
   <Cinder_HollowShell.degreeDatas.hollow_shell.description>{PAWN_nameDef}從無盡的孤獨中重回現實，{PAWN_possessive}軀體在噩夢般的改造中被扭曲，現在已被偉力重塑，{PAWN_pronoun}不再能被變成黑暗超凡變種。\n\n- 無法被執行食屍鬼手術\n- 無法變為黑暗超凡變種\n- 無法從事簡單工作與研究工作\n- 永遠無法對他人產生看法\n- 不會打架</Cinder_HollowShell.degreeDatas.hollow_shell.description>
 </LanguageData>

@@ -162,7 +162,7 @@ namespace Embergarden
 
 
         public override string CompLabelPrefix => Unlocked ? Props.unlockedString : null;
-        public override string CompLabelInBracketsExtra => $"{healPerDay} HP/d";
+        public override string CompLabelInBracketsExtra => "Cinder_Regen_HPPerDay".Translate(healPerDay).ToString();
     }
 
     public class HediffCompProperties_Regen : HediffCompProperties

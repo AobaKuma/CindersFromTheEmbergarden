@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_Debug_Resolution_NoResolution>Cinder test: no player Resolution found.</Cinder_Debug_Resolution_NoResolution>
+  <Cinder_Debug_Resolution_NoTarget>Cinder test: the Resolution has no current research target.</Cinder_Debug_Resolution_NoTarget>
+  <Cinder_Debug_Resolution_Completed>Cinder test: completed {0} ({1}).</Cinder_Debug_Resolution_Completed>
+  <Cinder_Debug_Resolution_NoUnfinished>Cinder test: no unfinished research projects.</Cinder_Debug_Resolution_NoUnfinished>
+  <Cinder_Debug_Resolution_PickerTitle>Cinder test: Resolution research</Cinder_Debug_Resolution_PickerTitle>
+  <Cinder_Debug_Resolution_PickerIntro>Select a research category for the Resolution. DMS sealed projects are under Occultech; Anomaly projects are under Anomaly. Hidden/undiscovered projects are included.</Cinder_Debug_Resolution_PickerIntro>
+  <Cinder_Debug_Resolution_AllProjectsOption>All research projects [{0}]</Cinder_Debug_Resolution_AllProjectsOption>
+  <Cinder_Debug_Resolution_Cancel>Cancel</Cinder_Debug_Resolution_Cancel>
+  <Cinder_Debug_Resolution_NoUnfinishedInCategory>Cinder test: no unfinished projects in this category.</Cinder_Debug_Resolution_NoUnfinishedInCategory>
+  <Cinder_Debug_Resolution_HeaderAll>All research projects</Cinder_Debug_Resolution_HeaderAll>
+  <Cinder_Debug_Resolution_HeaderCategory>Research category: {0}</Cinder_Debug_Resolution_HeaderCategory>
+  <Cinder_Debug_Resolution_PickerPrompt>Select the technology the Resolution should investigate next.</Cinder_Debug_Resolution_PickerPrompt>
+  <Cinder_Debug_Resolution_FlagKnowledge> [knowledge]</Cinder_Debug_Resolution_FlagKnowledge>
+  <Cinder_Debug_Resolution_FlagHidden> [hidden]</Cinder_Debug_Resolution_FlagHidden>
+  <Cinder_Debug_Resolution_AlreadyFinished>Cinder test: that project is already finished.</Cinder_Debug_Resolution_AlreadyFinished>
+  <Cinder_Debug_Resolution_TargetSet>Cinder test: Resolution target set to {0} ({1}).</Cinder_Debug_Resolution_TargetSet>
+  <Cinder_Debug_Resolution_BackToCategories>Back to categories</Cinder_Debug_Resolution_BackToCategories>
+  <Cinder_Regen_HPPerDay>{0} HP/d</Cinder_Regen_HPPerDay>
+  <Cinder_Regen_RechargeSeconds>({0}s)</Cinder_Regen_RechargeSeconds>
+</LanguageData>

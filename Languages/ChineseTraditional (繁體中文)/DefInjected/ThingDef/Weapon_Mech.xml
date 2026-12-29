@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: exoskeleton gun -->
@@ -6,8 +6,6 @@
   <!-- EN: TODO -->
   <Cinder_MechGun_EXOGun.description>一種輕型大口徑機炮，用於對付輕裝甲目標。</Cinder_MechGun_EXOGun.description>
   <!-- EN: exoskeleton gun -->
-  <Cinder_MechGun_EXOGun.verbs.Verb_ShootCE.label>輕型機炮</Cinder_MechGun_EXOGun.verbs.Verb_ShootCE.label>
-  
   <!-- UNUSED -->
   <Cinder_MechGun_EXOGun.verbs.Verb_Shoot.label>輕型機炮</Cinder_MechGun_EXOGun.verbs.Verb_Shoot.label>
   
@@ -16,8 +14,6 @@
   <!-- EN: TODO -->
   <Cinder_MechGun_GiantHEATRifle.description>一種可以連發的巨型破甲彈發射器，被用於裝在戰爭打擊者上。</Cinder_MechGun_GiantHEATRifle.description>
   <!-- EN: giant HEAT rifle -->
-  <Cinder_MechGun_GiantHEATRifle.verbs.Verb_ShootCE.label>巨型破甲彈步槍</Cinder_MechGun_GiantHEATRifle.verbs.Verb_ShootCE.label>
-  
   <!-- UNUSED -->
   <Cinder_MechGun_GiantHEATRifle.verbs.Verb_Shoot.label>巨型破甲彈步槍</Cinder_MechGun_GiantHEATRifle.verbs.Verb_Shoot.label>
   
@@ -26,8 +22,6 @@
   <!-- EN: TODO -->
   <Cinder_MechGun_GiantMiniGun.description>一種用於防空/攔截火力的轉管機炮。</Cinder_MechGun_GiantMiniGun.description>
   <!-- EN: giant minigun -->
-  <Cinder_MechGun_GiantMiniGun.verbs.Verb_ArcSprayCE.label>速射機炮</Cinder_MechGun_GiantMiniGun.verbs.Verb_ArcSprayCE.label>
-  
   <!-- UNUSED -->
   <Cinder_MechGun_GiantMiniGun.verbs.Verb_ArcSprayProjectile.label>速射機炮</Cinder_MechGun_GiantMiniGun.verbs.Verb_ArcSprayProjectile.label>
   

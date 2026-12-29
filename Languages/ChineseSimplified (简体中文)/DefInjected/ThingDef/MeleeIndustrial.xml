@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: electric scythe -->
@@ -6,7 +6,6 @@
   <!-- EN: An electric ultrasonic sickle used for rapid cutting of flesh and blood, and can also be used for harvesting crops. -->
   <Cinder_ElectricScythe.description>一种用于快速切割血肉的电超声镰刀，也可用于收割作物。</Cinder_ElectricScythe.description>
   <!-- EN: handle -->
-  <Cinder_ElectricScythe.tools.handle.label>把手</Cinder_ElectricScythe.tools.handle.label>
   <!-- EN: edge -->
   <Cinder_ElectricScythe.tools.edge.label>刀刃</Cinder_ElectricScythe.tools.edge.label>
   

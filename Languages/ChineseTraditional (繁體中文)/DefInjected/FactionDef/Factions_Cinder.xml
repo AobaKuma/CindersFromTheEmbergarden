@@ -1,23 +1,23 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: new site -->
-  <Cinder_PlayerFaction.label>新站点</Cinder_PlayerFaction.label>
+  <Cinder_PlayerFaction.label>新站點</Cinder_PlayerFaction.label>
   <!-- EN: A newly established fleet supply station. -->
-  <Cinder_PlayerFaction.description>一个新建立的补给站。</Cinder_PlayerFaction.description>
+  <Cinder_PlayerFaction.description>一個新建立的補給站。</Cinder_PlayerFaction.description>
   <!-- EN: leader -->
-  <Cinder_PlayerFaction.leaderTitle>领袖</Cinder_PlayerFaction.leaderTitle>
+  <Cinder_PlayerFaction.leaderTitle>領袖</Cinder_PlayerFaction.leaderTitle>
   <!-- EN: Colonist -->
   <Cinder_PlayerFaction.pawnSingular>殖民者</Cinder_PlayerFaction.pawnSingular>
   <!-- EN: Colonist -->
   <Cinder_PlayerFaction.pawnsPlural>殖民者</Cinder_PlayerFaction.pawnsPlural>
   
   <!-- EN: new site -->
-  <Cinder_PlayerFactionB.label>新站点</Cinder_PlayerFactionB.label>
+  <Cinder_PlayerFactionB.label>新站點</Cinder_PlayerFactionB.label>
   <!-- EN: An attacked convoy. -->
-  <Cinder_PlayerFactionB.description>一个被袭击的补给车队</Cinder_PlayerFactionB.description>
+  <Cinder_PlayerFactionB.description>一個被襲擊的補給車隊</Cinder_PlayerFactionB.description>
   <!-- EN: leader -->
-  <Cinder_PlayerFactionB.leaderTitle>领袖</Cinder_PlayerFactionB.leaderTitle>
+  <Cinder_PlayerFactionB.leaderTitle>領袖</Cinder_PlayerFactionB.leaderTitle>
   <!-- EN: Colonist -->
   <Cinder_PlayerFactionB.pawnSingular>殖民者</Cinder_PlayerFactionB.pawnSingular>
   <!-- EN: Colonist -->

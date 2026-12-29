@@ -1,12 +1,11 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: electric scythe -->
-  <Cinder_ElectricScythe.label>高周波镰刀</Cinder_ElectricScythe.label>
+  <Cinder_ElectricScythe.label>高週波鐮刀</Cinder_ElectricScythe.label>
   <!-- EN: An electric ultrasonic sickle used for rapid cutting of flesh and blood, and can also be used for harvesting crops. -->
-  <Cinder_ElectricScythe.description>一种用于快速切割血肉的电超声镰刀，也可用于收割作物。</Cinder_ElectricScythe.description>
+  <Cinder_ElectricScythe.description>一種用於快速切割血肉的電超聲鐮刀，也可用於收割作物。</Cinder_ElectricScythe.description>
   <!-- EN: handle -->
-  <Cinder_ElectricScythe.tools.handle.label>把手</Cinder_ElectricScythe.tools.handle.label>
   <!-- EN: edge -->
   <Cinder_ElectricScythe.tools.edge.label>刀刃</Cinder_ElectricScythe.tools.edge.label>
   
@@ -14,18 +13,18 @@
   <Cinder_ElectricScythe.tools.point.label>尖端</Cinder_ElectricScythe.tools.point.label>
   
   <!-- EN: impact breaker -->
-  <Cinder_ImpactBreaker.label>冲击锤</Cinder_ImpactBreaker.label>
+  <Cinder_ImpactBreaker.label>衝擊錘</Cinder_ImpactBreaker.label>
   <!-- EN: A breaking hammer used for heavy armored targets and can also be used to smash stones. -->
-  <Cinder_ImpactBreaker.description>用于重型装甲目标的破碎锤，也可用于粉碎石头。</Cinder_ImpactBreaker.description>
+  <Cinder_ImpactBreaker.description>用於重型裝甲目標的破碎錘，也可用於粉碎石頭。</Cinder_ImpactBreaker.description>
   <!-- EN: head -->
-  <Cinder_ImpactBreaker.tools.head.label>头</Cinder_ImpactBreaker.tools.head.label>
+  <Cinder_ImpactBreaker.tools.head.label>頭</Cinder_ImpactBreaker.tools.head.label>
   
       <!-- EN: impact breaker -->
-  <Cinder_HighFrequencySaw.label>高周波锯</Cinder_HighFrequencySaw.label>
+  <Cinder_HighFrequencySaw.label>高週波鋸</Cinder_HighFrequencySaw.label>
   <!-- EN: A breaking hammer used for heavy armored targets and can also be used to smash stones. -->
-  <Cinder_HighFrequencySaw.description>一把轻便，坚固，锋利的高频震动锯，是用于战争的小型动力武器，也是一把趁手的工具，锯体由无定形聚合物制成，可以承受住大力劈砍，锯刃会在挥动时锯开轻型装甲。</Cinder_HighFrequencySaw.description>
+  <Cinder_HighFrequencySaw.description>一把輕便，堅固，鋒利的高頻震動鋸，是用於戰爭的小型動力武器，也是一把趁手的工具，鋸體由無定形聚合物製成，可以承受住大力劈砍，鋸刃會在揮動時鋸開輕型裝甲。</Cinder_HighFrequencySaw.description>
   <!-- EN: head -->
-   <Cinder_HighFrequencySaw.tools.edge.label>锯刃</Cinder_HighFrequencySaw.tools.edge.label>
+   <Cinder_HighFrequencySaw.tools.edge.label>鋸刃</Cinder_HighFrequencySaw.tools.edge.label>
   
-  <Cinder_HighFrequencySaw.tools.point.label>锯刃尖端</Cinder_HighFrequencySaw.tools.point.label>
+  <Cinder_HighFrequencySaw.tools.point.label>鋸刃尖端</Cinder_HighFrequencySaw.tools.point.label>
 </LanguageData>

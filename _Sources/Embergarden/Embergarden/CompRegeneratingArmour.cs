@@ -132,9 +132,19 @@ namespace Embergarden
             Hitpoints = MaxHitpoints;
         }
 
-        public override string BarLabel => ticksUntilRecharge > 0
-            ? $"{Hitpoints:F1} / {MaxHitpoints} ({Mathf.CeilToInt((float)ticksUntilRecharge / GenTicks.TicksPerRealSecond)}s)"
-            : base.BarLabel;
+        public override string BarLabel
+        {
+            get
+            {
+                if (ticksUntilRecharge <= 0)
+                {
+                    return base.BarLabel;
+                }
+
+                int seconds = Mathf.CeilToInt((float)ticksUntilRecharge / GenTicks.TicksPerRealSecond);
+                return $"{Hitpoints:F1} / {MaxHitpoints} " + "Cinder_Regen_RechargeSeconds".Translate(seconds).ToString();
+            }
+        }
 
         protected override void OnDepleted()
         {

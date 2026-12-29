@@ -192,6 +192,7 @@ namespace Embergarden
         }
     }
 
+    [StaticConstructorOnStartup]
     internal sealed class ActiveDefenseDeviceGizmo : Gizmo
     {
         private const float Width = 160f;

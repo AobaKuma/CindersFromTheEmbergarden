@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: Heavy armor application -->
@@ -32,11 +32,11 @@
     <li>subject_gerund->separat amorphous polymer</li>
   -->
   <Cinder_Separation.generalRules.rulesStrings>
-    <li>subject->分離</li>
-    <li>subject_story->從奇怪的扭曲混合物質中分離出裝甲板</li>
-    <li>subject_story->從無定形聚合物中分離出一些有燒焦氣味的肉</li>
-    <li>subject_story->探索無定形聚合物的應用</li>
-    <li>subject_gerund->分無定形聚合物</li>
+    <li>subject-&gt;分離</li>
+    <li>subject_story-&gt;從奇怪的扭曲混合物質中分離出裝甲板</li>
+    <li>subject_story-&gt;從無定形聚合物中分離出一些有燒焦氣味的肉</li>
+    <li>subject_story-&gt;探索無定形聚合物的應用</li>
+    <li>subject_gerund-&gt;分無定形聚合物</li>
   </Cinder_Separation.generalRules.rulesStrings>
   
   <!-- EN: Shaped charges -->
@@ -51,11 +51,11 @@
     <li>subject_gerund->manufacturing Shaped Charges</li>
   -->
   <Cinder_ShapedCharges.generalRules.rulesStrings>
-    <li>subject->聚能裝藥</li>
-    <li>subject->破甲彈頭</li>
-    <li>subject_story->門羅效應原理分析</li>
-    <li>subject_story->製造威力強大的HEAT穿甲彈</li>
-    <li>subject_gerund->製造聚能裝藥炸彈</li>
+    <li>subject-&gt;聚能裝藥</li>
+    <li>subject-&gt;破甲彈頭</li>
+    <li>subject_story-&gt;門羅效應原理分析</li>
+    <li>subject_story-&gt;製造威力強大的HEAT穿甲彈</li>
+    <li>subject_gerund-&gt;製造聚能裝藥炸彈</li>
   </Cinder_ShapedCharges.generalRules.rulesStrings>
   
   <!-- EN: Tentacle mechanism application -->
@@ -75,12 +75,12 @@
     <li>subject_gerund->make some immovable buildings move automatically</li>
   -->
   <Cinder_TentacleMechanism.generalRules.rulesStrings>
-    <li>subject->觸手機構</li>
-    <li>subject->行走機構</li>
-    <li>subject->軍事觸手應用</li>
-    <li>subject_story->修改一些不能移動的炮塔，使其能夠自行改變部署位置，以便炮塔能夠配合部隊的攻擊</li>
-    <li>subject_story->與輪式、履帶式和機械行走完全不同的運動方式，噪音低，通行能力強</li>
-    <li>subject_gerund->使一些不可移動的建築物自動移動</li>
+    <li>subject-&gt;觸手機構</li>
+    <li>subject-&gt;行走機構</li>
+    <li>subject-&gt;軍事觸手應用</li>
+    <li>subject_story-&gt;修改一些不能移動的炮塔，使其能夠自行改變部署位置，以便炮塔能夠配合部隊的攻擊</li>
+    <li>subject_story-&gt;與輪式、履帶式和機械行走完全不同的運動方式，噪音低，通行能力強</li>
+    <li>subject_gerund-&gt;使一些不可移動的建築物自動移動</li>
   </Cinder_TentacleMechanism.generalRules.rulesStrings>
   
   <!-- EN: Large walking mechanism -->
@@ -101,12 +101,12 @@
     <li>subject_gerund->Can manufacture erosion and regeneration agents with unstable effects</li>
   -->
   <Cinder_TwistedPharmacology.generalRules.rulesStrings>
-    <li>subject->扭曲藥劑學</li>
-    <li>subject->侵蝕藥劑</li>
-    <li>subject_story->不同物料配比對藥物療效的影響研究</li>
-    <li>subject_story->探究施法者的技能來源</li>
-    <li>subject_story->尋找提高無定形聚合物再生能力的方法</li>
-    <li>subject_gerund->可以製造效果不穩定的侵蝕劑和再生劑</li>
+    <li>subject-&gt;扭曲藥劑學</li>
+    <li>subject-&gt;侵蝕藥劑</li>
+    <li>subject_story-&gt;不同物料配比對藥物療效的影響研究</li>
+    <li>subject_story-&gt;探究施法者的技能來源</li>
+    <li>subject_story-&gt;尋找提高無定形聚合物再生能力的方法</li>
+    <li>subject_gerund-&gt;可以製造效果不穩定的侵蝕劑和再生劑</li>
   </Cinder_TwistedPharmacology.generalRules.rulesStrings>
   
   <!-- EN: War attacker -->

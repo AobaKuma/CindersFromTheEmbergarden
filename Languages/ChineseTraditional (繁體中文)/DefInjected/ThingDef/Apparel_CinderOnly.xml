@@ -1,69 +1,51 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: broken ghoul unit gear -->
-  <Cinder_Apparel_BrokenGhoulUnitGear.label>破损尸鬼单位装备</Cinder_Apparel_BrokenGhoulUnitGear.label>
+  <Cinder_Apparel_BrokenGhoulUnitGear.label>破損屍鬼單位裝備</Cinder_Apparel_BrokenGhoulUnitGear.label>
   <!-- EN: A set of broken Ghoul unit gear, with armor full of holes and weaker defense than before, and will slow down the wearer's movement speedIt can be obtained by dismantling the Ghoul unit gear, the only benefit is that this thing is worthless, and the raiders won't even glance at it. -->
-  <Cinder_Apparel_BrokenGhoulUnitGear.description>一套破损的尸鬼单位装备，盔甲上布满了孔洞，防御力比以前弱，会减缓佩戴者的移动速度。可以通过拆卸尸鬼单位的装备来获得，唯一的好处是这东西毫无价值，袭击者甚至不会看它一眼。</Cinder_Apparel_BrokenGhoulUnitGear.description>
+  <Cinder_Apparel_BrokenGhoulUnitGear.description>一套破損的屍鬼單位裝備，盔甲上佈滿了孔洞，防禦力比以前弱，會減緩佩戴者的移動速度。可以通過拆卸屍鬼單位的裝備來獲得，唯一的好處是這東西毫無價值，襲擊者甚至不會看它一眼。</Cinder_Apparel_BrokenGhoulUnitGear.description>
   
   <!-- EN: commemorative -->
-  <Cinder_Apparel_Commemorative.label>纪念</Cinder_Apparel_Commemorative.label>
+  <Cinder_Apparel_Commemorative.label>紀念</Cinder_Apparel_Commemorative.label>
   <!-- EN: A gorgeous dress used to commemorate someone, decorated with some metal pieces. -->
-  <Cinder_Apparel_Commemorative.description>纪念某人的华丽连衣裙，点缀着一些金属片装饰。</Cinder_Apparel_Commemorative.description>
+  <Cinder_Apparel_Commemorative.description>紀念某人的華麗連衣裙，點綴著一些金屬片裝飾。</Cinder_Apparel_Commemorative.description>
   
   <!-- EN: exotic -->
-  <Cinder_Apparel_Exotic.label>异域</Cinder_Apparel_Exotic.label>
   <!-- EN: A exotic dancer costume, completely defenseless.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido. -->
-  <Cinder_Apparel_Exotic.description>一条异域风情的舞娘服装，完全没有防御力，上面似乎安装有一种奇怪的药物散发设备，穿着它的人会不受控制的性欲高涨。</Cinder_Apparel_Exotic.description>
-  
   <!-- EN: ghost clock -->
-  <Cinder_Apparel_GhostCloak.label>幽灵斗篷</Cinder_Apparel_GhostCloak.label>
   <!-- EN: A strange cloak, completely defenseless, looks like some kind of Halloween costume. -->
-  <Cinder_Apparel_GhostCloak.description>一件奇怪的斗篷，看起来像是某种万圣节服装。</Cinder_Apparel_GhostCloak.description>
-  
   <!-- EN: ghost -->
-  <Cinder_Apparel_GhostUnderwear.label>幽灵</Cinder_Apparel_GhostUnderwear.label>
   <!-- EN: A strange hollow out skirt underwear, completely defenseless, but very capable of adorning the body.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido. -->
-  <Cinder_Apparel_GhostUnderwear.description>一件奇怪的镂空内衣，完全没有防御力，但很能修饰身体曲线。上面似乎安装有一种奇怪的药物散发设备，穿着它的人会不受控制的性欲高涨。</Cinder_Apparel_GhostUnderwear.description>
-  
   <!-- EN: ghoul unit gear -->
-  <Cinder_Apparel_GhoulUnitGear.label>尸鬼单位装备</Cinder_Apparel_GhoulUnitGear.label>
+  <Cinder_Apparel_GhoulUnitGear.label>屍鬼單位裝備</Cinder_Apparel_GhoulUnitGear.label>
   <!-- EN: The heavy armor suit of the Ghoul unit, which uses artificial muscles and amorphous polymers to form a sturdy suit, allows the Ghoul unit to charge without damage under fire suppression. -->
-  <Cinder_Apparel_GhoulUnitGear.description>一套尸鬼单位使用的重装甲装备，使用人造肌肉和无定形聚合物组合成坚固的装甲，使尸鬼单位在面对火力压制时不受伤害。</Cinder_Apparel_GhoulUnitGear.description>
+  <Cinder_Apparel_GhoulUnitGear.description>一套屍鬼單位使用的重裝甲裝備，使用人造肌肉和無定形聚合物組合成堅固的裝甲，使屍鬼單位在面對火力壓制時不受傷害。</Cinder_Apparel_GhoulUnitGear.description>
   
   <!-- EN: maid -->
-  <Cinder_Apparel_MaidCostume.label>女仆</Cinder_Apparel_MaidCostume.label>
   <!-- EN: A delicate special maid outfit, using very little fabric, completely defenseless.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido. -->
-  <Cinder_Apparel_MaidCostume.description>一套精致的特殊女仆装，布料很少，完全没有防御力，上面似乎安装有一种奇怪的药物散发设备，穿着它的人会不受控制的性欲高涨。</Cinder_Apparel_MaidCostume.description>
-  
   <!-- EN: night service -->
-  <Cinder_Apparel_NightService.label>夜间服务</Cinder_Apparel_NightService.label>
   <!-- EN: A silk tight fitting garment that covers the whole body, the touch alone makes one daydream, completely defenseless.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido. -->
-  <Cinder_Apparel_NightService.description>一件覆盖全身的丝质紧身衣，只需要摸一下质感就能让人想入非非，完全没有防御力，上面似乎安装有一种奇怪的药物散发设备，穿着它的人会不受控制的性欲高涨。</Cinder_Apparel_NightService.description>
-  
   <!-- EN: projection -->
-  <Cinder_Apparel_Projection.label>投影</Cinder_Apparel_Projection.label>
   <!-- EN: A futuristic projection costume, but strangely enough, the semi transparent projection doesn't seem to cover anything.It seems that there is some strange device installed on it, and the person wearing it will enter a state of heightened libido. -->
-  <Cinder_Apparel_Projection.description>一套富有科技感的投影服，但奇怪的是，半透明的投影没有遮住任何东西。上面似乎安装有一种奇怪的药物散发设备，穿着它的人会不受控制的性欲高涨。</Cinder_Apparel_Projection.description>
-  
   <!-- EN: snowy night -->
   <Cinder_Apparel_SnowyNight.label>雪夜</Cinder_Apparel_SnowyNight.label>
   <!-- EN: A traditional style dress，often worn in winter. -->
-  <Cinder_Apparel_SnowyNight.description>一套传统风格连衣裙，常在冬天穿着。</Cinder_Apparel_SnowyNight.description>
+  <Cinder_Apparel_SnowyNight.description>一套傳統風格連衣裙，常在冬天穿著。</Cinder_Apparel_SnowyNight.description>
   
   <!-- EN: snowy night shawl -->
   <Cinder_Apparel_SnowyNightShawl.label>雪夜披肩</Cinder_Apparel_SnowyNightShawl.label>
   <!-- EN: A traditional style shawl，often worn in winter. -->
-  <Cinder_Apparel_SnowyNightShawl.description>一件传统风格披肩，常在冬天穿着。</Cinder_Apparel_SnowyNightShawl.description>
+  <Cinder_Apparel_SnowyNightShawl.description>一件傳統風格披肩，常在冬天穿著。</Cinder_Apparel_SnowyNightShawl.description>
   
   <!-- EN: starry -->
   <Cinder_Apparel_Starry.label>星空</Cinder_Apparel_Starry.label>
   <!-- EN: A traditional style dress adorned with starry patterns, often worn in summer. -->
-  <Cinder_Apparel_Starry.description>一套传统风格连衣裙，上面点缀着星空图案，常在夏天穿着。</Cinder_Apparel_Starry.description>
+  <Cinder_Apparel_Starry.description>一套傳統風格連衣裙，上面點綴著星空圖案，常在夏天穿著。</Cinder_Apparel_Starry.description>
   
   <!-- EN: starry shawl -->
   <Cinder_Apparel_StarryShawl.label>星空披肩</Cinder_Apparel_StarryShawl.label>
   <!-- EN: A traditional style shawl adorned with starry patterns, often worn in summer. -->
-  <Cinder_Apparel_StarryShawl.description>一件传统风格披肩，上面点缀着星空图案，常在夏天穿着。</Cinder_Apparel_StarryShawl.description>
+  <Cinder_Apparel_StarryShawl.description>一件傳統風格披肩，上面點綴著星空圖案，常在夏天穿著。</Cinder_Apparel_StarryShawl.description>
   
 </LanguageData>

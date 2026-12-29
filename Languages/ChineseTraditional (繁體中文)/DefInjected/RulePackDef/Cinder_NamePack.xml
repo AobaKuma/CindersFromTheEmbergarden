@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN:
@@ -11,13 +11,13 @@
     <li>BrigadeType->Tranquil</li>
   -->
   <Cinder_Cradle.rulePack.rulesStrings>
-    <li>r_name->[BrigadeType][complex]</li>
-    <li>complex->摇篮</li>
-    <li>complex->花园</li>
-    <li>BrigadeType->凋零</li>
-    <li>BrigadeType->灰烬</li>
-    <li>BrigadeType->余烬</li>
-    <li>BrigadeType->静谧</li>
+    <li>r_name-&gt;[BrigadeType][complex]</li>
+    <li>complex-&gt;搖籃</li>
+    <li>complex-&gt;花園</li>
+    <li>BrigadeType-&gt;凋零</li>
+    <li>BrigadeType-&gt;灰燼</li>
+    <li>BrigadeType-&gt;餘燼</li>
+    <li>BrigadeType-&gt;靜謐</li>
   </Cinder_Cradle.rulePack.rulesStrings>
   
   <!-- EN:
@@ -60,43 +60,43 @@
     <li>BrigadeNum2->9th</li>
   -->
   <Cinder_LanternFleet.rulePack.rulesStrings>
-    <li>r_name-> [BrigadeNum0][BrigadeNum1][BrigadeNum2][BrigadeType][complex]</li>
-    <li>complex->战斗群</li>
-    <li>complex->船团</li>
-    <li>complex->舰队</li>
-    <li>BrigadeType->突击</li>
-    <li>BrigadeType->探索</li>
-    <li>BrigadeType->运输</li>
-    <li>BrigadeType->物流</li>
-    <li>BrigadeNum0->第1</li>
-    <li>BrigadeNum0->第2</li>
-    <li>BrigadeNum0->第3</li>
-    <li>BrigadeNum0->第4</li>
-    <li>BrigadeNum0->第5</li>
-    <li>BrigadeNum0->第6</li>
-    <li>BrigadeNum0->第7</li>
-    <li>BrigadeNum0->第8</li>
-    <li>BrigadeNum0->第9</li>
-    <li>BrigadeNum1->0</li>
-    <li>BrigadeNum1->1</li>
-    <li>BrigadeNum1->2</li>
-    <li>BrigadeNum1->3</li>
-    <li>BrigadeNum1->4</li>
-    <li>BrigadeNum1->5</li>
-    <li>BrigadeNum1->6</li>
-    <li>BrigadeNum1->7</li>
-    <li>BrigadeNum1->8</li>
-    <li>BrigadeNum1->9</li>
-    <li>BrigadeNum2->0</li>
-    <li>BrigadeNum2->1</li>
-    <li>BrigadeNum2->2</li>
-    <li>BrigadeNum2->3</li>
-    <li>BrigadeNum2->4</li>
-    <li>BrigadeNum2->5</li>
-    <li>BrigadeNum2->6</li>
-    <li>BrigadeNum2->7</li>
-    <li>BrigadeNum2->8</li>
-    <li>BrigadeNum2->9</li>
+    <li>r_name-&gt; [BrigadeNum0][BrigadeNum1][BrigadeNum2][BrigadeType][complex]</li>
+    <li>complex-&gt;戰鬥群</li>
+    <li>complex-&gt;船團</li>
+    <li>complex-&gt;艦隊</li>
+    <li>BrigadeType-&gt;突擊</li>
+    <li>BrigadeType-&gt;探索</li>
+    <li>BrigadeType-&gt;運輸</li>
+    <li>BrigadeType-&gt;物流</li>
+    <li>BrigadeNum0-&gt;第1</li>
+    <li>BrigadeNum0-&gt;第2</li>
+    <li>BrigadeNum0-&gt;第3</li>
+    <li>BrigadeNum0-&gt;第4</li>
+    <li>BrigadeNum0-&gt;第5</li>
+    <li>BrigadeNum0-&gt;第6</li>
+    <li>BrigadeNum0-&gt;第7</li>
+    <li>BrigadeNum0-&gt;第8</li>
+    <li>BrigadeNum0-&gt;第9</li>
+    <li>BrigadeNum1-&gt;0</li>
+    <li>BrigadeNum1-&gt;1</li>
+    <li>BrigadeNum1-&gt;2</li>
+    <li>BrigadeNum1-&gt;3</li>
+    <li>BrigadeNum1-&gt;4</li>
+    <li>BrigadeNum1-&gt;5</li>
+    <li>BrigadeNum1-&gt;6</li>
+    <li>BrigadeNum1-&gt;7</li>
+    <li>BrigadeNum1-&gt;8</li>
+    <li>BrigadeNum1-&gt;9</li>
+    <li>BrigadeNum2-&gt;0</li>
+    <li>BrigadeNum2-&gt;1</li>
+    <li>BrigadeNum2-&gt;2</li>
+    <li>BrigadeNum2-&gt;3</li>
+    <li>BrigadeNum2-&gt;4</li>
+    <li>BrigadeNum2-&gt;5</li>
+    <li>BrigadeNum2-&gt;6</li>
+    <li>BrigadeNum2-&gt;7</li>
+    <li>BrigadeNum2-&gt;8</li>
+    <li>BrigadeNum2-&gt;9</li>
   </Cinder_LanternFleet.rulePack.rulesStrings>
   
   <!-- EN:
@@ -129,33 +129,33 @@
     <li>Number->8</li>
   -->
   <Cinder_LanternFleetBase.rulePack.rulesStrings>
-    <li>r_name->[Number][Number][complexAdj][Type]</li>
-    <li>Type->突击舰</li>
-    <li>Type->侦察舰</li>
-    <li>Type->轰炸舰</li>
-    <li>Type->补给舰</li>
-    <li>Type->黑隐特勤舰</li>
-    <li>Type->重型拦截舰</li>
-    <li>Type->母舰</li>
-    <li>Type->无畏舰</li>
-    <li>Type->装甲舰</li>
-    <li>Type->工业旗舰</li>
-    <li>complexAdj->秘密</li>
-    <li>complexAdj->古老</li>
-    <li>complexAdj->古代</li>
-    <li>complexAdj->隐蔽</li>
-    <li>complexAdj->尘封</li>
-    <li>complexAdj->危险</li>
-    <li>complexAdj->隐藏</li>
-    <li>Number->0</li>
-    <li>Number->1</li>
-    <li>Number->2</li>
-    <li>Number->3</li>
-    <li>Number->4</li>
-    <li>Number->5</li>
-    <li>Number->6</li>
-    <li>Number->7</li>
-    <li>Number->8</li>
+    <li>r_name-&gt;[Number][Number][complexAdj][Type]</li>
+    <li>Type-&gt;突擊艦</li>
+    <li>Type-&gt;偵察艦</li>
+    <li>Type-&gt;轟炸艦</li>
+    <li>Type-&gt;補給艦</li>
+    <li>Type-&gt;黑隱特勤艦</li>
+    <li>Type-&gt;重型攔截艦</li>
+    <li>Type-&gt;母艦</li>
+    <li>Type-&gt;無畏艦</li>
+    <li>Type-&gt;裝甲艦</li>
+    <li>Type-&gt;工業旗艦</li>
+    <li>complexAdj-&gt;秘密</li>
+    <li>complexAdj-&gt;古老</li>
+    <li>complexAdj-&gt;古代</li>
+    <li>complexAdj-&gt;隱蔽</li>
+    <li>complexAdj-&gt;塵封</li>
+    <li>complexAdj-&gt;危險</li>
+    <li>complexAdj-&gt;隱藏</li>
+    <li>Number-&gt;0</li>
+    <li>Number-&gt;1</li>
+    <li>Number-&gt;2</li>
+    <li>Number-&gt;3</li>
+    <li>Number-&gt;4</li>
+    <li>Number-&gt;5</li>
+    <li>Number-&gt;6</li>
+    <li>Number-&gt;7</li>
+    <li>Number-&gt;8</li>
   </Cinder_LanternFleetBase.rulePack.rulesStrings>
   
   <!-- EN:
@@ -175,20 +175,20 @@
     <li>r_memberName->Believer</li>
   -->
   <Cinder_NamerIdeo.rulePack.rulesStrings>
-    <li>r_ideoName->[CinderIdeoFirst]</li>
-    <li>CinderIdeoFirst->灯火</li>
-    <li>CinderIdeoFirst->救赎</li>
-    <li>CinderIdeoFirst->余辉</li>
-    <li>CinderIdeoFirst->余火</li>
-    <li>CinderIdeoFirst->星光</li>
-    <li>CinderIdeoFirst->火种</li>
-    <li>CinderIdeoFirst->炭火</li>
-    <li>CinderIdeoFirst->辉光</li>
-    <li>CinderIdeoFirst->微光</li>
-    <li>r_ideoAdjective->[CinderIdeoFirst]</li>
-    <li>hyphenPrefix->绝望的</li>
-    <li>r_memberName->追随者</li>
-    <li>r_memberName->信徒</li>
+    <li>r_ideoName-&gt;[CinderIdeoFirst]</li>
+    <li>CinderIdeoFirst-&gt;燈火</li>
+    <li>CinderIdeoFirst-&gt;救贖</li>
+    <li>CinderIdeoFirst-&gt;餘輝</li>
+    <li>CinderIdeoFirst-&gt;餘火</li>
+    <li>CinderIdeoFirst-&gt;星光</li>
+    <li>CinderIdeoFirst-&gt;火種</li>
+    <li>CinderIdeoFirst-&gt;炭火</li>
+    <li>CinderIdeoFirst-&gt;輝光</li>
+    <li>CinderIdeoFirst-&gt;微光</li>
+    <li>r_ideoAdjective-&gt;[CinderIdeoFirst]</li>
+    <li>hyphenPrefix-&gt;絕望的</li>
+    <li>r_memberName-&gt;追隨者</li>
+    <li>r_memberName-&gt;信徒</li>
   </Cinder_NamerIdeo.rulePack.rulesStrings>
   
   <!-- EN:
@@ -201,13 +201,13 @@
     <li>CinderLeader->Redeemer</li>
   -->
   <Cinder_NamerLeader.rulePack.rulesStrings>
-    <li>r_leaderTitle->[CinderLeader]</li>
-    <li>CinderLeader->煽动者</li>
-    <li>CinderLeader->提灯人</li>
-    <li>CinderLeader->指引者</li>
-    <li>CinderLeader->系火者</li>
-    <li>CinderLeader->火炬手</li>
-    <li>CinderLeader->救赎</li>
+    <li>r_leaderTitle-&gt;[CinderLeader]</li>
+    <li>CinderLeader-&gt;煽動者</li>
+    <li>CinderLeader-&gt;提燈人</li>
+    <li>CinderLeader-&gt;指引者</li>
+    <li>CinderLeader-&gt;系火者</li>
+    <li>CinderLeader-&gt;火炬手</li>
+    <li>CinderLeader-&gt;救贖</li>
   </Cinder_NamerLeader.rulePack.rulesStrings>
   
 </LanguageData>

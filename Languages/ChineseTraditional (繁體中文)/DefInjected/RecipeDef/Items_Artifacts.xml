@@ -1,45 +1,45 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: make erosion agent -->
-  <Make_Cinder_ErosionAgent.label>调制侵蚀药剂</Make_Cinder_ErosionAgent.label>
+  <Make_Cinder_ErosionAgent.label>調製侵蝕藥劑</Make_Cinder_ErosionAgent.label>
   <!-- EN: Make erosion agent. -->
-  <Make_Cinder_ErosionAgent.description>调制侵蚀药剂</Make_Cinder_ErosionAgent.description>
+  <Make_Cinder_ErosionAgent.description>調製侵蝕藥劑</Make_Cinder_ErosionAgent.description>
   <!-- EN: Making erosion agent. -->
-  <Make_Cinder_ErosionAgent.jobString>正在调制侵蚀药剂</Make_Cinder_ErosionAgent.jobString>
+  <Make_Cinder_ErosionAgent.jobString>正在調製侵蝕藥劑</Make_Cinder_ErosionAgent.jobString>
   
   <!-- EN: make extra armour plates -->
-  <Make_Cinder_ExtraArmour.label>制作附加装甲板</Make_Cinder_ExtraArmour.label>
+  <Make_Cinder_ExtraArmour.label>製作附加裝甲板</Make_Cinder_ExtraArmour.label>
   <!-- EN: Make extra armour plates. -->
-  <Make_Cinder_ExtraArmour.description>制作附加装甲板</Make_Cinder_ExtraArmour.description>
+  <Make_Cinder_ExtraArmour.description>製作附加裝甲板</Make_Cinder_ExtraArmour.description>
   <!-- EN: Making extra armour plates. -->
-  <Make_Cinder_ExtraArmour.jobString>正在制作附加装甲板</Make_Cinder_ExtraArmour.jobString>
+  <Make_Cinder_ExtraArmour.jobString>正在製作附加裝甲板</Make_Cinder_ExtraArmour.jobString>
   
   <!-- EN: make extra armour plates -->
-  <Make_Cinder_HeavyExtraArmour.label>制作重型装甲板</Make_Cinder_HeavyExtraArmour.label>
+  <Make_Cinder_HeavyExtraArmour.label>製作重型裝甲板</Make_Cinder_HeavyExtraArmour.label>
   <!-- EN: Make extra armour plates. -->
-  <Make_Cinder_HeavyExtraArmour.description>制作重型装甲板</Make_Cinder_HeavyExtraArmour.description>
+  <Make_Cinder_HeavyExtraArmour.description>製作重型裝甲板</Make_Cinder_HeavyExtraArmour.description>
   <!-- EN: Making extra armour plates. -->
-  <Make_Cinder_HeavyExtraArmour.jobString>正在制作重型装甲板</Make_Cinder_HeavyExtraArmour.jobString>
+  <Make_Cinder_HeavyExtraArmour.jobString>正在製作重型裝甲板</Make_Cinder_HeavyExtraArmour.jobString>
   
   <!-- EN: make regenerated enhanced serum -->
-  <Make_Cinder_RegeneratedEnhancedSerum.label>调制再生血清</Make_Cinder_RegeneratedEnhancedSerum.label>
+  <Make_Cinder_RegeneratedEnhancedSerum.label>調製再生血清</Make_Cinder_RegeneratedEnhancedSerum.label>
   <!-- EN: Make regenerated enhanced serum. -->
-  <Make_Cinder_RegeneratedEnhancedSerum.description>调制再生血清</Make_Cinder_RegeneratedEnhancedSerum.description>
+  <Make_Cinder_RegeneratedEnhancedSerum.description>調製再生血清</Make_Cinder_RegeneratedEnhancedSerum.description>
   <!-- EN: Making regenerated enhanced serum. -->
-  <Make_Cinder_RegeneratedEnhancedSerum.jobString>正在调制再生血清</Make_Cinder_RegeneratedEnhancedSerum.jobString>
+  <Make_Cinder_RegeneratedEnhancedSerum.jobString>正在調製再生血清</Make_Cinder_RegeneratedEnhancedSerum.jobString>
   
      <!-- EN: make regenerated enhanced serum -->
-  <Make_5Cinder_RegeneratedEnhancedSerum.label>用机械液制作再生血清</Make_5Cinder_RegeneratedEnhancedSerum.label>
+  <Make_5Cinder_RegeneratedEnhancedSerum.label>用機械液製作再生血清</Make_5Cinder_RegeneratedEnhancedSerum.label>
   <!-- EN: Make regenerated enhanced serum. -->
-  <Make_5Cinder_RegeneratedEnhancedSerum.description>用机械液制作再生血清</Make_5Cinder_RegeneratedEnhancedSerum.description>
+  <Make_5Cinder_RegeneratedEnhancedSerum.description>用機械液製作再生血清</Make_5Cinder_RegeneratedEnhancedSerum.description>
   <!-- EN: Making regenerated enhanced serum. -->
-  <Make_5Cinder_RegeneratedEnhancedSerum.jobString>正在用机械液制作再生血清</Make_5Cinder_RegeneratedEnhancedSerum.jobString>
+  <Make_5Cinder_RegeneratedEnhancedSerum.jobString>正在用機械液製作再生血清</Make_5Cinder_RegeneratedEnhancedSerum.jobString>
   
        <!-- EN: make regenerated enhanced serum -->
-  <Make_Cinder_BurntStrangeMeat.label>剁碎无定形聚合物来获得烧焦怪肉</Make_Cinder_BurntStrangeMeat.label>
+  <Make_Cinder_BurntStrangeMeat.label>剁碎無定形聚合物來獲得燒焦怪肉</Make_Cinder_BurntStrangeMeat.label>
   <!-- EN: Make regenerated enhanced serum. -->
-  <Make_Cinder_BurntStrangeMeat.description>从聚合物中分离烧焦怪肉</Make_Cinder_BurntStrangeMeat.description>
+  <Make_Cinder_BurntStrangeMeat.description>從聚合物中分離燒焦怪肉</Make_Cinder_BurntStrangeMeat.description>
   <!-- EN: Making regenerated enhanced serum. -->
-  <Make_Cinder_BurntStrangeMeat.jobString>正在从聚合物中分离烧焦怪肉</Make_Cinder_BurntStrangeMeat.jobString>
+  <Make_Cinder_BurntStrangeMeat.jobString>正在從聚合物中分離燒焦怪肉</Make_Cinder_BurntStrangeMeat.jobString>
 </LanguageData>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN:
@@ -10,36 +10,36 @@
     <li>study->\n\nYou can unlock subsequent technologies by studying [reward_label].</li>
   -->
   <Cinder_Boss.questContentRules.rulesStrings>
-    <li>bossDefeatedLetterLabel->[escortees0_label]已被击败</li>
-    <li>bossDefeatedStudyChipLetterText->[defeated][study][manufacture]</li>
-    <li>bossDefeatedLetterText->[defeated][manufacture]</li>
-    <li>defeated->The hostile [escortees0_label]已被击败并且掉落了[reward_label]!</li>
-    <li>manufacture->\n\n这个装甲版可以被任何人使用，能够抵挡子弹.</li>
-    <li>study->\n\n你可以通过研究[reward_label]解锁科技.</li>
+    <li>bossDefeatedLetterLabel-&gt;[escortees0_label]已被擊敗</li>
+    <li>bossDefeatedStudyChipLetterText-&gt;[defeated][study][manufacture]</li>
+    <li>bossDefeatedLetterText-&gt;[defeated][manufacture]</li>
+    <li>defeated-&gt;The hostile [escortees0_label]已被擊敗並且掉落了[reward_label]!</li>
+    <li>manufacture-&gt;\n\n這個裝甲版可以被任何人使用，能夠抵擋子彈.</li>
+    <li>study-&gt;\n\n你可以通過研究[reward_label]解鎖科技.</li>
   </Cinder_Boss.questContentRules.rulesStrings>
   <!-- EN:
     <li>questDescription->bossgroup</li>
   -->
   <Cinder_Boss.questDescriptionRules.rulesStrings>
-    <li>questDescription->boss波次</li>
+    <li>questDescription-&gt;boss波次</li>
   </Cinder_Boss.questDescriptionRules.rulesStrings>
   <!-- EN:
     <li>questName->bossgroup</li>
   -->
   <Cinder_Boss.questNameRules.rulesStrings>
-    <li>questDescription->boss波次</li>
+    <li>questDescription-&gt;boss波次</li>
   </Cinder_Boss.questNameRules.rulesStrings>
   <!-- EN: Combat unit is approaching. -->
-  <Cinder_Boss.root.AlertBossgroupIncoming>战斗单位正在接近</Cinder_Boss.root.AlertBossgroupIncoming>
+  <Cinder_Boss.root.AlertBossgroupIncoming>戰鬥單位正在接近</Cinder_Boss.root.AlertBossgroupIncoming>
   <!-- EN: Combat unit is approaching. -->
-  <Cinder_Boss.root.AlertBossgroupIncomingDesc>战斗单位正在接近</Cinder_Boss.root.AlertBossgroupIncomingDesc>
+  <Cinder_Boss.root.AlertBossgroupIncomingDesc>戰鬥單位正在接近</Cinder_Boss.root.AlertBossgroupIncomingDesc>
   <!-- EN: combat unit arrived！ -->
-  <Cinder_Boss.root.LetterBossgroupArrived>战斗单位已经抵达！</Cinder_Boss.root.LetterBossgroupArrived>
+  <Cinder_Boss.root.LetterBossgroupArrived>戰鬥單位已經抵達！</Cinder_Boss.root.LetterBossgroupArrived>
   <!-- EN: Your forged signal has been sent out, and the combat unit is about to arrive,please prepare for battle. -->
-  <Cinder_Boss.root.LetterBossgroupSummoned>你的伪造信号已经发射，战斗单位正在接近，请做好战斗准备</Cinder_Boss.root.LetterBossgroupSummoned>
+  <Cinder_Boss.root.LetterBossgroupSummoned>你的偽造信號已經發射，戰鬥單位正在接近，請做好戰鬥準備</Cinder_Boss.root.LetterBossgroupSummoned>
   <!-- EN: combat unit arrived. -->
-  <Cinder_Boss.root.LetterLabelBossgroupArrived>战斗单位已经抵达。</Cinder_Boss.root.LetterLabelBossgroupArrived>
+  <Cinder_Boss.root.LetterLabelBossgroupArrived>戰鬥單位已經抵達。</Cinder_Boss.root.LetterLabelBossgroupArrived>
   <!-- EN: The combat unit has been summoned -->
-  <Cinder_Boss.root.LetterLabelBossgroupSummoned>战斗单位已被召唤。</Cinder_Boss.root.LetterLabelBossgroupSummoned>
+  <Cinder_Boss.root.LetterLabelBossgroupSummoned>戰鬥單位已被召喚。</Cinder_Boss.root.LetterLabelBossgroupSummoned>
   
 </LanguageData>

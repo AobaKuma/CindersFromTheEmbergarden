@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_StorySettingsCategory>餘燼花園：敘事者</Cinder_StorySettingsCategory>
+  <Cinder_StorySettingsIntro>暖霧以漫長的休養期與極高壓的連續戰鬥期交替講述故事。</Cinder_StorySettingsIntro>
+  <Cinder_EmberWarden_CalmName>「慈悲」暖霧</Cinder_EmberWarden_CalmName>
+  <Cinder_EmberWarden_CalmDescription>廢墟地下室診所的失憶少女，她對殖民地的故事充滿溫柔，但災難與悲劇的降臨不會因為誰的意志而改變。暖霧以漫長的休養期與極高壓的連續戰鬥期交替講述故事。\n\n極端的事件與頻繁的高壓戰鬥會在戰鬥期不斷發生，做好準備。</Cinder_EmberWarden_CalmDescription>
+  <Cinder_EmberWarden_BattleName>「哀慟」暖霧</Cinder_EmberWarden_BattleName>
+  <Cinder_EmberWarden_BattleDescription>拔出利刃保護殖民地的煙燼少女，戰爭與災難已經來臨，仁慈與溫柔不是抵抗敵人的武器。\n\n極端的事件與頻繁的高壓戰鬥會在戰鬥期不斷發生，做好準備。</Cinder_EmberWarden_BattleDescription>
+  <Cinder_CalmMinDays>平靜期最短天數：{0} 天</Cinder_CalmMinDays>
+  <Cinder_CalmMaxDays>平靜期最長天數：{0} 天</Cinder_CalmMaxDays>
+  <Cinder_CalmVeryShortPrompt>你願意給她多長的喘息時間？</Cinder_CalmVeryShortPrompt>
+  <Cinder_ResetStorySettings>恢復默認時長</Cinder_ResetStorySettings>
+  <Cinder_DefaultReply>...</Cinder_DefaultReply>
+  <Cinder_BattleFallback>這是一個默認回退文本，如果你看到這個，請彙報</Cinder_BattleFallback>
+  <Cinder_CalmFallback>這是一個默認回退文本，如果你看到這個，請彙報</Cinder_CalmFallback>
+</LanguageData>

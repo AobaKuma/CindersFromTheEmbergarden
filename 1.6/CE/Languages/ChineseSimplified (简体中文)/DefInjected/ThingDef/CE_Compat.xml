@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>M81A “橡树” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>
+  <Cinder_MechGun_2A90A.verbs.Verb_ShootCE.label>2A90A “偏流” 57mm 机炮</Cinder_MechGun_2A90A.verbs.Verb_ShootCE.label>
+  <Ammo_127x108mm_Erosion.label>12.7x108mm 机枪弹 (侵蚀弹)</Ammo_127x108mm_Erosion.label>
+  <Ammo_127x108mm_Erosion.description>许多重机枪与反器材步枪使用的大口径子弹</Ammo_127x108mm_Erosion.description>
+  <Bullet_127x108mm_Erosion.label>12.7x108mm 机枪弹 (侵蚀弹)</Bullet_127x108mm_Erosion.label>
+  <Ammo_127x55mm_Erosion.label>12.7x55mm 步枪弹 (侵蚀弹)</Ammo_127x55mm_Erosion.label>
+  <Ammo_127x55mm_Erosion.description>专为压制火力设计的大口径亚音速突击步枪子弹。</Ammo_127x55mm_Erosion.description>
+  <Bullet_127x55mm_Erosion.label>12.7x55mm 步枪弹 (侵蚀弹)</Bullet_127x55mm_Erosion.label>
+  <Ammo_145x114mm_Erosion.label>14.5x114mm 反器材步枪弹 (侵蚀弹)</Ammo_145x114mm_Erosion.label>
+  <Ammo_145x114mm_Erosion.description>老式的反坦克步枪弹，最初是为AT步枪设计的，它也被许多重机枪使用。</Ammo_145x114mm_Erosion.description>
+  <Bullet_145x114mm_Erosion.label>14.5x114mm 反器材步枪弹 (侵蚀弹)</Bullet_145x114mm_Erosion.label>
+  <Ammo_303British_Erosion.label>.303 英国制式步枪弹 (侵蚀弹)</Ammo_303British_Erosion.label>
+  <Ammo_303British_Erosion.description>大型步枪子弹，主要用于过时的栓动式步枪中。</Ammo_303British_Erosion.description>
+  <Bullet_303British_Erosion.label>.303 英国制式步枪弹 (侵蚀弹)</Bullet_303British_Erosion.label>
+  <Ammo_44Magnum_Erosion.label>.44 马格南手枪弹 (侵蚀弹)</Ammo_44Magnum_Erosion.label>
+  <Ammo_44Magnum_Erosion.description>古老的左轮手枪弹药.</Ammo_44Magnum_Erosion.description>
+  <Bullet_44Magnum_Erosion.label>.44 马格南手枪弹 (侵蚀弹)</Bullet_44Magnum_Erosion.label>
+  <Bullet_44Magnum_HV_Erosion.label>.44 马格南手枪弹 (侵蚀弹)</Bullet_44Magnum_HV_Erosion.label>
+  <Ammo_45ACP_Erosion.label>.45 ACP手枪弹 (侵蚀弹)</Ammo_45ACP_Erosion.label>
+  <Ammo_45ACP_Erosion.description>手枪弹，因其高于平均水平的停止能力而受到青睐。</Ammo_45ACP_Erosion.description>
+  <Bullet_45ACP_Erosion.label>.45 ACP手枪弹 (侵蚀弹)</Bullet_45ACP_Erosion.label>
+  <Bullet_45ACP_Erosion.projectile.genericLabelOverride>.45 ACP手枪弹 (侵蚀弹)</Bullet_45ACP_Erosion.projectile.genericLabelOverride>
+  <Ammo_46x30mm_CinderErosion.label>4.6x30mm 手枪弹 (侵蚀弹)</Ammo_46x30mm_CinderErosion.label>
+  <Ammo_46x30mm_CinderErosion.description>这种高速手枪弹药是专门为反军事人员设计的，用于穿透防弹衣。</Ammo_46x30mm_CinderErosion.description>
+  <Bullet_46x30mm_CinderErosion.label>4.6x30mm 手枪弹 (侵蚀弹)</Bullet_46x30mm_CinderErosion.label>
+  <Ammo_473x33mmCaseless_Erosion.label>4.73x33mm 无壳弹 (侵蚀弹)</Ammo_473x33mmCaseless_Erosion.label>
+  <Ammo_473x33mmCaseless_Erosion.description>用固体推进剂包裹弹丸的无壳子弹。</Ammo_473x33mmCaseless_Erosion.description>
+  <Bullet_473x33mmCaseless_Erosion.label>4.73x33mm 无壳弹 (侵蚀弹)</Bullet_473x33mmCaseless_Erosion.label>
+  <Ammo_50BMG_Erosion.label>.50 BMG机枪弹 (侵蚀弹)</Ammo_50BMG_Erosion.label>
+  <Ammo_50BMG_Erosion.description>许多重机枪和反器材步枪使用的大口径子弹。</Ammo_50BMG_Erosion.description>
+  <Bullet_50BMG_Erosion.label>.50 BMG机枪弹 (侵蚀弹)</Bullet_50BMG_Erosion.label>
+  <Ammo_545x39mmSoviet_Erosion.label>5.45x39mm 苏联制式步枪弹 (侵蚀弹)</Ammo_545x39mmSoviet_Erosion.label>
+  <Ammo_545x39mmSoviet_Erosion.description>小型高速步枪子弹，用于各种突击步枪。</Ammo_545x39mmSoviet_Erosion.description>
+  <Bullet_545x39mmSoviet_Erosion.label>5.45x39mm 苏联制式步枪弹 (侵蚀弹)</Bullet_545x39mmSoviet_Erosion.label>
+  <Bullet_545x39mmSoviet_Erosion_SB.label>5.45x39mm 苏联制式步枪弹 (侵蚀弹)</Bullet_545x39mmSoviet_Erosion_SB.label>
+  <Ammo_556x45mmNATO_Erosion.label>5.56x45mm 北约标准步枪弹 (侵蚀弹)</Ammo_556x45mmNATO_Erosion.label>
+  <Ammo_556x45mmNATO_Erosion.description>小型高速步枪子弹，用于各种突击步枪。</Ammo_556x45mmNATO_Erosion.description>
+  <Bullet_556x45mmNATO_Erosion.label>5.56x45mm 北约标准步枪弹 (侵蚀弹)</Bullet_556x45mmNATO_Erosion.label>
+  <Bullet_556x45mmNATO_Erosion_SB.label>5.56x45mm 北约标准步枪弹 (侵蚀弹)</Bullet_556x45mmNATO_Erosion_SB.label>
+  <Ammo_58x42mmDBP10_Erosion.label>5.8x42mm DBP10步枪弹 (侵蚀弹)</Ammo_58x42mmDBP10_Erosion.label>
+  <Ammo_58x42mmDBP10_Erosion.description>小型高速步枪子弹，用于各种突击步枪。</Ammo_58x42mmDBP10_Erosion.description>
+  <Bullet_58x42mmDBP10_Erosion.label>5.8x42mm DBP10步枪弹 (侵蚀弹)</Bullet_58x42mmDBP10_Erosion.label>
+  <Ammo_5x50mmCaseless_AP.label>5x50mm 无壳弹(穿甲弹)</Ammo_5x50mmCaseless_AP.label>
+  <Ammo_5x50mmCaseless_AP.description>用固体推进剂包裹弹丸的子弹。</Ammo_5x50mmCaseless_AP.description>
+  <Ammo_5x50mmCaseless_Erosion.label>5x50mm 无壳弹(侵蚀弹)</Ammo_5x50mmCaseless_Erosion.label>
+  <Ammo_5x50mmCaseless_Erosion.description>用固体推进剂包裹弹丸的子弹。</Ammo_5x50mmCaseless_Erosion.description>
+  <Ammo_5x50mmCaseless_FMJ.label>5x50mm 无壳弹(全金属被甲弹)</Ammo_5x50mmCaseless_FMJ.label>
+  <Ammo_5x50mmCaseless_FMJ.description>用固体推进剂包裹弹丸的子弹。</Ammo_5x50mmCaseless_FMJ.description>
+  <Ammo_5x50mmCaseless_HE.label>5x50mm 无壳弹(穿甲高爆弹)</Ammo_5x50mmCaseless_HE.label>
+  <Ammo_5x50mmCaseless_HE.description>用固体推进剂包裹弹丸的子弹。</Ammo_5x50mmCaseless_HE.description>
+  <Ammo_5x50mmCaseless_HP.label>5x50mm 无壳弹(空尖弹)</Ammo_5x50mmCaseless_HP.label>
+  <Ammo_5x50mmCaseless_HP.description>用固体推进剂包裹弹丸的子弹。</Ammo_5x50mmCaseless_HP.description>
+  <Ammo_5x50mmCaseless_Incendiary.label>5x50mm 无壳弹(穿甲燃烧弹)</Ammo_5x50mmCaseless_Incendiary.label>
+  <Ammo_5x50mmCaseless_Incendiary.description>用固体推进剂包裹弹丸的子弹。</Ammo_5x50mmCaseless_Incendiary.description>
+  <Bullet_5x50mmCaseless_AP.label>5x50mm 无壳弹(穿甲弹)</Bullet_5x50mmCaseless_AP.label>
+  <Bullet_5x50mmCaseless_AP_HV.label>5x50mm 无壳弹(穿甲弹)</Bullet_5x50mmCaseless_AP_HV.label>
+  <Bullet_5x50mmCaseless_AP_LV.label>5x50mm 无壳弹(穿甲弹)</Bullet_5x50mmCaseless_AP_LV.label>
+  <Bullet_5x50mmCaseless_Erosion.label>5x50mm 无壳弹 (侵蚀弹)</Bullet_5x50mmCaseless_Erosion.label>
+  <Bullet_5x50mmCaseless_Erosion_HV.label>5x50mm 无壳弹 (侵蚀弹)</Bullet_5x50mmCaseless_Erosion_HV.label>
+  <Bullet_5x50mmCaseless_Erosion_LV.label>5x50mm 无壳弹 (侵蚀弹)</Bullet_5x50mmCaseless_Erosion_LV.label>
+  <Bullet_5x50mmCaseless_FMJ.label>5x50mm 无壳弹(全金属被甲弹)</Bullet_5x50mmCaseless_FMJ.label>
+  <Bullet_5x50mmCaseless_FMJ_HV.label>5x50mm 无壳弹(全金属被甲弹)</Bullet_5x50mmCaseless_FMJ_HV.label>
+  <Bullet_5x50mmCaseless_FMJ_LV.label>5x50mm 无壳弹(全金属被甲弹)</Bullet_5x50mmCaseless_FMJ_LV.label>
+  <Bullet_5x50mmCaseless_HE.label>5x50mm 无壳弹(穿甲高爆弹)</Bullet_5x50mmCaseless_HE.label>
+  <Bullet_5x50mmCaseless_HE_HV.label>5x50mm 无壳弹(穿甲高爆弹)</Bullet_5x50mmCaseless_HE_HV.label>
+  <Bullet_5x50mmCaseless_HE_LV.label>5x50mm 无壳弹(穿甲高爆弹)</Bullet_5x50mmCaseless_HE_LV.label>
+  <Bullet_5x50mmCaseless_HP.label>5x50mm 无壳弹(空尖弹)</Bullet_5x50mmCaseless_HP.label>
+  <Bullet_5x50mmCaseless_HP_HV.label>5x50mm 无壳弹(空尖弹)</Bullet_5x50mmCaseless_HP_HV.label>
+  <Bullet_5x50mmCaseless_HP_LV.label>5x50mm 无壳弹(空尖弹)</Bullet_5x50mmCaseless_HP_LV.label>
+  <Bullet_5x50mmCaseless_Incendiary.label>5x50mm 无壳弹(穿甲燃烧弹)</Bullet_5x50mmCaseless_Incendiary.label>
+  <Bullet_5x50mmCaseless_Incendiary_HV.label>5x50mm 无壳弹(穿甲燃烧弹)</Bullet_5x50mmCaseless_Incendiary_HV.label>
+  <Bullet_5x50mmCaseless_Incendiary_LV.label>5x50mm 无壳弹(穿甲燃烧弹)</Bullet_5x50mmCaseless_Incendiary_LV.label>
+  <Ammo_762x39mmSoviet_Erosion.label>7.62x39mm 苏联制式步枪弹 (侵蚀弹)</Ammo_762x39mmSoviet_Erosion.label>
+  <Ammo_762x39mmSoviet_Erosion.description>中威力步枪子弹，用于各种突击步枪。</Ammo_762x39mmSoviet_Erosion.description>
+  <Bullet_762x39mmSoviet_Erosion.label>7.62x39mm 苏联制式步枪弹 (侵蚀弹)</Bullet_762x39mmSoviet_Erosion.label>
+  <Bullet_762x39mmSoviet_Erosion_SB.label>7.62x39mm 苏联制式步枪弹 (侵蚀弹)</Bullet_762x39mmSoviet_Erosion_SB.label>
+  <Ammo_762x51mmNATO_Erosion.label>7.62x51mm 北约标准步枪弹 (侵蚀弹)</Ammo_762x51mmNATO_Erosion.label>
+  <Ammo_762x51mmNATO_Erosion.description>机枪、狙击步枪和偶尔使用的突击步枪中使用的大型步枪子弹。</Ammo_762x51mmNATO_Erosion.description>
+  <Bullet_762x51mmNATO_Erosion.label>7.62x51mm 北约标准步枪弹 (侵蚀弹)</Bullet_762x51mmNATO_Erosion.label>
+  <Ammo_762x54mmR_Erosion.label>7.62x54mmR 步枪弹 (侵蚀弹)</Ammo_762x54mmR_Erosion.label>
+  <Ammo_762x54mmR_Erosion.description>用于许多机枪、手动栓式枪械和狙击步枪的凸缘式步枪子弹。</Ammo_762x54mmR_Erosion.description>
+  <Bullet_762x54mmR_Erosion.label>7.62x54mmR 步枪弹 (侵蚀弹)</Bullet_762x54mmR_Erosion.label>
+  <CinderBullet_Shell_ErosionCE.label>侵蚀弹</CinderBullet_Shell_ErosionCE.label>
+  <CinderShell_ErosionCE.label>侵蚀弹</CinderShell_ErosionCE.label>
+  <CinderShell_ErosionCE.description>一种使用无定形聚合物作为炸药的爆炸性炮弹，在爆炸过程中会侵蚀受影响敌人的盔甲，导致他们遭受更高的后续伤害。可以从迫击炮上发射，或作为陷阱安装。被损坏时爆炸。</CinderShell_ErosionCE.description>
+  <Ammo_9x19mmPara_Erosion.label>9x19mm 帕拉贝鲁姆手枪弹 (侵蚀弹)</Ammo_9x19mmPara_Erosion.label>
+  <Ammo_9x19mmPara_Erosion.description>常规手枪与冲锋枪使用的弹药</Ammo_9x19mmPara_Erosion.description>
+  <Bullet_9x19mmPara_Erosion.label>9x19mm 帕拉贝鲁姆手枪弹 (侵蚀弹)</Bullet_9x19mmPara_Erosion.label>
+  <Bullet_9x19mmParaSD_Erosion.label>9x19mm 帕拉贝鲁姆手枪弹 (侵蚀弹)</Bullet_9x19mmParaSD_Erosion.label>
+  <Ammo_AntiMateriel_Erosion.label>反器材步枪弹(侵蚀弹)</Ammo_AntiMateriel_Erosion.label>
+  <Ammo_AntiMateriel_Erosion.description>重机枪和反器材步枪使用的大口径子弹。</Ammo_AntiMateriel_Erosion.description>
+  <Cinder_ErodedAutocannon.comps.Comp_TurretTransformableCE.defaultDesc>命令炮塔“站起”并重新部署。</Cinder_ErodedAutocannon.comps.Comp_TurretTransformableCE.defaultDesc>
+  <Cinder_ErodedAutocannon.comps.Comp_TurretTransformableCE.defaultLabel>切换为行走模式</Cinder_ErodedAutocannon.comps.Comp_TurretTransformableCE.defaultLabel>
+  <Cinder_ErodedSniperBase.comps.Comp_TurretTransformableCE.defaultDesc>命令炮塔“站起”并重新部署。</Cinder_ErodedSniperBase.comps.Comp_TurretTransformableCE.defaultDesc>
+  <Cinder_ErodedSniperBase.comps.Comp_TurretTransformableCE.defaultLabel>切换为行走模式</Cinder_ErodedSniperBase.comps.Comp_TurretTransformableCE.defaultLabel>
+  <Cinder_GunErodedAutocannon.verbs.Verb_ShootCE.label>被侵蚀的自动炮</Cinder_GunErodedAutocannon.verbs.Verb_ShootCE.label>
+  <Cinder_GunErodedSniper.verbs.Verb_ShootCE.label>被侵蚀的铀弹加农炮</Cinder_GunErodedSniper.verbs.Verb_ShootCE.label>
+  <Cinder_GunRocketswarmLauncher.verbs.Verb_ShootMortarCE.label>集群火箭发射器</Cinder_GunRocketswarmLauncher.verbs.Verb_ShootMortarCE.label>
+  <Cinder_RocketswarmLauncher.comps.Comp_TurretTransformableCE.defaultDesc>命令炮塔“站起”并重新部署。</Cinder_RocketswarmLauncher.comps.Comp_TurretTransformableCE.defaultDesc>
+  <Cinder_RocketswarmLauncher.comps.Comp_TurretTransformableCE.defaultLabel>切换为行走模式</Cinder_RocketswarmLauncher.comps.Comp_TurretTransformableCE.defaultLabel>
+  <Cinder_TacticalTurret.comps.Comp_TurretTransformableCE.defaultDesc>命令炮塔“站起”并重新部署。</Cinder_TacticalTurret.comps.Comp_TurretTransformableCE.defaultDesc>
+  <Cinder_TacticalTurret.comps.Comp_TurretTransformableCE.defaultLabel>切换为行走模式</Cinder_TacticalTurret.comps.Comp_TurretTransformableCE.defaultLabel>
+  <Cinder_TacticalTurretGun.verbs.Verb_ShootCE.label>战术炮塔</Cinder_TacticalTurretGun.verbs.Verb_ShootCE.label>
+  <Ammo_Pistol_Erosion.label>手枪弹(侵蚀弹)</Ammo_Pistol_Erosion.label>
+  <Ammo_Pistol_Erosion.description>各种手枪和冲锋枪使用的普通手枪子弹。</Ammo_Pistol_Erosion.description>
+  <Ammo_PistolMagnum_Erosion.label>马格南手枪弹(侵蚀弹)</Ammo_PistolMagnum_Erosion.label>
+  <Ammo_PistolMagnum_Erosion.description>主要为左轮手枪设计的大威力手枪弹药。</Ammo_PistolMagnum_Erosion.description>
+  <Cinder_PEG.label>塑胶炸弹</Cinder_PEG.label>
+  <Cinder_PEG.description>一种由无定形聚合物制成的高能炸弹，能够有效的摧毁设施与建筑。</Cinder_PEG.description>
+  <Cinder_PEG.tools.Body.label>弹体</Cinder_PEG.tools.Body.label>
+  <Cinder_Dragonslayer.verbs.Verb_ShootCE.label>猎龙大弓</Cinder_Dragonslayer.verbs.Verb_ShootCE.label>
+  <Cinder_Flint50A.verbs.Verb_ShootCE.label>火石反器材步枪</Cinder_Flint50A.verbs.Verb_ShootCE.label>
+  <Cinder_Magistrate.verbs.Verb_ShootCE.label>判官霰弹枪</Cinder_Magistrate.verbs.Verb_ShootCE.label>
+  <Cinder_MP12A.verbs.Verb_ShootCE.label>针式PDW</Cinder_MP12A.verbs.Verb_ShootCE.label>
+  <Cinder_PCX33A.verbs.Verb_ShootCE.label>衔尾蛇步枪</Cinder_PCX33A.verbs.Verb_ShootCE.label>
+  <Cinder_FumeGreatsword.verbs.Verb_ShootCE.label>漫烟大剑</Cinder_FumeGreatsword.verbs.Verb_ShootCE.label>
+  <Ammo_Rifle_Erosion.label>步枪弹(侵蚀弹)</Ammo_Rifle_Erosion.label>
+  <Ammo_Rifle_Erosion.description>机枪、狙击步枪和战斗步枪中使用的大型步枪子弹。</Ammo_Rifle_Erosion.description>
+  <Ammo_RifleIntermediate_Erosion.label>中间威力步枪弹(侵蚀弹)</Ammo_RifleIntermediate_Erosion.label>
+  <Ammo_RifleIntermediate_Erosion.description>中等威力步枪弹药，主要用于突击步枪。</Ammo_RifleIntermediate_Erosion.description>
+  <Cinder_MechGun_EXOGun.verbs.Verb_ShootCE.label>轻型自动炮</Cinder_MechGun_EXOGun.verbs.Verb_ShootCE.label>
+  <Cinder_MechGun_GiantHEATRifle.verbs.Verb_ShootCE.label>巨型破甲弹步枪</Cinder_MechGun_GiantHEATRifle.verbs.Verb_ShootCE.label>
+  <Cinder_MechGun_GiantMiniGun.verbs.Verb_ArcSprayCE.label>速射机炮</Cinder_MechGun_GiantMiniGun.verbs.Verb_ArcSprayCE.label>
+  <Cinder_Mounted_AA.verbs.Verb_ShootCE.label>霰弹武器舱</Cinder_Mounted_AA.verbs.Verb_ShootCE.label>
+  <Cinder_Mounted_Tentacle.verbs.Verb_ShootCE.label>触手武器舱</Cinder_Mounted_Tentacle.verbs.Verb_ShootCE.label>
+  <Cinder_Mounted_KPVTurret.verbs.Verb_ShootCE.label>被侵蚀的重机枪</Cinder_Mounted_KPVTurret.verbs.Verb_ShootCE.label>
+  <Cinder_Mounted_EXOminigun.verbs.Verb_ShootCE.label>速射机枪</Cinder_Mounted_EXOminigun.verbs.Verb_ShootCE.label>
+  <Cinder_Mounted_EXOturret.verbs.Verb_ShootCE.label>霰弹武器舱</Cinder_Mounted_EXOturret.verbs.Verb_ShootCE.label>
+  <Cinder_Mounted_Rocket.verbs.Verb_ShootCE.label>火箭巢</Cinder_Mounted_Rocket.verbs.Verb_ShootCE.label>
+</LanguageData>

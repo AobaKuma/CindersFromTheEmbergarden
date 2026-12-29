@@ -5,6 +5,7 @@ using Verse;
 
 namespace Embergarden
 {
+    [StaticConstructorOnStartup]
     [HarmonyPatch(typeof(Window), "ExtraOnGUI")]
     public static class CinderResolutionResearchUiPatch
     {

@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <MakeAmmo_127x108mm_Erosion.label>制作12.7x108mm 机枪弹(侵蚀弹)x200</MakeAmmo_127x108mm_Erosion.label>
+  <MakeAmmo_127x108mm_Erosion.description>制作12.7x108mm 机枪弹(侵蚀弹)</MakeAmmo_127x108mm_Erosion.description>
+  <MakeAmmo_127x108mm_Erosion.jobString>正在制作12.7x108mm 机枪弹(侵蚀弹)</MakeAmmo_127x108mm_Erosion.jobString>
+  <MakeAmmo_127x55mm_Erosion.label>制作12.7x55mm 步枪弹 (侵蚀弹)x200</MakeAmmo_127x55mm_Erosion.label>
+  <MakeAmmo_127x55mm_Erosion.description>制作12.7x55mm 步枪弹 (侵蚀弹)</MakeAmmo_127x55mm_Erosion.description>
+  <MakeAmmo_127x55mm_Erosion.jobString>正在制作12.7x55mm 步枪弹 (侵蚀弹)</MakeAmmo_127x55mm_Erosion.jobString>
+  <MakeAmmo_145x114mm_Erosion.label>制作14.5x114mm 反坦克步枪弹(侵蚀弹)x200</MakeAmmo_145x114mm_Erosion.label>
+  <MakeAmmo_145x114mm_Erosion.description>制作14.5x114mm 反坦克步枪弹(侵蚀弹)</MakeAmmo_145x114mm_Erosion.description>
+  <MakeAmmo_145x114mm_Erosion.jobString>正在制作14.5x114mm 反坦克步枪弹(侵蚀弹)</MakeAmmo_145x114mm_Erosion.jobString>
+  <MakeAmmo_303British_Erosion.label>制作.303 英国制式步枪弹(侵蚀弹)x500</MakeAmmo_303British_Erosion.label>
+  <MakeAmmo_303British_Erosion.description>制作.303 英国制式步枪弹(侵蚀弹)</MakeAmmo_303British_Erosion.description>
+  <MakeAmmo_303British_Erosion.jobString>正在制作.303 英国制式步枪弹(侵蚀弹)</MakeAmmo_303British_Erosion.jobString>
+  <MakeAmmo_44Magnum_Erosion.label>制作.44 马格南手枪弹(侵蚀弹)x500</MakeAmmo_44Magnum_Erosion.label>
+  <MakeAmmo_44Magnum_Erosion.description>制作.44 马格南手枪弹(侵蚀弹)</MakeAmmo_44Magnum_Erosion.description>
+  <MakeAmmo_44Magnum_Erosion.jobString>正在制作.44 马格南手枪弹(侵蚀弹)</MakeAmmo_44Magnum_Erosion.jobString>
+  <MakeAmmo_45ACP_Erosion.label>制作.45 ACP手枪弹(侵蚀弹)x500</MakeAmmo_45ACP_Erosion.label>
+  <MakeAmmo_45ACP_Erosion.description>制作.45 ACP手枪弹(侵蚀弹)</MakeAmmo_45ACP_Erosion.description>
+  <MakeAmmo_45ACP_Erosion.jobString>正在制作.45 ACP手枪弹(侵蚀弹)</MakeAmmo_45ACP_Erosion.jobString>
+  <MakeAmmo_46x30mm_CinderErosion.label>制作4.6x30mm 手枪弹(侵蚀弹)x500</MakeAmmo_46x30mm_CinderErosion.label>
+  <MakeAmmo_46x30mm_CinderErosion.description>制作4.6x30mm 手枪弹(侵蚀弹)</MakeAmmo_46x30mm_CinderErosion.description>
+  <MakeAmmo_46x30mm_CinderErosion.jobString>正在制作4.6x30mm 手枪弹(侵蚀弹)</MakeAmmo_46x30mm_CinderErosion.jobString>
+  <MakeAmmo_473x33mmCaseless_Erosion.label>制作4.73x33mm 无壳弹(侵蚀弹)x500</MakeAmmo_473x33mmCaseless_Erosion.label>
+  <MakeAmmo_473x33mmCaseless_Erosion.description>制作4.73x33mm 无壳弹(侵蚀弹)</MakeAmmo_473x33mmCaseless_Erosion.description>
+  <MakeAmmo_473x33mmCaseless_Erosion.jobString>正在制作4.73x33mm 无壳弹(侵蚀弹)x500</MakeAmmo_473x33mmCaseless_Erosion.jobString>
+  <MakeAmmo_50BMG_Erosion.label>制作.50 BMG机枪弹(侵蚀弹)x200</MakeAmmo_50BMG_Erosion.label>
+  <MakeAmmo_50BMG_Erosion.description>制作.50 BMG机枪弹(侵蚀弹)</MakeAmmo_50BMG_Erosion.description>
+  <MakeAmmo_50BMG_Erosion.jobString>正在制作.50 BMG机枪弹(侵蚀弹)</MakeAmmo_50BMG_Erosion.jobString>
+  <MakeAmmo_545x39mmSoviet_Erosion.label>制作5.45x39mm 苏联制式步枪弹(侵蚀弹)x500</MakeAmmo_545x39mmSoviet_Erosion.label>
+  <MakeAmmo_545x39mmSoviet_Erosion.description>制作5.45x39mm 苏联制式步枪弹(侵蚀弹)</MakeAmmo_545x39mmSoviet_Erosion.description>
+  <MakeAmmo_545x39mmSoviet_Erosion.jobString>正在制作5.45x39mm 苏联制式步枪弹(侵蚀弹)</MakeAmmo_545x39mmSoviet_Erosion.jobString>
+  <MakeAmmo_556x45mmNATO_Erosion.label>制作5.56x45mm 北约标准步枪弹(侵蚀弹)x500</MakeAmmo_556x45mmNATO_Erosion.label>
+  <MakeAmmo_556x45mmNATO_Erosion.description>制作5.56x45mm 北约标准步枪弹(侵蚀弹)</MakeAmmo_556x45mmNATO_Erosion.description>
+  <MakeAmmo_556x45mmNATO_Erosion.jobString>正在制作5.56x45mm 北约标准步枪弹(侵蚀弹)x500</MakeAmmo_556x45mmNATO_Erosion.jobString>
+  <MakeAmmo_58x42mmDBP10_Erosion.label>制作5.8x42mm DBP10步枪弹(侵蚀弹)x500</MakeAmmo_58x42mmDBP10_Erosion.label>
+  <MakeAmmo_58x42mmDBP10_Erosion.description>制作5.8x42mm DBP10步枪弹(侵蚀弹)</MakeAmmo_58x42mmDBP10_Erosion.description>
+  <MakeAmmo_58x42mmDBP10_Erosion.jobString>正在制作5.8x42mm DBP10步枪弹(侵蚀弹)</MakeAmmo_58x42mmDBP10_Erosion.jobString>
+  <MakeAmmo_5x50mmCaseless_AP.label>制作5x50mm 无壳弹(穿甲弹)x500</MakeAmmo_5x50mmCaseless_AP.label>
+  <MakeAmmo_5x50mmCaseless_AP.description>制作500枚5x50mm 无壳弹(穿甲弹)</MakeAmmo_5x50mmCaseless_AP.description>
+  <MakeAmmo_5x50mmCaseless_AP.jobString>正在制作5x50mm 无壳弹(穿甲弹)</MakeAmmo_5x50mmCaseless_AP.jobString>
+  <MakeAmmo_5x50mmCaseless_Erosion.label>制作5x50mm 无壳弹(侵蚀弹)x500</MakeAmmo_5x50mmCaseless_Erosion.label>
+  <MakeAmmo_5x50mmCaseless_Erosion.description>制作500枚5x50mm 无壳弹(侵蚀弹)</MakeAmmo_5x50mmCaseless_Erosion.description>
+  <MakeAmmo_5x50mmCaseless_Erosion.jobString>正在制作5x50mm 无壳弹(侵蚀弹)</MakeAmmo_5x50mmCaseless_Erosion.jobString>
+  <MakeAmmo_5x50mmCaseless_FMJ.label>制作5x50mm 无壳弹(全金属被甲弹)x500</MakeAmmo_5x50mmCaseless_FMJ.label>
+  <MakeAmmo_5x50mmCaseless_FMJ.description>制作500枚5x50mm 无壳弹(全金属被甲弹)</MakeAmmo_5x50mmCaseless_FMJ.description>
+  <MakeAmmo_5x50mmCaseless_FMJ.jobString>正在制作5x50mm 无壳弹(全金属被甲弹)</MakeAmmo_5x50mmCaseless_FMJ.jobString>
+  <MakeAmmo_5x50mmCaseless_HE.label>制作5x50mm 无壳弹(穿甲高爆弹)x500</MakeAmmo_5x50mmCaseless_HE.label>
+  <MakeAmmo_5x50mmCaseless_HE.description>制作500枚5x50mm 无壳弹(穿甲高爆弹)</MakeAmmo_5x50mmCaseless_HE.description>
+  <MakeAmmo_5x50mmCaseless_HE.jobString>正在制作5x50mm 无壳弹(穿甲高爆弹)</MakeAmmo_5x50mmCaseless_HE.jobString>
+  <MakeAmmo_5x50mmCaseless_HP.label>制作5x50mm 无壳弹(空尖弹)x500</MakeAmmo_5x50mmCaseless_HP.label>
+  <MakeAmmo_5x50mmCaseless_HP.description>制作500枚5x50mm 无壳弹(空尖弹)</MakeAmmo_5x50mmCaseless_HP.description>
+  <MakeAmmo_5x50mmCaseless_HP.jobString>正在制作5x50mm 无壳弹(空尖弹)</MakeAmmo_5x50mmCaseless_HP.jobString>
+  <MakeAmmo_5x50mmCaseless_Incendiary.label>制作5x50mm 无壳弹(穿甲燃烧弹)x500</MakeAmmo_5x50mmCaseless_Incendiary.label>
+  <MakeAmmo_5x50mmCaseless_Incendiary.description>制作500枚5x50mm 无壳弹(穿甲燃烧弹)</MakeAmmo_5x50mmCaseless_Incendiary.description>
+  <MakeAmmo_5x50mmCaseless_Incendiary.jobString>正在制作5x50mm 无壳弹(穿甲燃烧弹)</MakeAmmo_5x50mmCaseless_Incendiary.jobString>
+  <MakeAmmo_762x39mmSoviet_Erosion.label>制作7.62x39mm 苏联制式步枪弹(侵蚀弹)x500</MakeAmmo_762x39mmSoviet_Erosion.label>
+  <MakeAmmo_762x39mmSoviet_Erosion.description>制作7.62x39mm 苏联制式步枪弹(侵蚀弹)</MakeAmmo_762x39mmSoviet_Erosion.description>
+  <MakeAmmo_762x39mmSoviet_Erosion.jobString>正在制作7.62x39mm 苏联制式步枪弹(侵蚀弹)</MakeAmmo_762x39mmSoviet_Erosion.jobString>
+  <MakeAmmo_762x51mmNATO_Erosion.label>制作7.62x51mm 北约标准步枪弹(侵蚀弹)x500</MakeAmmo_762x51mmNATO_Erosion.label>
+  <MakeAmmo_762x51mmNATO_Erosion.description>制作7.62x51mm 北约标准步枪弹(侵蚀弹)</MakeAmmo_762x51mmNATO_Erosion.description>
+  <MakeAmmo_762x51mmNATO_Erosion.jobString>正在制作7.62x51mm 北约标准步枪弹(侵蚀弹)</MakeAmmo_762x51mmNATO_Erosion.jobString>
+  <MakeAmmo_762x54mmR_Erosion.label>制作7.62x54mmR 步枪弹 (侵蚀弹)x500</MakeAmmo_762x54mmR_Erosion.label>
+  <MakeAmmo_762x54mmR_Erosion.description>制作7.62x54mmR 步枪弹 (侵蚀弹)</MakeAmmo_762x54mmR_Erosion.description>
+  <MakeAmmo_762x54mmR_Erosion.jobString>正在制作7.62x54mmR 步枪弹 (侵蚀弹)x500</MakeAmmo_762x54mmR_Erosion.jobString>
+  <MakeCinderShell_ErosionCE.label>制作侵蚀弹x5</MakeCinderShell_ErosionCE.label>
+  <MakeCinderShell_ErosionCE.description>用无定形聚合物制作81mm侵蚀迫击炮弹x5</MakeCinderShell_ErosionCE.description>
+  <MakeCinderShell_ErosionCE.jobString>正在制作81mm侵蚀迫击炮弹x5</MakeCinderShell_ErosionCE.jobString>
+  <MakeAmmo_9x19mmPara_Erosion.label>制作9x19mm 帕拉贝鲁姆手枪弹(侵蚀弹)x500</MakeAmmo_9x19mmPara_Erosion.label>
+  <MakeAmmo_9x19mmPara_Erosion.description>制作9x19mm 帕拉贝鲁姆手枪弹(侵蚀弹)</MakeAmmo_9x19mmPara_Erosion.description>
+  <MakeAmmo_9x19mmPara_Erosion.jobString>正在制作9x19mm 帕拉贝鲁姆手枪弹(侵蚀弹)</MakeAmmo_9x19mmPara_Erosion.jobString>
+  <MakeAmmo_AntiMateriel_Erosion.label>制作反器材步枪弹(侵蚀弹)x200 </MakeAmmo_AntiMateriel_Erosion.label>
+  <MakeAmmo_AntiMateriel_Erosion.description>制作反器材步枪弹(侵蚀弹)</MakeAmmo_AntiMateriel_Erosion.description>
+  <MakeAmmo_AntiMateriel_Erosion.jobString>正在制作反器材步枪弹(侵蚀弹)</MakeAmmo_AntiMateriel_Erosion.jobString>
+  <MakeAmmo_Pistol_Erosion.label>制作手枪弹(侵蚀弹)x500</MakeAmmo_Pistol_Erosion.label>
+  <MakeAmmo_Pistol_Erosion.description>制作手枪弹(侵蚀弹)</MakeAmmo_Pistol_Erosion.description>
+  <MakeAmmo_Pistol_Erosion.jobString>正在制作手枪弹(侵蚀弹)</MakeAmmo_Pistol_Erosion.jobString>
+  <MakeAmmo_PistolMagnum_Erosion.label>制作马格南手枪弹(侵蚀弹)x500</MakeAmmo_PistolMagnum_Erosion.label>
+  <MakeAmmo_PistolMagnum_Erosion.description>制作马格南手枪弹(侵蚀弹)</MakeAmmo_PistolMagnum_Erosion.description>
+  <MakeAmmo_PistolMagnum_Erosion.jobString>正在制作马格南手枪弹(侵蚀弹)</MakeAmmo_PistolMagnum_Erosion.jobString>
+  <MakeWeapon_PEG.label>制作塑胶炸弹 x5</MakeWeapon_PEG.label>
+  <MakeWeapon_PEG.description>制作5个塑胶炸弹</MakeWeapon_PEG.description>
+  <MakeWeapon_PEG.jobString>正在制作塑胶炸弹</MakeWeapon_PEG.jobString>
+  <MakeAmmo_Rifle_Erosion.label>制作步枪弹(侵蚀弹)x500</MakeAmmo_Rifle_Erosion.label>
+  <MakeAmmo_Rifle_Erosion.description>制作步枪弹(侵蚀弹)</MakeAmmo_Rifle_Erosion.description>
+  <MakeAmmo_Rifle_Erosion.jobString>正在制作步枪弹(侵蚀弹)</MakeAmmo_Rifle_Erosion.jobString>
+  <MakeAmmo_RifleIntermediate_Erosion.label>制作中间威力步枪弹(侵蚀弹)x500</MakeAmmo_RifleIntermediate_Erosion.label>
+  <MakeAmmo_RifleIntermediate_Erosion.description>制作中间威力步枪弹(侵蚀弹)</MakeAmmo_RifleIntermediate_Erosion.description>
+  <MakeAmmo_RifleIntermediate_Erosion.jobString>正在制作中间威力步枪弹(侵蚀弹)</MakeAmmo_RifleIntermediate_Erosion.jobString>
+</LanguageData>

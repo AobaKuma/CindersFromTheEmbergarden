@@ -51,21 +51,22 @@ namespace Embergarden
 
     internal static class CinderDistressCallUtility
     {
-        private const float NearbyFactionBaseWeight = 1f;
+        private const float NearbyFactionBaseWeight = 0.01f;
         private const float FarFactionBaseWeight = 20f;
         private const float PirateWeight = 5f;
-        private const float FarDistanceThreshold = 20f;
+        private const float NearDistanceThreshold = 20f;
+        private const float FarDistanceThreshold = 40f;
 
-        private static readonly string[] DistressTexts =
+        private static readonly string[] DistressTextKeys =
         {
-            "求救，求救，这里是[据点名称]，我们正在遭到不明势力的攻击，对方有重装甲，火力很猛，请求……\n随着一声惨叫，通信被切断了，无线电里只剩下杂音。",
-            "“这里是[据点名称]，我们正在与不明武装力量交战！”\n“确认后方清空！”\n“火箭弹命中！不行，没有效果——”\n随着一声爆炸，无线电信号消失了。",
-            "“向任何这个频道上的人求救！这里是[据点名称]，我们遭到攻击！那里！冲上来了！快开火！不，不要……”\n随着一声惊恐的惨叫，通信被切断了。",
-            "“这里是……[据点名称]……”通信者似乎非常虚弱，“我们遭到了攻击，所有抵抗……已经被击溃……都死了……请求……”\n一声濒死的呻吟后，无线电里没有声音了。",
-            "“这里是[据点名称]，我们正在和不明敌对武装交战，对方装备了未知型号的重型机械体，请尽快——火箭弹，趴下！”\n一阵爆炸和无线电杂音后，通信静默了。",
-            "“撤退！撤退！这里是[据点名称]，防线被突破了，敌人是……是装备了重装机械体的不明部队！我们需要……该死，啊……”\n一阵持续的惨叫声后，通信安静了。",
-            "无线电里的说话者压低了声音:\n“哈……救命，救命！我在[据点名称]，我们被袭击了，他们火力很猛……抵抗的人都死了，快点……噫！我投降！别杀我……”\n无线电里传来一阵尖叫和……似乎是人被拖走的声音，随后归于寂静。",
-            "“开火！继续开火！这里是[据点名称]的指挥官，我们与不明势力交火，目前正在依托工事坚守，需要火力支援，坐标是……”\n“长官！机枪对那个三条腿的没有用！炮弹被——”\n“那是……拦截吗……该死，看过来了！”\n无线电里传来一阵爆炸和惨叫后，安静了。"
+            "Cinder_DistressCall_Text1",
+            "Cinder_DistressCall_Text2",
+            "Cinder_DistressCall_Text3",
+            "Cinder_DistressCall_Text4",
+            "Cinder_DistressCall_Text5",
+            "Cinder_DistressCall_Text6",
+            "Cinder_DistressCall_Text7",
+            "Cinder_DistressCall_Text8"
         };
 
         internal static bool TryTrigger(bool requireComms = true)
@@ -123,10 +124,11 @@ namespace Embergarden
                     continue;
                 }
 
-                string text = DistressTexts[Rand.Range(0, DistressTexts.Length)]
-                    .Replace("[据点名称]", baseName);
+                string text = DistressTextKeys[Rand.Range(0, DistressTextKeys.Length)]
+                    .Translate(baseName)
+                    .ToString();
                 Find.LetterStack.ReceiveLetter(
-                    "绝望的求援",
+                    "Cinder_DistressCall_Title".Translate().ToString(),
                     text,
                     LetterDefOf.NegativeEvent,
                     new LookTargets(destroyed));
@@ -215,9 +217,21 @@ namespace Embergarden
 
         private static float DistanceWeight(PlanetTile tile, List<PlanetTile> playerTiles)
         {
-            return DistanceToPlayer(tile, playerTiles) > FarDistanceThreshold
-                ? FarFactionBaseWeight
-                : NearbyFactionBaseWeight;
+            float distance = DistanceToPlayer(tile, playerTiles);
+            if (distance <= NearDistanceThreshold)
+            {
+                return NearbyFactionBaseWeight;
+            }
+
+            if (distance >= FarDistanceThreshold)
+            {
+                return FarFactionBaseWeight;
+            }
+
+            // Linearly ramp from the very low near weight up to the far weight
+            // between 20 and 40 tiles from the nearest player settlement.
+            float t = Mathf.InverseLerp(NearDistanceThreshold, FarDistanceThreshold, distance);
+            return Mathf.Lerp(NearbyFactionBaseWeight, FarFactionBaseWeight, t);
         }
 
         private static float DistanceToPlayer(PlanetTile tile, List<PlanetTile> playerTiles)

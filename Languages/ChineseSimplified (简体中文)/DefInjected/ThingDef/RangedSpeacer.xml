@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: caseless bullet -->
@@ -24,8 +24,6 @@
   <Cinder_FumeGreatsword.verbs.Verb_Shoot.label>漫烟大剑</Cinder_FumeGreatsword.verbs.Verb_Shoot.label>
   
   <!-- UNUSED -->
-  <Cinder_FumeGreatsword.verbs.Verb_ShootCE.label>漫烟大剑</Cinder_FumeGreatsword.verbs.Verb_ShootCE.label>
-  
   <!-- EN: fume greatsword -->
   <Cinder_FumeGreatswordM.label>漫烟大剑</Cinder_FumeGreatswordM.label>
   <!-- EN: The Fume Greatsword with the tentacle blade activated. The gun body is now wrapped in hardened activated tentacles, functioning as a sharp greatsword. -->

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
 
   <!-- EN: Stilt crossbow -->
@@ -32,7 +32,6 @@
   <Cinder_MechGun_M81A.description>安裝在高蹺弩上的 152mm 短管火炮。可發射重型大口徑霰射箭彈，一次爆炸便能同時摧毀步兵與裝甲目標。</Cinder_MechGun_M81A.description>
   <!-- EN: M81A “Oak” 152mm short-barreled gun -->
   <Cinder_MechGun_M81A.verbs.Verb_Shoot.label>M81A “橡樹” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_Shoot.label>
-  <Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>M81A “橡樹” 152mm 短管火炮</Cinder_MechGun_M81A.verbs.Verb_ShootCE.label>
   <!-- EN: M81A 152mm canister blast -->
   <CinderBullet_M81A.label>M81A 152mm 霰射箭彈</CinderBullet_M81A.label>
 
@@ -42,7 +41,6 @@
   <Cinder_MechGun_2A90A.description>安裝在高蹺弩上的高初速 57mm 機炮。發射尾翼穩定脫殼穿甲彈，具有出色的精度與穿透力。</Cinder_MechGun_2A90A.description>
   <!-- EN: 2A90A “Derivatsiya” 57mm autocannon -->
   <Cinder_MechGun_2A90A.verbs.Verb_Shoot.label>2A90A “偏流” 57mm 機炮</Cinder_MechGun_2A90A.verbs.Verb_Shoot.label>
-  <Cinder_MechGun_2A90A.verbs.Verb_ShootCE.label>2A90A “偏流” 57mm 機炮</Cinder_MechGun_2A90A.verbs.Verb_ShootCE.label>
   <!-- EN: 2A90A 57mm APFSDS -->
   <CinderBullet_2A90A.label>2A90A 57mm 尾翼穩定脫殼穿甲彈</CinderBullet_2A90A.label>
 

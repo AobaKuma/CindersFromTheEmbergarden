@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_Warden_StartApproaching.text>“偵查顯示大批敵人正在接近，這次不是單獨的襲擊，做好防禦準備吧，我們一起活下來。”</Cinder_Warden_StartApproaching.text>
+  <Cinder_Warden_StartApproaching.confirmationText>應對災難</Cinder_Warden_StartApproaching.confirmationText>
+  <Cinder_Warden_StartPromise.text>“敵人們又來了…只要我們一起就不會有事的，答應我活下去。”</Cinder_Warden_StartPromise.text>
+  <Cinder_Warden_StartPromise.confirmationText>戰鬥戒備</Cinder_Warden_StartPromise.confirmationText>
+  <Cinder_Warden_StartGunfire.text>“好吵！到處都是槍聲，他們要來了，我會保護你們的…不要放棄。”</Cinder_Warden_StartGunfire.text>
+  <Cinder_Warden_StartGunfire.confirmationText>戰鬥戒備</Cinder_Warden_StartGunfire.confirmationText>
+  <Cinder_Warden_EndSurvived.text>“戰鬥終於結束了，我們還沒有完全失敗，我們還活著，這就足夠了”</Cinder_Warden_EndSurvived.text>
+  <Cinder_Warden_EndSurvived.confirmationText>風暴平息</Cinder_Warden_EndSurvived.confirmationText>
+  <Cinder_Warden_EndWounded.text>“結束了…我看到很多人都躺在地上，那些慘叫聲停下了嗎？”</Cinder_Warden_EndWounded.text>
+  <Cinder_Warden_EndWounded.confirmationText>風暴平息</Cinder_Warden_EndWounded.confirmationText>
+  <Cinder_Warden_EndLoss.text>“我們活下來了…可是，又有人死掉了，我本可以保護他們，動作再快一點就好了…”</Cinder_Warden_EndLoss.text>
+  <Cinder_Warden_EndLoss.confirmationText>為逝者哀悼</Cinder_Warden_EndLoss.confirmationText>
+</LanguageData>

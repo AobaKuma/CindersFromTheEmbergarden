@@ -1,55 +1,55 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: black hair -->
-  <Cinder_BlackHair.label>黑发</Cinder_BlackHair.label>
+  <Cinder_BlackHair.label>黑髮</Cinder_BlackHair.label>
   <!-- EN: Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected. -->
-  <Cinder_BlackHair.description>携带者会长出特定颜色的头发</Cinder_BlackHair.description>
+  <Cinder_BlackHair.description>攜帶者會長出特定顏色的頭髮</Cinder_BlackHair.description>
   
   <!-- EN: dark brown hair -->
-  <Cinder_BrownHair.label>茶发</Cinder_BrownHair.label>
+  <Cinder_BrownHair.label>茶發</Cinder_BrownHair.label>
   <!-- EN: Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected. -->
-  <Cinder_BrownHair.description>携带者会长出特定颜色的头发</Cinder_BrownHair.description>
+  <Cinder_BrownHair.description>攜帶者會長出特定顏色的頭髮</Cinder_BrownHair.description>
   
   <!-- EN: erosion eyes -->
-  <Cinder_ErosionEyes.label>侵蚀眼</Cinder_ErosionEyes.label>
+  <Cinder_ErosionEyes.label>侵蝕眼</Cinder_ErosionEyes.label>
   <!-- EN: Carriers of this gene have deeply erosion eyes. -->
-  <Cinder_ErosionEyes.description>携带者会生长有被侵蚀的眼睛</Cinder_ErosionEyes.description>
+  <Cinder_ErosionEyes.description>攜帶者會生長有被侵蝕的眼睛</Cinder_ErosionEyes.description>
   <!-- EN: erosion eyes -->
-  <Cinder_ErosionEyes.labelShortAdj>侵蚀眼</Cinder_ErosionEyes.labelShortAdj>
+  <Cinder_ErosionEyes.labelShortAdj>侵蝕眼</Cinder_ErosionEyes.labelShortAdj>
   
   <!-- EN: fin -->
-  <Cinder_Fin.label>鳍</Cinder_Fin.label>
+  <Cinder_Fin.label>鰭</Cinder_Fin.label>
   <!-- EN: Carriers of this gene will grow head fins. -->
-  <Cinder_Fin.description>携带者头部会长出鳍</Cinder_Fin.description>
+  <Cinder_Fin.description>攜帶者頭部會長出鰭</Cinder_Fin.description>
   <!-- EN: fin -->
-  <Cinder_Fin.labelShortAdj>鳍</Cinder_Fin.labelShortAdj>
+  <Cinder_Fin.labelShortAdj>鰭</Cinder_Fin.labelShortAdj>
   
   <!-- EN: cinder-haired -->
-  <Cinder_HairOnly.label>烟烬发</Cinder_HairOnly.label>
+  <Cinder_HairOnly.label>煙燼發</Cinder_HairOnly.label>
   <!-- EN: Carriers of this gene can only grow cinder hair. -->
-  <Cinder_HairOnly.description>携带者的头发只会长出烟烬的发型样式</Cinder_HairOnly.description>
+  <Cinder_HairOnly.description>攜帶者的頭髮只會長出煙燼的髮型樣式</Cinder_HairOnly.description>
   <!-- EN: cinder -->
-  <Cinder_HairOnly.labelShortAdj>烟烬</Cinder_HairOnly.labelShortAdj>
+  <Cinder_HairOnly.labelShortAdj>煙燼</Cinder_HairOnly.labelShortAdj>
   
   <!-- EN: low black hair -->
-  <Cinder_LowBlackHair.label>深黑发</Cinder_LowBlackHair.label>
+  <Cinder_LowBlackHair.label>深黑髮</Cinder_LowBlackHair.label>
   <!-- EN: Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected. -->
-  <Cinder_LowBlackHair.description>携带者会长出特定颜色的头发</Cinder_LowBlackHair.description>
+  <Cinder_LowBlackHair.description>攜帶者會長出特定顏色的頭髮</Cinder_LowBlackHair.description>
   
   <!-- EN: amorphous regeneration -->
-  <Cinder_Regeneration.label>无定形再生</Cinder_Regeneration.label>
+  <Cinder_Regeneration.label>無定形再生</Cinder_Regeneration.label>
   <!-- EN: Carriers of this gene when injured,will regenerate according to its original body structure. -->
-  <Cinder_Regeneration.description>当携带者受到伤害时，体内的无定形聚合物会按照原来的身体结构再生</Cinder_Regeneration.description>
+  <Cinder_Regeneration.description>當攜帶者受到傷害時，體內的無定形聚合物會按照原來的身體結構再生</Cinder_Regeneration.description>
   <!-- EN: regeneration -->
   <Cinder_Regeneration.labelShortAdj>再生</Cinder_Regeneration.labelShortAdj>
   
   <!-- EN: amorphous revive -->
-  <Cinder_Revive.label>无定形复苏</Cinder_Revive.label>
+  <Cinder_Revive.label>無定形復甦</Cinder_Revive.label>
   <!-- EN: Carriers of this gene will resurrect upon death. -->
-  <Cinder_Revive.description>携带者会在死亡时复活一次</Cinder_Revive.description>
+  <Cinder_Revive.description>攜帶者會在死亡時復活一次</Cinder_Revive.description>
   <!-- EN: revive -->
-  <Cinder_Revive.labelShortAdj>复苏</Cinder_Revive.labelShortAdj>
+  <Cinder_Revive.labelShortAdj>復甦</Cinder_Revive.labelShortAdj>
   
   <!-- EN: uncontrollable tentacle -->
   <Cinder_UncontrollableTentacle.label>不可控觸手</Cinder_UncontrollableTentacle.label>
@@ -57,13 +57,16 @@
   <Cinder_UncontrollableTentacle.description>攜帶者體內的無定形聚合物會以一種觸手的形式出現在身體表面，這種不可控的觸手沒有影響攜帶者本身的生物結構，操作能力被一個隨機值影響，而近戰傷害與近戰冷卻都有所增加</Cinder_UncontrollableTentacle.description>
   
   <!-- EN: white hair -->
-  <Cinder_WhiteHair.label>白发</Cinder_WhiteHair.label>
+  <Cinder_WhiteHair.label>白髮</Cinder_WhiteHair.label>
   <!-- EN: Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected. -->
-  <Cinder_WhiteHair.description>携带者会长出特定颜色的头发</Cinder_WhiteHair.description>
+  <Cinder_WhiteHair.description>攜帶者會長出特定顏色的頭髮</Cinder_WhiteHair.description>
   
   <!-- EN: cinder head -->
-  <CinderHead_Female.label>烟烬头部</CinderHead_Female.label>
+  <CinderHead_Female.label>煙燼頭部</CinderHead_Female.label>
   <!-- EN: Carriers of this gene have a cinder appearance in their face and head. -->
-  <CinderHead_Female.description>携带者的脸部会长得像某个人</CinderHead_Female.description>
+  <CinderHead_Female.description>攜帶者的臉部會長得像某個人</CinderHead_Female.description>
   
-</LanguageData>
+<Cinder_LightTanHair.label>淺茶發</Cinder_LightTanHair.label>
+  <Cinder_LightTanHair.description>攜帶者會長出特定顏色的頭髮</Cinder_LightTanHair.description>
+  
+  </LanguageData>

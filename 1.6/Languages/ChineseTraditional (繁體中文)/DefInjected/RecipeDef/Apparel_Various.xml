@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  
+  <!-- EN: Make Hellfire missiles -->
+  <Make_Cinder_HellfireATGM.label>製作地獄火導彈</Make_Cinder_HellfireATGM.label>
+  <!-- EN: Make Hellfire missiles. -->
+  <Make_Cinder_HellfireATGM.description>製作地獄火導彈。</Make_Cinder_HellfireATGM.description>
+  <!-- EN: Makeing Hellfire missiles. -->
+  <Make_Cinder_HellfireATGM.jobString>正在製作地獄火導彈。</Make_Cinder_HellfireATGM.jobString>
+  
+  <!-- EN: Reinstall Hellfire missiles -->
+  <Reinstall_Cinder_HellfireATGM.label>重新裝填地獄火導彈</Reinstall_Cinder_HellfireATGM.label>
+  <!-- EN: Reinstall Hellfire missiles. -->
+  <Reinstall_Cinder_HellfireATGM.description>重新裝填地獄火導彈。</Reinstall_Cinder_HellfireATGM.description>
+  <!-- EN: Reinstalling Hellfire missiles. -->
+  <Reinstall_Cinder_HellfireATGM.jobString>正在重新裝填地獄火導彈。</Reinstall_Cinder_HellfireATGM.jobString>
+  
+</LanguageData>

@@ -2,8 +2,8 @@
 <Defs>
   <WorldObjectDef ParentName="StaticWorldObjectBase">
     <defName>Cinder_AbandonedDistressSettlement</defName>
-    <label>废弃据点</label>
-    <description>一个被摧毁的废弃据点。</description>
+    <label>Abandoned Settlement</label>
+    <description>A destroyed, abandoned settlement.</description>
     <worldObjectClass>Embergarden.CinderAbandonedSettlement</worldObjectClass>
     <texture>World/WorldObjects/TribalSettlement</texture>
     <expandingIcon>true</expandingIcon>

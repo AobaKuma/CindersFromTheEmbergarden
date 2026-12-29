@@ -1,48 +1,48 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: cut -->
-  <Cider_Cut.label>割伤</Cider_Cut.label>
+  <Cider_Cut.label>割傷</Cider_Cut.label>
   <!-- EN: {0} has been cut to death. -->
-  <Cider_Cut.deathMessage>{0}被砍杀了。</Cider_Cut.deathMessage>
+  <Cider_Cut.deathMessage>{0}被砍殺了。</Cider_Cut.deathMessage>
   
     <!-- EN: cut -->
-  <Cider_CutB.label>割伤</Cider_CutB.label>
+  <Cider_CutB.label>割傷</Cider_CutB.label>
   <!-- EN: {0} has been cut to death. -->
-  <Cider_CutB.deathMessage>{0}被砍杀了。</Cider_CutB.deathMessage>
+  <Cider_CutB.deathMessage>{0}被砍殺了。</Cider_CutB.deathMessage>
   
   <!-- EN: bullet -->
-  <Cider_ErosionBullet.label>枪伤</Cider_ErosionBullet.label>
+  <Cider_ErosionBullet.label>槍傷</Cider_ErosionBullet.label>
   <!-- EN: {0} has been shot to death. -->
-  <Cider_ErosionBullet.deathMessage>{0}被射杀了。</Cider_ErosionBullet.deathMessage>
+  <Cider_ErosionBullet.deathMessage>{0}被射殺了。</Cider_ErosionBullet.deathMessage>
   
   <!-- EN: bomb -->
   <Cinder_Bomb.label>爆炸</Cinder_Bomb.label>
   <!-- EN: {0} has died in an explosion. -->
-  <Cinder_Bomb.deathMessage>{0}死于爆炸。</Cinder_Bomb.deathMessage>
+  <Cinder_Bomb.deathMessage>{0}死於爆炸。</Cinder_Bomb.deathMessage>
   
   <!-- EN: bomb -->
   <Cinder_BombB.label>爆炸</Cinder_BombB.label>
   <!-- EN: {0} has died in an explosion. -->
-  <Cinder_BombB.deathMessage>{0}死于爆炸。</Cinder_BombB.deathMessage>
+  <Cinder_BombB.deathMessage>{0}死於爆炸。</Cinder_BombB.deathMessage>
   
   <!-- EN: bomb -->
   <Cinder_BombC.label>爆炸</Cinder_BombC.label>
   <!-- EN: {0} has died in an explosion. -->
-  <Cinder_BombC.deathMessage>{0}死于爆炸。</Cinder_BombC.deathMessage>
+  <Cinder_BombC.deathMessage>{0}死於爆炸。</Cinder_BombC.deathMessage>
   
     <Cinder_BombD.label>爆炸</Cinder_BombD.label>
   <!-- EN: {0} has died in an explosion. -->
-  <Cinder_BombD.deathMessage>{0}死于爆炸。</Cinder_BombD.deathMessage>
+  <Cinder_BombD.deathMessage>{0}死於爆炸。</Cinder_BombD.deathMessage>
   
   <!-- EN: bomb -->
   <Cinder_BombE.label>爆炸</Cinder_BombE.label>
   <!-- EN: {0} has died in an explosion. -->
-  <Cinder_BombE.deathMessage>{0}死于爆炸。</Cinder_BombE.deathMessage>
+  <Cinder_BombE.deathMessage>{0}死於爆炸。</Cinder_BombE.deathMessage>
   
   <!-- EN: bomb -->
   <Cinder_BombF.label>爆炸</Cinder_BombF.label>
   <!-- EN: {0} has died in an explosion. -->
-  <Cinder_BombF.deathMessage>{0}死于爆炸。</Cinder_BombF.deathMessage>
+  <Cinder_BombF.deathMessage>{0}死於爆炸。</Cinder_BombF.deathMessage>
   
 </LanguageData>

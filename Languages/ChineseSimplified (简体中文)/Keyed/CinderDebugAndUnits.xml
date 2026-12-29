@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_Debug_Resolution_NoResolution>Cinder 测试：未找到玩家的决议。</Cinder_Debug_Resolution_NoResolution>
+  <Cinder_Debug_Resolution_NoTarget>Cinder 测试：该决议当前没有研究目标。</Cinder_Debug_Resolution_NoTarget>
+  <Cinder_Debug_Resolution_Completed>Cinder 测试：已完成 {0}（{1}）。</Cinder_Debug_Resolution_Completed>
+  <Cinder_Debug_Resolution_NoUnfinished>Cinder 测试：没有未完成的研究项目。</Cinder_Debug_Resolution_NoUnfinished>
+  <Cinder_Debug_Resolution_PickerTitle>Cinder 测试：决议研究</Cinder_Debug_Resolution_PickerTitle>
+  <Cinder_Debug_Resolution_PickerIntro>为决议选择研究分类。DMS 封存项目位于 Occultech；Anomaly 项目位于 Anomaly。隐藏/未发现的项目也会列出。</Cinder_Debug_Resolution_PickerIntro>
+  <Cinder_Debug_Resolution_AllProjectsOption>所有研究项目 [{0}]</Cinder_Debug_Resolution_AllProjectsOption>
+  <Cinder_Debug_Resolution_Cancel>取消</Cinder_Debug_Resolution_Cancel>
+  <Cinder_Debug_Resolution_NoUnfinishedInCategory>Cinder 测试：此分类下没有未完成的项目。</Cinder_Debug_Resolution_NoUnfinishedInCategory>
+  <Cinder_Debug_Resolution_HeaderAll>所有研究项目</Cinder_Debug_Resolution_HeaderAll>
+  <Cinder_Debug_Resolution_HeaderCategory>研究分类：{0}</Cinder_Debug_Resolution_HeaderCategory>
+  <Cinder_Debug_Resolution_PickerPrompt>选择决议下一步要调查的科技。</Cinder_Debug_Resolution_PickerPrompt>
+  <Cinder_Debug_Resolution_FlagKnowledge> [知识]</Cinder_Debug_Resolution_FlagKnowledge>
+  <Cinder_Debug_Resolution_FlagHidden> [隐藏]</Cinder_Debug_Resolution_FlagHidden>
+  <Cinder_Debug_Resolution_AlreadyFinished>Cinder 测试：该项目已经完成。</Cinder_Debug_Resolution_AlreadyFinished>
+  <Cinder_Debug_Resolution_TargetSet>Cinder 测试：决议目标已设为 {0}（{1}）。</Cinder_Debug_Resolution_TargetSet>
+  <Cinder_Debug_Resolution_BackToCategories>返回分类</Cinder_Debug_Resolution_BackToCategories>
+  <Cinder_Regen_HPPerDay>{0} 生命值/天</Cinder_Regen_HPPerDay>
+  <Cinder_Regen_RechargeSeconds>({0}秒)</Cinder_Regen_RechargeSeconds>
+</LanguageData>

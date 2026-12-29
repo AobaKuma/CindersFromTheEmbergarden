@@ -790,7 +790,7 @@ namespace Embergarden
             CompCinderResolution comp = FindResolutionComp();
             if (comp == null)
             {
-                Messages.Message("Cinder test: no player Resolution found.",
+                Messages.Message("Cinder_Debug_Resolution_NoResolution".Translate(),
                     MessageTypeDefOf.RejectInput, false);
                 return;
             }
@@ -805,20 +805,20 @@ namespace Embergarden
             CompCinderResolution comp = FindResolutionComp();
             if (comp == null)
             {
-                Messages.Message("Cinder test: no player Resolution found.",
+                Messages.Message("Cinder_Debug_Resolution_NoResolution".Translate(),
                     MessageTypeDefOf.RejectInput, false);
                 return;
             }
 
             if (!comp.DebugCompleteCurrentProject(out ResearchProjectDef project))
             {
-                Messages.Message("Cinder test: the Resolution has no current research target.",
+                Messages.Message("Cinder_Debug_Resolution_NoTarget".Translate(),
                     MessageTypeDefOf.RejectInput, false);
                 return;
             }
 
             Messages.Message(
-                $"Cinder test: completed {project.LabelCap} ({project.defName}).",
+                "Cinder_Debug_Resolution_Completed".Translate(project.LabelCap, project.defName),
                 MessageTypeDefOf.TaskCompletion, false);
         }
 
@@ -869,7 +869,7 @@ namespace Embergarden
             List<ResearchProjectDef> projects = GetDebugProjects(null, allProjects: true);
             if (projects.Count == 0)
             {
-                Messages.Message("Cinder test: no unfinished research projects.",
+                Messages.Message("Cinder_Debug_Resolution_NoUnfinished".Translate(),
                     MessageTypeDefOf.RejectInput, false);
                 return;
             }
@@ -882,9 +882,7 @@ namespace Embergarden
                 .ToList();
 
             DiaNode node = new DiaNode(
-                "Select a research category for the Resolution. "
-                + "DMS sealed projects are under Occultech; Anomaly projects are under Anomaly. "
-                + "Hidden/undiscovered projects are included.");
+                "Cinder_Debug_Resolution_PickerIntro".Translate().ToString());
             foreach (ResearchTabDef tab in tabs)
             {
                 ResearchTabDef capturedTab = tab;
@@ -897,14 +895,14 @@ namespace Embergarden
                 });
             }
 
-            node.options.Add(new DiaOption($"All research projects [{projects.Count}]")
+            node.options.Add(new DiaOption("Cinder_Debug_Resolution_AllProjectsOption".Translate(projects.Count).ToString())
             {
                 resolveTree = true,
                 action = delegate { OpenProjectPicker(comp, null, true); }
             });
-            node.options.Add(new DiaOption("Cancel") { resolveTree = true });
+            node.options.Add(new DiaOption("Cinder_Debug_Resolution_Cancel".Translate().ToString()) { resolveTree = true });
             Find.WindowStack.Add(new Dialog_NodeTree(node,
-                title: "Cinder test: Resolution research"));
+                title: "Cinder_Debug_Resolution_PickerTitle".Translate().ToString()));
         }
 
         private static void OpenProjectPicker(CompCinderResolution comp,
@@ -913,28 +911,28 @@ namespace Embergarden
             List<ResearchProjectDef> projects = GetDebugProjects(tab, allProjects);
             if (projects.Count == 0)
             {
-                Messages.Message("Cinder test: no unfinished projects in this category.",
+                Messages.Message("Cinder_Debug_Resolution_NoUnfinishedInCategory".Translate(),
                     MessageTypeDefOf.RejectInput, false);
                 return;
             }
 
             string header = allProjects
-                ? "All research projects"
-                : $"Research category: {tab.LabelCap}";
+                ? "Cinder_Debug_Resolution_HeaderAll".Translate().ToString()
+                : "Cinder_Debug_Resolution_HeaderCategory".Translate(tab.LabelCap).ToString();
             DiaNode node = new DiaNode(
-                header + "\n\nSelect the technology the Resolution should investigate next.");
+                header + "\n\n" + "Cinder_Debug_Resolution_PickerPrompt".Translate().ToString());
             foreach (ResearchProjectDef project in projects)
             {
                 ResearchProjectDef capturedProject = project;
                 string flags = string.Empty;
                 if (project.knowledgeCost > 0f)
                 {
-                    flags += " [knowledge]";
+                    flags += "Cinder_Debug_Resolution_FlagKnowledge".Translate().ToString();
                 }
 
                 if (project.IsHidden)
                 {
-                    flags += " [hidden]";
+                    flags += "Cinder_Debug_Resolution_FlagHidden".Translate().ToString();
                 }
 
                 node.options.Add(new DiaOption(
@@ -946,27 +944,27 @@ namespace Embergarden
                         if (capturedProject.IsFinished)
                         {
                             Messages.Message(
-                                "Cinder test: that project is already finished.",
+                                "Cinder_Debug_Resolution_AlreadyFinished".Translate(),
                                 MessageTypeDefOf.RejectInput, false);
                             return;
                         }
 
                         comp.DebugSetCurrentProject(capturedProject);
                         Messages.Message(
-                            $"Cinder test: Resolution target set to {capturedProject.LabelCap} ({capturedProject.defName}).",
+                            "Cinder_Debug_Resolution_TargetSet".Translate(capturedProject.LabelCap, capturedProject.defName),
                             MessageTypeDefOf.TaskCompletion, false);
                     }
                 });
             }
 
-            node.options.Add(new DiaOption("Back to categories")
+            node.options.Add(new DiaOption("Cinder_Debug_Resolution_BackToCategories".Translate().ToString())
             {
                 resolveTree = true,
                 action = delegate { OpenTabPicker(comp); }
             });
-            node.options.Add(new DiaOption("Cancel") { resolveTree = true });
+            node.options.Add(new DiaOption("Cinder_Debug_Resolution_Cancel".Translate().ToString()) { resolveTree = true });
             Find.WindowStack.Add(new Dialog_NodeTree(node,
-                title: "Cinder test: Resolution research"));
+                title: "Cinder_Debug_Resolution_PickerTitle".Translate().ToString()));
         }
     }
 }

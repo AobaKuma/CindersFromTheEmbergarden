@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_DistressCall_Title>绝望的求援</Cinder_DistressCall_Title>
+  <Cinder_AbandonedDistressSettlement_LabelSuffix>（剩余 {0} 天）</Cinder_AbandonedDistressSettlement_LabelSuffix>
+  <Cinder_AbandonedDistressSettlement_InspectString>废弃据点剩余时间: {0} 天</Cinder_AbandonedDistressSettlement_InspectString>
+  <Cinder_DistressCall_Text1>求救，求救，这里是{0}，我们正在遭到不明势力的攻击，对方有重装甲，火力很猛，请求……
+随着一声惨叫，通信被切断了，无线电里只剩下杂音。</Cinder_DistressCall_Text1>
+  <Cinder_DistressCall_Text2>“这里是{0}，我们正在与不明武装力量交战！”
+“确认后方清空！”
+“火箭弹命中！不行，没有效果——”
+随着一声爆炸，无线电信号消失了。</Cinder_DistressCall_Text2>
+  <Cinder_DistressCall_Text3>“向任何这个频道上的人求救！这里是{0}，我们遭到攻击！那里！冲上来了！快开火！不，不要……”
+随着一声惊恐的惨叫，通信被切断了。</Cinder_DistressCall_Text3>
+  <Cinder_DistressCall_Text4>“这里是……{0}……”通信者似乎非常虚弱，“我们遭到了攻击，所有抵抗……已经被击溃……都死了……请求……”
+一声濒死的呻吟后，无线电里没有声音了。</Cinder_DistressCall_Text4>
+  <Cinder_DistressCall_Text5>“这里是{0}，我们正在和不明敌对武装交战，对方装备了未知型号的重型机械体，请尽快——火箭弹，趴下！”
+一阵爆炸和无线电杂音后，通信静默了。</Cinder_DistressCall_Text5>
+  <Cinder_DistressCall_Text6>“撤退！撤退！这里是{0}，防线被突破了，敌人是……是装备了重装机械体的不明部队！我们需要……该死，啊……”
+一阵持续的惨叫声后，通信安静了。</Cinder_DistressCall_Text6>
+  <Cinder_DistressCall_Text7>无线电里的说话者压低了声音:
+“哈……救命，救命！我在{0}，我们被袭击了，他们火力很猛……抵抗的人都死了，快点……噫！我投降！别杀我……”
+无线电里传来一阵尖叫和……似乎是人被拖走的声音，随后归于寂静。</Cinder_DistressCall_Text7>
+  <Cinder_DistressCall_Text8>“开火！继续开火！这里是{0}的指挥官，我们与不明势力交火，目前正在依托工事坚守，需要火力支援，坐标是……”
+“长官！机枪对那个三条腿的没有用！炮弹被——”
+“那是……拦截吗……该死，看过来了！”
+无线电里传来一阵爆炸和惨叫后，安静了。</Cinder_DistressCall_Text8>
+</LanguageData>

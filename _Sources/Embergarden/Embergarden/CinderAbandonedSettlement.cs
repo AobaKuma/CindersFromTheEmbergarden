@@ -15,7 +15,7 @@ namespace Embergarden
             get
             {
                 int days = Mathf.CeilToInt(Mathf.Max(remainingTicks, 0) / 60000f);
-                return base.Label + $"（剩余 {days} 天）";
+                return base.Label + "Cinder_AbandonedDistressSettlement_LabelSuffix".Translate(days).ToString();
             }
         }
 
@@ -34,7 +34,7 @@ namespace Embergarden
                 text += "\n";
             }
 
-            return text + $"废弃据点剩余时间: {days} 天";
+            return text + "Cinder_AbandonedDistressSettlement_InspectString".Translate(days).ToString();
         }
 
         protected override void TickInterval(int delta)
