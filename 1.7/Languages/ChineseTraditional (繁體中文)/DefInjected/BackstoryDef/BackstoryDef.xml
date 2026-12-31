@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <!-- EN: [PAWN_nameDef] often plays Whac-A-Mole with the children in the "Long Dream," hitting quickly and accurately. In reality, [PAWN_pronoun] is operating a mortar, launching shells that blast enemy positions and living beings into ashes. -->
+  <Cinder_MortarOperator.description>[PAWN_nameDef]常常在「長夢」裡和孩子們玩打地鼠，出手又快又準。但實際上，[PAWN_pronoun]正在操作迫擊炮，發射的炮彈將敵方陣地和活物炸成灰燼。</Cinder_MortarOperator.description>
+  <!-- EN: MortarOperator -->
+  <Cinder_MortarOperator.title>迫擊炮操作員</Cinder_MortarOperator.title>
+  <!-- EN: MortarOperator -->
+  <Cinder_MortarOperator.titleShort>迫擊炮手</Cinder_MortarOperator.titleShort>
+</LanguageData>

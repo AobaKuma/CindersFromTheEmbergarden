@@ -17,7 +17,21 @@ namespace Embergarden
         [HarmonyPriority(Priority.First)]
         private static bool Prefix(Pawn ___pawn, Hediff hediff)
         {
-            if (___pawn == null || ___pawn.Dead || hediff?.def == null)
+            if (___pawn == null || hediff?.def == null)
+            {
+                return true;
+            }
+
+            if ((CinderCrystalCorpseUtility.IsCrystalCorpsePawn(___pawn) ||
+                 CrystallizationComaUtility.HasComa(___pawn)) &&
+                (EquivalentDispersalUtility.IsCleansable(hediff) ||
+                 CrystallizationComaUtility.IsPregnancyHediff(hediff.def) ||
+                 CrystallizationComaUtility.IsMutantHediff(hediff)))
+            {
+                return false;
+            }
+
+            if (___pawn.Dead)
             {
                 return true;
             }

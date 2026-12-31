@@ -104,7 +104,7 @@
 	<ThingDef ParentName="Cinder_ArtifactBase">
 		<defName>Cinder_RegeneratedEnhancedSerum</defName>
 		<label>regeneration enhanced serum</label>
-		<description>A type of eroded golden serum, injected into the human body, enhances the regeneration ability of amorphous polymers and gives the user the ability to come back to life after death.</description>
+		<description>A type of eroded golden serum, injected into the human body, enhances the regeneration ability of amorphous polymers and gives the user the ability to come back to life after death. Repeated injections further improve regeneration and can grant additional resurrections. It can also be injected into a crystal corpse to revive it into crystallization coma; this use does not improve regeneration or grant additional resurrections.</description>
 		<tradeability>None</tradeability>
 		<graphicData>
 			<texPath>Things/Item/RegeneratedEnhancedSerum/RegeneratedEnhancedSerum</texPath>
@@ -850,9 +850,9 @@
 		<countsAsAddedPartOrImplant>false</countsAsAddedPartOrImplant>
 		<comps>
 			<li Class="Embergarden.HediffCompProperties_RegeneratingArmour">
-				<hitpoints>100</hitpoints>
+				<hitpoints>75</hitpoints>
 				<resetDelaySeconds>20</resetDelaySeconds>
-				<rechargePerSecond>5</rechargePerSecond>
+				<rechargePerSecond>2.5</rechargePerSecond>
 				<absorbPriority>100</absorbPriority>
 				<filthOnDamaged>Filth_MachineBits</filthOnDamaged>
 				<effectOnDamaged>Deflect_Metal</effectOnDamaged>
@@ -877,4 +877,67 @@
 			</li>
 		</stages>
 	</HediffDef>
+
+	<ThingDef ParentName="ResourceBase">
+		<defName>Cinder_PolymerAggregate</defName>
+		<label>polymer tissue clump</label>
+		<description>A hard clump of polymer in which no organ can be recognized. It cannot be used as an organ and can only serve as a food source, but it must first be separated.</description>
+		<descriptionHyperlinks>
+			<RecipeDef>Separate_Cinder_PolymerAggregate</RecipeDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/PolymerAggregate</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+		</graphicData>
+		<useHitPoints>false</useHitPoints>
+		<healthAffectsPrice>false</healthAffectsPrice>
+		<stackLimit>10</stackLimit>
+		<thingCategories>
+			<li>Cinder_Amorphous</li>
+		</thingCategories>
+		<statBases>
+			<MarketValue>18.75</MarketValue>
+			<Mass>0.5</Mass>
+			<Flammability>0</Flammability>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef>
+		<defName>Separate_Cinder_PolymerAggregate</defName>
+		<label>Separate tissue clump</label>
+		<description>Separate a polymer tissue clump into burnt strange meat.</description>
+		<jobString>Separating a polymer tissue clump.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
+		<workAmount>1800</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cinder_PolymerAggregate</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Cinder_PolymerAggregate</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Cinder_BurntStrangeMeat>75</Cinder_BurntStrangeMeat>
+		</products>
+		<recipeUsers>
+			<li>ButcherSpot</li>
+			<li>TableButcher</li>
+		</recipeUsers>
+		<researchPrerequisite>Cinder_Separation</researchPrerequisite>
+		<skillRequirements>
+			<Cooking>4</Cooking>
+		</skillRequirements>
+		<workSkill>Cooking</workSkill>
+		<displayPriority>0</displayPriority>
+	</RecipeDef>
 </Defs>

@@ -35,12 +35,20 @@ namespace Embergarden
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
-            if (Pawn == null || !Pawn.IsHashIntervalTick(60))
+            if (Pawn == null)
             {
                 return;
             }
 
-            Apply();
+            if (Pawn.IsHashIntervalTick(60))
+            {
+                Apply();
+            }
+
+            if (Pawn.IsHashIntervalTick(2500))
+            {
+                CrystallizationComaUtility.RemoveNegativeHediffs(Pawn);
+            }
         }
 
         private void Apply()

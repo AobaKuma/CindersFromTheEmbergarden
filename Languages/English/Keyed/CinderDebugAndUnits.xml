@@ -19,4 +19,5 @@
   <Cinder_Debug_Resolution_BackToCategories>Back to categories</Cinder_Debug_Resolution_BackToCategories>
   <Cinder_Regen_HPPerDay>{0} HP/d</Cinder_Regen_HPPerDay>
   <Cinder_Regen_RechargeSeconds>({0}s)</Cinder_Regen_RechargeSeconds>
+  <Cinder_Resurrect_Charges>Resurrections: {0}</Cinder_Resurrect_Charges>
 </LanguageData>

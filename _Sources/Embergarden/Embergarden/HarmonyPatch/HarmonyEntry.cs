@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,6 +17,7 @@ namespace Embergarden
         {
             Harmony entry = new Harmony("AOBA.Embergarden");
             entry.PatchAll(typeof(HarmonyEntry).Assembly);
+            CinderDisassemblyRestrictions.Apply(entry);
         }
     }
 }

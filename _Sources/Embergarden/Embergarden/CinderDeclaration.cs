@@ -129,6 +129,32 @@ namespace Embergarden
             {
                 ScheduleDeclaration();
             }
+
+            RefreshExistingDeclarationLetters();
+        }
+
+        private void RefreshExistingDeclarationLetters()
+        {
+            Faction faction = CinderCradleFactionUtility.GetFaction();
+            if (faction == null)
+            {
+                return;
+            }
+
+            string name = faction.Name.CapitalizeFirst();
+            foreach (Letter letter in Find.LetterStack.LettersListForReading)
+            {
+                if (letter?.def != Cider_DefOf.Cinder_CradleDeclaration ||
+                    !(letter is ChoiceLetter choice))
+                {
+                    continue;
+                }
+
+                choice.title = CinderCradleFactionUtility.ReplaceQuotedCradleName(
+                    choice.title, name);
+                choice.Text = CinderCradleFactionUtility.ReplaceQuotedCradleName(
+                    choice.Text.Resolve(), name);
+            }
         }
 
         private void TickResolutionMonitor()
@@ -470,14 +496,20 @@ namespace Embergarden
             int serial = Rand.RangeInclusive(100, 999);
             string factionName = player.Name.Colorize(player.Color);
             Color cradleGold = new Color(0.90f, 0.76f, 0.42f, 1f);
-            string cradleName = "Cinder_CradleName".Translate().ToString();
+            Faction cradleFaction = CinderCradleFactionUtility.GetFaction();
+            string cradleName = CinderCradleFactionUtility.GetDisplayName();
             string quotedCradle = "“" + cradleName.Colorize(cradleGold) + "”";
             string text = "Cinder_Declaration_Body"
                 .Translate(year, serial, quotedCradle, factionName)
                 .ToString();
             string title = "Cinder_Declaration_Title".Translate(quotedCradle).ToString();
 
-            Find.LetterStack.ReceiveLetter(title, text, Cider_DefOf.Cinder_CradleDeclaration);
+            Find.LetterStack.ReceiveLetter(
+                title,
+                text,
+                Cider_DefOf.Cinder_CradleDeclaration,
+                null,
+                cradleFaction);
         }
     }
 
@@ -502,6 +534,12 @@ namespace Embergarden
         {
             get
             {
+                DiaOption viewFaction = CinderCradleFactionUtility.MakeViewOption();
+                if (viewFaction != null)
+                {
+                    yield return viewFaction;
+                }
+
                 yield return MakeReplyOption("Cinder_Declaration_ChoiceWhy".Translate().ToString());
                 yield return MakeReplyOption("Cinder_Declaration_ChoiceWhat".Translate().ToString());
             }

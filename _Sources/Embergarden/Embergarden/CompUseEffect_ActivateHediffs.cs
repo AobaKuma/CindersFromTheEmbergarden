@@ -1,4 +1,5 @@
-﻿using RimWorld;
+using System;
+using RimWorld;
 using Verse;
 
 namespace Embergarden
@@ -7,16 +8,53 @@ namespace Embergarden
     {
         public override AcceptanceReport CanBeUsedBy(Pawn p)
         {
-            bool flag = false;
-            if (p.health.hediffSet.GetHediffComps<HediffComp_LimitedResurrect>().FirstOrFallback(null) is HediffComp_LimitedResurrect resurrect && !resurrect.CanResurrect) flag = true;
-            if (p.health.hediffSet.GetHediffComps<HediffComp_Regen>().FirstOrFallback(null) is HediffComp_Regen regen && !regen.Unlocked) flag = true;
-            return flag ? true : "Cinder_NeedResurrectOrRegen".Translate();
+            HediffComp_LimitedResurrect resurrect = p.health.hediffSet
+                .GetHediffComps<HediffComp_LimitedResurrect>()
+                .FirstOrFallback(null);
+            HediffComp_Regen regen = p.health.hediffSet
+                .GetHediffComps<HediffComp_Regen>()
+                .FirstOrFallback(null);
+            return resurrect != null || regen != null
+                ? true
+                : "Cinder_NeedResurrectOrRegen".Translate();
         }
 
         public override void DoEffect(Pawn usedBy)
         {
-            if (usedBy.health.hediffSet.GetHediffComps<HediffComp_LimitedResurrect>().FirstOrFallback(null) is HediffComp_LimitedResurrect resurrect) resurrect.CanResurrect = true;
-            if (usedBy.health.hediffSet.GetHediffComps<HediffComp_Regen>().FirstOrFallback(null) is HediffComp_Regen regen) regen.Unlocked = true;
+            HediffComp_Regen regen = usedBy.health.hediffSet
+                .GetHediffComps<HediffComp_Regen>()
+                .FirstOrFallback(null);
+            HediffComp_LimitedResurrect resurrect = usedBy.health.hediffSet
+                .GetHediffComps<HediffComp_LimitedResurrect>()
+                .FirstOrFallback(null);
+
+            if (regen == null && resurrect == null)
+            {
+                return;
+            }
+
+            int uses = Math.Max(regen?.SerumUses ?? 0, resurrect?.SerumUses ?? 0) + 1;
+
+            if (regen != null)
+            {
+                regen.SerumUses = uses;
+                regen.Unlocked = true;
+            }
+
+            if (resurrect != null)
+            {
+                resurrect.SerumUses = uses;
+                if (uses == 1)
+                {
+                    resurrect.ResurrectCharges = Math.Max(resurrect.ResurrectCharges, 1);
+                }
+
+                if (uses > 1 &&
+                    (uses - 1) % CinderSerumUtility.UsesPerExtraResurrection == 0)
+                {
+                    resurrect.ResurrectCharges++;
+                }
+            }
         }
     }
 }

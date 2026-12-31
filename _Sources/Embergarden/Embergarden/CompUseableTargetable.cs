@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System.Collections.Generic;
 using UnityEngine;
 using Verse;
@@ -47,31 +47,47 @@ namespace Embergarden
 
             FloatMenuOption floatMenuOption = FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(Props.targetingFloatMenuLabel, delegate
             {
-                TargetingParameters parm = new TargetingParameters()
-                {
-                    canTargetSelf = true,
-                    canTargetMechs = false,
-                    canTargetAnimals = false
-                };
-                Find.Targeter.BeginTargeting(parm, action: delegate (LocalTargetInfo target)
-                {
-                    LocalTargetInfo tgt = LocalTargetInfo.Invalid;
-                    if (target.Thing is Pawn p)
-                    {
-                        tgt = p;
-                        var acrp = base.CanBeUsedBy(p, true);
-                        if (acrp)
-                        {
-                            TryStartUseJob(myPawn, tgt, Props.ignoreOtherReservations);
-                        }
-                        else
-                        {
-                            Messages.Message(acrp.Reason, MessageTypeDefOf.RejectInput, false);
-                        }
-                    }
-                });
+                BeginTargetingForOthers(myPawn);
             }, priority: Props.floatMenuOptionPriority), myPawn, parent);
             yield return floatMenuOption;
+        }
+
+        private void BeginTargetingForOthers(Pawn myPawn)
+        {
+            TargetingParameters parm = new TargetingParameters()
+            {
+                canTargetSelf = true,
+                canTargetMechs = false,
+                canTargetAnimals = false,
+                canTargetCorpses = true,
+                canTargetBuildings = false,
+                canTargetItems = false,
+                mapObjectTargetsMustBeAutoAttackable = false,
+                validator = t => t.Thing is Pawn ||
+                                  (t.Thing is Corpse corpse &&
+                                   CinderCrystalCorpseUtility.IsCrystalCorpse(corpse))
+            };
+
+            Find.Targeter.BeginTargeting(parm, action: delegate (LocalTargetInfo target)
+            {
+                if (target.Thing is Pawn p)
+                {
+                    var acrp = base.CanBeUsedBy(p, true);
+                    if (acrp)
+                    {
+                        TryStartUseJob(myPawn, p, Props.ignoreOtherReservations);
+                    }
+                    else
+                    {
+                        Messages.Message(acrp.Reason, MessageTypeDefOf.RejectInput, false);
+                    }
+                }
+                else if (target.Thing is Corpse corpse &&
+                         CinderCrystalCorpseUtility.IsCrystalCorpse(corpse))
+                {
+                    TryStartUseJob(myPawn, corpse, Props.ignoreOtherReservations);
+                }
+            });
         }
     }
 
@@ -161,8 +177,16 @@ namespace Embergarden
             use.initAction = delegate
             {
                 Pawn actor = use.actor;
+                Thing targetThing = actor.CurJob.targetB.Thing;
+                if (targetThing is Corpse corpse)
+                {
+                    Thing item = actor.CurJob.targetA.Thing;
+                    CinderCrystalCorpseUtility.UseRegenerationSerumOnCrystalCorpse(actor, corpse, item);
+                    return;
+                }
+
                 CompUsable compUsable = actor.CurJob.targetA.Thing.TryGetComp<CompUsable>();
-                compUsable.UsedBy(actor.CurJob.targetB.Thing as Pawn);
+                compUsable.UsedBy(targetThing as Pawn);
                 if (compUsable.Props.finalizeMote != null)
                 {
                     MoteMaker.MakeAttachedOverlay(actor.CurJob.GetTarget(TargetIndex.B).Thing, compUsable.Props.finalizeMote, Vector3.zero);

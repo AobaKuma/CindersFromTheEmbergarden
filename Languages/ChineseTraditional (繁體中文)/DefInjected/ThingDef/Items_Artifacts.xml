@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+﻿<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
   
   <!-- EN: empty agent bottle -->
@@ -96,7 +96,7 @@
   <!-- EN: regeneration enhanced serum -->
   <Cinder_RegeneratedEnhancedSerum.label>再生強化血清</Cinder_RegeneratedEnhancedSerum.label>
   <!-- EN: A type of eroded golden serum, injected into the human body, enhances the regeneration ability of amorphous polymers and gives the user the ability to come back to life after death. -->
-  <Cinder_RegeneratedEnhancedSerum.description>一種被侵蝕的金色血清，注射它的人體內的無定形聚合物再生能力會被增強，並且會讓使用者擁有一次死而復生的能力。</Cinder_RegeneratedEnhancedSerum.description>
+  <Cinder_RegeneratedEnhancedSerum.description>一種被侵蝕的金色血清，注射它的人體內的無定形聚合物再生能力會被增強，並且會讓使用者擁有一次死而復生的能力。重複注射可進一步提升再生能力，並可能獲得額外復活次數。也可將其注入晶化屍體，使其復活並進入晶化昏迷；這種用法不會提升再生能力，也不會增加復活次數。</Cinder_RegeneratedEnhancedSerum.description>
   <!-- EN: Inject serum for others -->
   <Cinder_RegeneratedEnhancedSerum.comps.CompUseableTargetable.targetingFloatMenuLabel>為其他人注射血清</Cinder_RegeneratedEnhancedSerum.comps.CompUseableTargetable.targetingFloatMenuLabel>
   <!-- EN: Use {0_label} -->

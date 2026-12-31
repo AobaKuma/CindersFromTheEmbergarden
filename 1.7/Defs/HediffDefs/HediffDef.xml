@@ -189,7 +189,7 @@
 		<label>crystallization coma</label>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.9, 1.0, 0.35)</defaultLabelColor>
-		<description>The amorphous polymer completely crystallized this person's body, This person is now almost identical to a cluster of high hardness polymer rather than a biological entity，making them indestructible.\n{Cinder_ResurrectComaExtra}</description>
+		<description>The amorphous polymer completely crystallized this person's body. This person's vital activity has almost completely stopped, and they are now almost identical to a cluster of high hardness polymer rather than a biological entity, making them indestructible.\n{Cinder_ResurrectComaExtra}</description>
 		<descriptionHyperlinks>
 			<TraitDef>Cinder_EquivalentDispersal_EmotionalImbalance</TraitDef>
 			<TraitDef>Cinder_EquivalentDispersal_MentalAnchoring</TraitDef>

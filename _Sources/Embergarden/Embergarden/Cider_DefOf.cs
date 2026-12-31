@@ -13,7 +13,11 @@ namespace Embergarden
 
         public static HediffDef Cinder_PolymerActivation;
 
+        public static HediffDef Cinder_Resurrect;
+
         public static HediffDef Cinder_ResurrectComa;
+
+        public static HediffDef Cinder_CrystalCorpse;
 
         public static HediffDef Cinder_ActiveDefenseSystem;
 
@@ -30,6 +34,8 @@ namespace Embergarden
         public static ThingDef Cinder_ResolutionSkyfaller;
 
         public static ThingDef Cinder_ResolutionMinified;
+
+        public static ThingDef Cinder_PolymerAggregate;
 
         public static JobDef Cinder_InvestigateResolution;
 

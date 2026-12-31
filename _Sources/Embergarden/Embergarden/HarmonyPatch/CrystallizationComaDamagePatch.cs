@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 using Verse.Profile;
 
@@ -275,6 +276,68 @@ namespace Embergarden
 
     internal static class CrystallizationComaUtility
     {
+        internal static bool HasComa(Pawn pawn)
+        {
+            HediffDef coma = Cider_DefOf.Cinder_ResurrectComa;
+            return coma != null && pawn?.health?.hediffSet?.HasHediff(coma) == true;
+        }
+
+        internal static bool IsComaOrCrystalCorpse(Pawn pawn)
+        {
+            return HasComa(pawn) || CinderCrystalCorpseUtility.IsCrystalCorpsePawn(pawn);
+        }
+
+        internal static bool IsPregnancyHediff(HediffDef def)
+        {
+            return def?.defName == "PregnantHuman";
+        }
+
+        internal static bool IsMutantHediff(Hediff hediff)
+        {
+            return IsMutantHediffDef(hediff?.def);
+        }
+
+        internal static bool IsMutantHediffDef(HediffDef def)
+        {
+            if (def == null)
+            {
+                return false;
+            }
+
+            foreach (MutantDef mutant in DefDatabase<MutantDef>.AllDefsListForReading)
+            {
+                if (mutant?.hediff == def)
+                {
+                    return true;
+                }
+            }
+
+            // Anomaly's standard mutant hediffs can exist even when their
+            // MutantDef lookup is unavailable for some reason.
+            return def.defName == "Shambler" ||
+                   def.defName == "Ghoul" ||
+                   def.defName == "AwokenCorpse";
+        }
+
+        internal static void RemoveNegativeHediffs(Pawn pawn)
+        {
+            HediffSet hediffSet = pawn?.health?.hediffSet;
+            if (hediffSet?.hediffs == null)
+            {
+                return;
+            }
+
+            for (int i = hediffSet.hediffs.Count - 1; i >= 0; i--)
+            {
+                Hediff hediff = hediffSet.hediffs[i];
+                if (EquivalentDispersalUtility.IsCleansable(hediff) ||
+                    IsMutantHediff(hediff))
+                {
+                    pawn.health.RemoveHediff(hediff);
+                }
+            }
+        }
+
         internal static HediffComp_LogarithmicArmor GetArmor(Pawn pawn)
         {
             if (pawn?.health?.hediffSet == null)

@@ -32,5 +32,8 @@
   <StatsReport_BurstShotCountMultiplier>Burst shot count multiplier</StatsReport_BurstShotCountMultiplier>
   <StatsReport_BurstShotSpeedMultiplier>Fire rate multiplier</StatsReport_BurstShotSpeedMultiplier>
   <StatsReport_AdditionalStoppingPower>Stopping power offset</StatsReport_AdditionalStoppingPower>
+  <Cinder_CrystalComa_BlockedScan>Cannot scan a person in crystallization coma.</Cinder_CrystalComa_BlockedScan>
+  <Cinder_CrystalComa_BlockedSurgery>Cannot perform this operation during crystallization coma.</Cinder_CrystalComa_BlockedSurgery>
+  <Cinder_CrystalCorpse_BlockedDissection>This body cannot be dissected.</Cinder_CrystalCorpse_BlockedDissection>
 </LanguageData>
 

@@ -1,10 +1,10 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
   <!-- EN: cradle -->
   <Cinder_ESDSP.label>摇篮</Cinder_ESDSP.label>
   <!-- EN: Driven to a dead end by the war, the cinders entrusted everything they had, including their own bodies, to DI in an attempt to end the conflict. However, the underlying logic of DI is chaotic, stemming from the Other god's blood and flesh remnants, rendering it incapable of making a correct judgment on whether the war has ended. Even thousands of years later, after the enclosed area dissipated and the so-called enemies were overthrown and disintegrated, it still cannot determine that the war is over. Instead, it gazes into the boundless starry sky and begins an endless war against any armed threat that has yet to surrender. -->
-  <Cinder_ESDSP.description>被战争逼到绝路的烟烬们，将自己的一切，乃至于自己的身体托管给DI，试图结束战争，但DI的底层逻辑是混乱的，来源于古神血肉湿件的它无法对战争是否结束做出正确判断，在数千年后遮蔽区散去，所谓的敌人被推翻解体后，它仍然无法判断战争已结束，而是对着无垠的星空，对任何未投降的武装威胁势力开始永不结束的战争。</Cinder_ESDSP.description>
+  <Cinder_ESDSP.description>一个超乎想象庞大的武装实体，由一个意识体控制——摇篮。这个起源于古地球的数据智能实体如今已是不可理解的超凡之物。这个混乱、懒惰的智能体用严苛的古地球律法约束着自己，它会攻击每一个武装实体，在任何冲突中都只投入对等力量，而不使用超凡智能应有的科技与武力。没有人知道为什么。\n\n到达这个星系的是它庞大舰队的一只触角。而在这颗边缘星球上，摇篮投入了对前工业星球的清扫序列。\n\n传说中它的起源是一群被战争逼到绝路的烟烬。他们将自己的一切——军队、武装，乃至于自己的身体——托管给当时的数据智能，试图结束战争。</Cinder_ESDSP.description>
   <!-- EN: leader -->
   <Cinder_ESDSP.leaderTitle>DI</Cinder_ESDSP.leaderTitle>
   <!-- EN: combat unit -->

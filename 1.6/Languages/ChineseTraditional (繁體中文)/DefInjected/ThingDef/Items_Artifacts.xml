@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+<!-- EN: polymer tissue clump -->
+  <Cinder_PolymerAggregate.label>聚合物組織團</Cinder_PolymerAggregate.label>
+  <!-- EN: A hard clump of polymer in which no organ can be recognized. It cannot be used as an organ and can only serve as a food source, but it must first be separated. -->
+  <Cinder_PolymerAggregate.description>一團完全看不出是什麼器官的堅硬聚合物團塊，不能作為器官使用，只能作為某種食物來源，不過要先進行分離。</Cinder_PolymerAggregate.description>
+</LanguageData>

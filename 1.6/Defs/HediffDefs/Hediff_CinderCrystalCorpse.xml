@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>Cinder_CrystalCorpse</defName>
+    <label>crystal corpse</label>
+    <description>A corpse whose resurrections have been exhausted. Its amorphous polymer has completely crystallized. It looks exactly like the person did in life, but polymer crystals pierce out from its hardened skin and all over its body. It does not decay, cannot be eaten or butchered, and cannot be destroyed by natural means; only a crematorium can incinerate it at high temperatures. Only a resurrector mech serum, regeneration enhanced serum, death refusal, or other means using the vanilla resurrection method can revive it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 1.0, 0.35)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>false</isBad>
+  </HediffDef>
+</Defs>

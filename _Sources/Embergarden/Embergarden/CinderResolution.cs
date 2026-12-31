@@ -28,7 +28,6 @@ namespace Embergarden
         private const float MonolithKnowledgePerInteraction = 0.2f;
 
         private bool autoInvestigation;
-        private int lastInvestigationDay = -1;
         private bool investigationActive;
         private ResearchProjectDef currentProject;
         private ResearchProjectDef debugForcedProject;
@@ -46,7 +45,6 @@ namespace Embergarden
         {
             base.PostExposeData();
             Scribe_Values.Look(ref autoInvestigation, "autoInvestigation", false);
-            Scribe_Values.Look(ref lastInvestigationDay, "lastInvestigationDay", -1);
             Scribe_Defs.Look(ref currentProject, "currentProject");
             Scribe_Defs.Look(ref debugForcedProject, "debugForcedProject");
             Scribe_Values.Look(ref investigationDay, "investigationDay", -1);
@@ -80,8 +78,7 @@ namespace Embergarden
                 return;
             }
 
-            int day = GenTicks.TicksGame / 60000;
-            if (lastInvestigationDay == day || !CanInvestigateNow())
+            if (!CanInvestigateNow())
             {
                 return;
             }
@@ -100,7 +97,6 @@ namespace Embergarden
             Job job = JobMaker.MakeJob(Cider_DefOf.Cinder_InvestigateResolution, parent);
             if (researcher.jobs.TryTakeOrderedJob(job, JobTag.Misc))
             {
-                lastInvestigationDay = day;
                 investigationActive = true;
             }
         }
@@ -227,7 +223,6 @@ namespace Embergarden
             job.targetB = parent;
             if (selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc))
             {
-                lastInvestigationDay = GenTicks.TicksGame / 60000;
                 investigationActive = true;
             }
         }
@@ -460,7 +455,6 @@ namespace Embergarden
             investigationDay = now / 60000;
             investigationTicksToday = 0;
             cooldownUntilTick = 0;
-            lastInvestigationDay = -1;
         }
 
         internal bool DebugCompleteCurrentProject(out ResearchProjectDef project)
@@ -482,7 +476,6 @@ namespace Embergarden
             investigationDay = now / 60000;
             investigationTicksToday = 0;
             cooldownUntilTick = 0;
-            lastInvestigationDay = -1;
             return true;
         }
 
@@ -505,12 +498,6 @@ namespace Embergarden
 
         internal void NotifyInvestigationEnded()
         {
-            int day = GenTicks.TicksGame / 60000;
-            if (day > lastInvestigationDay)
-            {
-                lastInvestigationDay = day;
-            }
-
             investigationActive = false;
         }
 
@@ -646,6 +633,8 @@ namespace Embergarden
 
         private void OpenResolution()
         {
+            Faction cradleFaction = CinderCradleFactionUtility.GetFaction();
+            DiaOption viewFaction = CinderCradleFactionUtility.MakeViewOption();
             DiaNode node = new DiaNode(CinderResolutionText.Build());
             DiaOption confirm = new DiaOption("OK".Translate())
             {
@@ -653,12 +642,27 @@ namespace Embergarden
                 action = delegate
                 {
                     DiaNode followUp = new DiaNode(CinderResolutionText.BuildFollowUp());
+                    DiaOption followUpViewFaction = CinderCradleFactionUtility.MakeViewOption();
+                    if (followUpViewFaction != null)
+                    {
+                        followUp.options.Add(followUpViewFaction);
+                    }
                     followUp.options.Add(DiaOption.DefaultOK);
-                    Find.WindowStack.Add(new Dialog_NodeTree(followUp));
+                    Find.WindowStack.Add(new Dialog_NodeTreeWithFactionInfo(
+                        followUp,
+                        cradleFaction,
+                        title: null));
                 }
             };
+
+            if (viewFaction != null)
+            {
+                node.options.Add(viewFaction);
+            }
             node.options.Add(confirm);
-            Find.WindowStack.Add(new Dialog_NodeTree(node,
+            Find.WindowStack.Add(new Dialog_NodeTreeWithFactionInfo(
+                node,
+                cradleFaction,
                 title: "Cinder_Resolution_Title".Translate().ToString()));
         }
     }
@@ -679,7 +683,7 @@ namespace Embergarden
             }
 
             Color gold = new Color(0.90f, 0.76f, 0.42f, 1f);
-            string cradle = "Cinder_CradleName".Translate().ToString().Colorize(gold);
+            string cradle = CinderCradleFactionUtility.GetDisplayName().Colorize(gold);
             string quotedCradle = "“" + cradle + "”";
             string date = data?.DeclarationDateText
                 ?? "Cinder_Declaration_DateUnknown".Translate().ToString();

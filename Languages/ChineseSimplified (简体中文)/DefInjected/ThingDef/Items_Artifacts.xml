@@ -96,7 +96,7 @@
   <!-- EN: regeneration enhanced serum -->
   <Cinder_RegeneratedEnhancedSerum.label>再生强化血清</Cinder_RegeneratedEnhancedSerum.label>
   <!-- EN: A type of eroded golden serum, injected into the human body, enhances the regeneration ability of amorphous polymers and gives the user the ability to come back to life after death. -->
-  <Cinder_RegeneratedEnhancedSerum.description>一种被侵蚀的金色血清，注射它的人体内的无定形聚合物再生能力会被增强，并且会让使用者拥有一次死而复生的能力。</Cinder_RegeneratedEnhancedSerum.description>
+  <Cinder_RegeneratedEnhancedSerum.description>一种被侵蚀的金色血清，注射它的人体内的无定形聚合物再生能力会被增强，并且会让使用者拥有一次死而复生的能力。重复注射可进一步提升再生能力，并可能获得额外复活次数。也可将其注入晶化尸体，使其复活并进入晶化昏迷；这种用法不会提升再生能力，也不会增加复活次数。</Cinder_RegeneratedEnhancedSerum.description>
   <!-- EN: Inject serum for others -->
   <Cinder_RegeneratedEnhancedSerum.comps.CompUseableTargetable.targetingFloatMenuLabel>为其他人注射血清</Cinder_RegeneratedEnhancedSerum.comps.CompUseableTargetable.targetingFloatMenuLabel>
   <!-- EN: Use {0_label} -->

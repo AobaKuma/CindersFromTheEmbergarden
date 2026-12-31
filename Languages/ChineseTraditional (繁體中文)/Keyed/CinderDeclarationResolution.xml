@@ -30,4 +30,5 @@
   <Cinder_Resolution_InspectManualPrefix>決議調查</Cinder_Resolution_InspectManualPrefix>
   <Cinder_Resolution_InspectProgress>{0}：{1}（{2} / {3}）</Cinder_Resolution_InspectProgress>
   <Cinder_Resolution_ResearchBar>決議調查：{0}  {1}</Cinder_Resolution_ResearchBar>
+  <Cinder_ViewCradleFaction>查看派系：{0}</Cinder_ViewCradleFaction>
 </LanguageData>

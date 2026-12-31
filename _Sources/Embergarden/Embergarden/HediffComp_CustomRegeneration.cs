@@ -15,11 +15,17 @@ namespace Embergarden
         static List<BodyPartRecord> ignoreParts = [];
         HediffCompProperties_Regen Props => base.props as HediffCompProperties_Regen;
 
-        float healPerDay => Unlocked ? Props.healPerDayUnlocked : Props.healPerDay;
+        float healPerDay => Unlocked
+            ? (SerumUses > 0
+                ? CinderSerumUtility.RegenerationPerDay(Props.healPerDayUnlocked, SerumUses)
+                : Props.healPerDayUnlocked)
+            : Props.healPerDay;
 
         float healPerCycle => healPerDay * Props.checkInterval / 60000;
 
         public bool Unlocked = false;
+
+        public int SerumUses;
 
         private bool comaUnlockApplied;
         private bool preComaUnlocked;
@@ -28,6 +34,7 @@ namespace Embergarden
         {
             base.CompExposeData();
             Scribe_Values.Look(ref Unlocked, "Unlocked");
+            Scribe_Values.Look(ref SerumUses, "serumUses", 0);
             Scribe_Values.Look(ref comaUnlockApplied, "comaUnlockApplied");
             Scribe_Values.Look(ref preComaUnlocked, "preComaUnlocked");
         }

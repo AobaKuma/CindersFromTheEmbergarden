@@ -19,4 +19,5 @@
   <Cinder_Debug_Resolution_BackToCategories>返回分類</Cinder_Debug_Resolution_BackToCategories>
   <Cinder_Regen_HPPerDay>{0} 生命值/天</Cinder_Regen_HPPerDay>
   <Cinder_Regen_RechargeSeconds>({0}秒)</Cinder_Regen_RechargeSeconds>
+  <Cinder_Resurrect_Charges>復活次數：{0}</Cinder_Resurrect_Charges>
 </LanguageData>

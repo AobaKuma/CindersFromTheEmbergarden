@@ -50,4 +50,7 @@
   <Cinder_ResurrectComaExtraNerf>对于神经系统的重塑会因为成瘾，大脑神经疾病等导致严重错误</Cinder_ResurrectComaExtraNerf>
   <Cinder_TraitGainedByCrystallizationComa>{PAWN}因为晶化昏迷获得了{TRAIT}特性</Cinder_TraitGainedByCrystallizationComa>
   <Cinder_TraitGainedByEquivalentDispersal>{PAWN}因为等价驱散获得了{TRAIT}特性</Cinder_TraitGainedByEquivalentDispersal>
+  <Cinder_CrystalComa_BlockedScan>晶化昏迷中的人无法被扫描。</Cinder_CrystalComa_BlockedScan>
+  <Cinder_CrystalComa_BlockedSurgery>晶化昏迷期间无法进行此操作。</Cinder_CrystalComa_BlockedSurgery>
+  <Cinder_CrystalCorpse_BlockedDissection>这具晶化尸体无法被解剖。</Cinder_CrystalCorpse_BlockedDissection>
 </LanguageData>

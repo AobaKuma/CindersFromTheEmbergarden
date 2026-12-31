@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+<!-- EN: Separate tissue clump -->
+  <Separate_Cinder_PolymerAggregate.label>分离组织团块</Separate_Cinder_PolymerAggregate.label>
+  <!-- EN: Separate a polymer tissue clump into burnt strange meat. -->
+  <Separate_Cinder_PolymerAggregate.description>将一个聚合物组织团分离成烧焦怪肉。</Separate_Cinder_PolymerAggregate.description>
+  <!-- EN: Separating a polymer tissue clump. -->
+  <Separate_Cinder_PolymerAggregate.jobString>正在分离聚合物组织团。</Separate_Cinder_PolymerAggregate.jobString>
+</LanguageData>

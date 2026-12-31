@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 	 <FactionDef ParentName="FactionBase">
 	 <defName>Cinder_OutlanderCivil</defName>
@@ -264,7 +264,7 @@
    <FactionDef ParentName="FactionBase">
 	 <defName>Cinder_ESDSP</defName>
     <label>cradle</label>
-    <description>Driven to a dead end by the war, the cinders entrusted everything they had, including their own bodies, to DI in an attempt to end the conflict. However, the underlying logic of DI is chaotic, stemming from the Other god's blood and flesh remnants, rendering it incapable of making a correct judgment on whether the war has ended. Even thousands of years later, after the enclosed area dissipated and the so-called enemies were overthrown and disintegrated, it still cannot determine that the war is over. Instead, it gazes into the boundless starry sky and begins an endless war against any armed threat that has yet to surrender.</description>
+    <description>An armed entity of unimaginable size, controlled by a single consciousness—the Cradle. This data-intelligence entity, originating from ancient Earth, has now become an incomprehensible Archotech. This chaotic, indolent intelligence restrains itself with the harsh laws of ancient Earth. It attacks every armed entity, but in any conflict it commits only an equivalent force, never using the technology and power that an Archotech should possess. No one knows why.\n\nWhat has arrived in this galaxy is but one tentacle of its vast fleet. And on this frontier world, the Cradle has deployed its cleanup sequence for a pre-industrial planet.\n\nLegend has it that its origin lies in a group of cinders driven to the end of their rope by war. They entrusted everything they had—their armies, their weapons, even their own bodies—to the data intelligence of that time in an attempt to end the war.</description>
     <colorSpectrum>
       <li>(1, 1, 1)</li>
     </colorSpectrum>

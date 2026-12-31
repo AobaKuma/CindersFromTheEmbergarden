@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -44,21 +45,24 @@ namespace Embergarden
 
             Building building = (Building)ThingMaker.MakeThing(blueprint.BuildDef);
             var activateMech = building.TryGetComp<CompUseEffect_ActivateMech>();
-            if (activateMech == null || !CaptureSealedState(activateMech, blueprint))
+            var unloadedImplants = new List<Thing>();
+            if (activateMech == null || !CaptureSealedState(activateMech, blueprint, unloadedImplants))
             {
                 building.Destroy(DestroyMode.Vanish);
+                DropUnloadedImplants(unloadedImplants, blueprint.Position, blueprint.Map, null);
                 EndJobWith(JobCondition.Incompletable);
                 return;
             }
 
-            FinishSeal(blueprint, building);
+            FinishSeal(blueprint, building, unloadedImplants);
         }
 
-        private bool CaptureSealedState(CompUseEffect_ActivateMech activateMech, Blueprint_Build blueprint)
+        private bool CaptureSealedState(CompUseEffect_ActivateMech activateMech,
+            Blueprint_Build blueprint, List<Thing> unloadedImplants)
         {
             var rimTalkData = RimTalkSealBridge.CaptureFromPawn(pawn);
             bool? regenUnlocked = CompUseEffect_ActivateMech.GetRegeneration(pawn)?.Unlocked;
-            if (!UnloadInstalledHediffs(blueprint.Position, blueprint.Map, rimTalkData?.hasVocalLink == true))
+            if (!UnloadInstalledHediffs(rimTalkData?.hasVocalLink == true, unloadedImplants))
                 return false;
 
             activateMech.sealedKindDef = pawn.kindDef;
@@ -69,7 +73,7 @@ namespace Embergarden
             return activateMech.CaptureEquipmentAndInventory(pawn);
         }
 
-        private void FinishSeal(Blueprint_Build blueprint, Building building)
+        private void FinishSeal(Blueprint_Build blueprint, Building building, List<Thing> unloadedImplants)
         {
             Map map = blueprint.Map;
             IntVec3 cell = blueprint.Position;
@@ -81,7 +85,12 @@ namespace Embergarden
             pawn.DeSpawn(DestroyMode.Vanish);
             GenSpawn.Spawn(building, cell, map, rot);
             RimTalkSealBridge.ClearFromPawn(pawn);
+
+            // Sealing is a removal, not a death. Do not call Kill; some implant
+            // mods drop their implants on death and would duplicate the items we
+            // already unloaded above.
             pawn.Destroy(DestroyMode.Vanish);
+            DropUnloadedImplants(unloadedImplants, cell, map, building);
             if (wasSelected) Find.Selector.Select(building);
         }
 
@@ -121,7 +130,7 @@ namespace Embergarden
             }
         }
 
-        private bool UnloadInstalledHediffs(IntVec3 cell, Map map, bool preserveVocalLink)
+        private bool UnloadInstalledHediffs(bool preserveVocalLink, List<Thing> unloadedImplants)
         {
             var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs.NullOrEmpty()) return true;
@@ -130,7 +139,7 @@ namespace Embergarden
             foreach (Hediff hediff in hediffs.ToArray())
             {
                 HediffDef def = hediff?.def;
-                if (def?.spawnThingOnRemoved == null || def.isBad || inherent.Contains(def) ||
+                if (def?.spawnThingOnRemoved == null || inherent.Contains(def) ||
                     pawn.kindDef?.techHediffsRequired?.Contains(def.spawnThingOnRemoved) == true ||
                     def.defName == StructuralDamageDef || (preserveVocalLink && def.defName == RimTalkSealBridge.VocalLinkDef))
                     continue;
@@ -138,15 +147,39 @@ namespace Embergarden
                 ThingDef spawnDef = def.spawnThingOnRemoved;
                 ThingDef stuff = spawnDef.MadeFromStuff ? GenStuff.DefaultStuffFor(spawnDef) : null;
                 Thing item = ThingMaker.MakeThing(spawnDef, stuff);
-                if (!GenPlace.TryPlaceThing(item, cell, map, ThingPlaceMode.Near))
-                {
-                    item.Destroy(DestroyMode.Vanish);
-                    Log.Warning($"[Embergarden] 封存时无法放置卸载物品 {spawnDef.defName}");
-                    return false;
-                }
+                unloadedImplants.Add(item);
                 pawn.health.RemoveHediff(hediff);
             }
             return true;
+        }
+
+        private static void DropUnloadedImplants(List<Thing> items, IntVec3 cell, Map map, Building building)
+        {
+            if (items.NullOrEmpty() || map == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                Thing item = items[i];
+                if (item == null || item.Destroyed)
+                {
+                    continue;
+                }
+
+                IntVec3 dropCell = building != null ? building.InteractionCell : cell;
+                Predicate<IntVec3> validator = building == null
+                    ? (Predicate<IntVec3>)null
+                    : c => !building.OccupiedRect().Contains(c);
+                if (GenPlace.TryPlaceThing(item, dropCell, map, ThingPlaceMode.Near, out _, extraValidator: validator))
+                {
+                    continue;
+                }
+
+                Log.Warning($"[Embergarden] 封存时无法放置卸载物品 {item.def.defName}");
+                item.Destroy(DestroyMode.Vanish);
+            }
         }
 
         private void CleanupBlueprint(JobCondition condition)

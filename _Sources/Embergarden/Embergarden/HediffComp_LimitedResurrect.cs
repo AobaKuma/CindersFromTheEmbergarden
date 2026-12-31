@@ -1,4 +1,5 @@
 using RimWorld;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Verse;
@@ -8,7 +9,15 @@ namespace Embergarden
 {
     public class HediffComp_LimitedResurrect : HediffComp
     {
-        public bool CanResurrect = true;
+        public int ResurrectCharges = 1;
+
+        public int SerumUses;
+
+        public bool CanResurrect
+        {
+            get => ResurrectCharges > 0;
+            set => ResurrectCharges = value ? Math.Max(ResurrectCharges, 1) : 0;
+        }
 
         DamageInfo? dinfo;
         Hediff culprit = null;
@@ -22,9 +31,10 @@ namespace Embergarden
         {
             get
             {
-                if (CanResurrect) return null;
+                if (ResurrectCharges <= 0) return Props.disabledString;
+                if (ResurrectCharges > 1) return "Cinder_Resurrect_Charges".Translate(ResurrectCharges).ToString();
 
-                return Props.disabledString;
+                return null;
             }
         }
 
@@ -32,13 +42,16 @@ namespace Embergarden
         {
             this.culprit = culprit;
             this.dinfo = dinfo;
-            Current.Game.GetComponent<GameComponent_ResurrectAdaptor>().hediffs.Add(this);
+            if (ResurrectCharges > 0)
+            {
+                Current.Game.GetComponent<GameComponent_ResurrectAdaptor>().hediffs.Add(this);
+            }
         }
 
         public void Resurrect()
         {
-            if (!CanResurrect) return;
-            CanResurrect = false;
+            if (ResurrectCharges <= 0) return;
+            ResurrectCharges--;
 
             if (ModLister.AnomalyInstalled)
             {
@@ -50,7 +63,7 @@ namespace Embergarden
             }
 
             ResurrectionUtility.TryResurrect(Pawn, null);
-            HediffPurge(Pawn);
+            CinderResurrectionUtility.Purge(Pawn);
             Props.effecter?.Spawn(Pawn.PositionHeld, Pawn.MapHeld);
             if (Props.afterEffectHediff != null)
             {
@@ -112,60 +125,21 @@ namespace Embergarden
             culprit = null;
         }
 
-        void HediffPurge(Pawn pawn)
-        {
-            bool clearedGhoul = EquivalentDispersalTraitUtility.ClearGhoul(pawn);
-            int clearedAddictionCount = 0;
-            bool clearedBrainCondition = false;
-            for (int i = pawn.health.hediffSet.hediffs.Count; i > 0; i--)
-            {
-                var hediff = pawn.health.hediffSet.hediffs[i - 1];
-                if (hediff.def.isBad)
-                {
-                    if (EquivalentDispersalTraitUtility.IsAddiction(hediff))
-                    {
-                        clearedAddictionCount++;
-                    }
-                    if (EquivalentDispersalUtility.IsCleansable(hediff) &&
-                        EquivalentDispersalTraitUtility.IsBrainCondition(hediff))
-                    {
-                        clearedBrainCondition = true;
-                    }
-                    pawn.health.RemoveHediff(hediff);
-                }
-            }
-
-            if (clearedGhoul)
-            {
-                EquivalentDispersalTraitUtility.ApplyGhoulCostTrait(
-                    pawn,
-                    TraitGainSource.CrystallizationComa);
-                return;
-            }
-
-            if (clearedAddictionCount > 0)
-            {
-                EquivalentDispersalTraitUtility.ApplyDependencyCostTraits(
-                    pawn,
-                    clearedAddictionCount,
-                    TraitGainSource.CrystallizationComa);
-            }
-
-            if ((clearedBrainCondition &&
-                 CinderMod.settings != null &&
-                 CinderMod.Nerf) ||
-                clearedGhoul)
-            {
-                EquivalentDispersalTraitUtility.ApplyBrainConditionCostTrait(
-                    pawn,
-                    TraitGainSource.CrystallizationComa);
-            }
-        }
-
         public override void CompExposeData()
         {
             base.CompExposeData();
-            Scribe_Values.Look(ref CanResurrect, "canResurrect");
+            int loadedCharges = ResurrectCharges;
+            bool legacyCanResurrect = ResurrectCharges > 0;
+            Scribe_Values.Look(ref loadedCharges, "resurrectCharges", 0);
+            Scribe_Values.Look(ref legacyCanResurrect, "canResurrect", false);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                ResurrectCharges = loadedCharges > 0
+                    ? loadedCharges
+                    : (legacyCanResurrect ? 1 : 0);
+            }
+
+            Scribe_Values.Look(ref SerumUses, "serumUses", 0);
         }
     }
 
