@@ -28,9 +28,8 @@
   <Cinder_Recovery_InvalidDispatchCell>无法在此处派遣突击回收舱。</Cinder_Recovery_InvalidDispatchCell>
   <Cinder_Recovery_DispatchStarted>突击回收舱正在钻地前来，将在指定位置出现。</Cinder_Recovery_DispatchStarted>
   <Cinder_RaidRecovery_EdgeDrop>一队来自{1}的{0}乘坐突击回收舱从地下钻出，抵达附近。</Cinder_RaidRecovery_EdgeDrop>
-  <Cinder_RaidRecovery_EdgeDropGroups>数队来自{1}的{0}乘坐突击回收舱从地下钻出，抵达附近。</Cinder_RaidRecovery_EdgeDropGroups>
-  <Cinder_RaidRecovery_RandomDrop>一队来自{1}的{0}乘坐突击回收舱从地下钻出，散落在区域各处。</Cinder_RaidRecovery_RandomDrop>
-</LanguageData>
+  <Cinder_RaidRecovery_EdgeDropGroups>数队来自{1}的{0}乘坐突击回收舱从地下钻出，抵达附近。</Cinder_RaidRecovery_EdgeDropGroups></LanguageData>
+
 
 
 

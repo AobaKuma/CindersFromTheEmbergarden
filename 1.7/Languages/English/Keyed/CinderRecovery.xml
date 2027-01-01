@@ -28,9 +28,8 @@
   <Cinder_Recovery_InvalidDispatchCell>The recovery pod cannot be dispatched there.</Cinder_Recovery_InvalidDispatchCell>
   <Cinder_Recovery_DispatchStarted>The recovery pod is on its way. It will emerge at the marked location.</Cinder_Recovery_DispatchStarted>
   <Cinder_RaidRecovery_EdgeDrop>A group of {0} from {1} have arrived nearby, drilling up from underground in assault recovery pods.</Cinder_RaidRecovery_EdgeDrop>
-  <Cinder_RaidRecovery_EdgeDropGroups>Several separate groups of {0} from {1} have arrived nearby, drilling up from underground in assault recovery pods.</Cinder_RaidRecovery_EdgeDropGroups>
-  <Cinder_RaidRecovery_RandomDrop>A group of {0} from {1} have drilled up from underground in assault recovery pods scattered across the area.</Cinder_RaidRecovery_RandomDrop>
-</LanguageData>
+  <Cinder_RaidRecovery_EdgeDropGroups>Several separate groups of {0} from {1} have arrived nearby, drilling up from underground in assault recovery pods.</Cinder_RaidRecovery_EdgeDropGroups></LanguageData>
+
 
 
 

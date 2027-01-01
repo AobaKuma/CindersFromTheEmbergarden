@@ -9,7 +9,6 @@ namespace Embergarden
     {
         private const string EdgeDropDefName = "EdgeDrop";
         private const string EdgeDropGroupsDefName = "EdgeDropGroups";
-        private const string RandomDropDefName = "RandomDrop";
 
         internal static bool ShouldReplace(IncidentParms parms)
         {
@@ -21,9 +20,7 @@ namespace Embergarden
             }
 
             string mode = parms.raidArrivalMode?.defName;
-            return mode == EdgeDropDefName ||
-                   mode == EdgeDropGroupsDefName ||
-                   mode == RandomDropDefName;
+            return mode == EdgeDropDefName || mode == EdgeDropGroupsDefName;
         }
 
         private static bool IsLanternOrCradleFaction(Faction faction)
@@ -72,22 +69,6 @@ namespace Embergarden
             }
         }
 
-        internal static void ArriveRandomDrop(List<Pawn> pawns, IncidentParms parms)
-        {
-            Map map = parms.target as Map;
-            if (map == null || pawns == null || pawns.Count == 0)
-            {
-                return;
-            }
-
-            for (int i = 0; i < pawns.Count; i++)
-            {
-                IntVec3 center = DropCellFinder.RandomDropSpot(map);
-                SpawnPod(new List<Pawn> { pawns[i] },
-                    FindArrivalCell(center, map, parms), parms);
-            }
-        }
-
         internal static string GetArrivalLetterText(PawnsArrivalModeDef mode, Faction faction)
         {
             string key;
@@ -98,9 +79,6 @@ namespace Embergarden
                     break;
                 case EdgeDropGroupsDefName:
                     key = "Cinder_RaidRecovery_EdgeDropGroups";
-                    break;
-                case RandomDropDefName:
-                    key = "Cinder_RaidRecovery_RandomDrop";
                     break;
                 default:
                     return null;
@@ -185,22 +163,6 @@ namespace Embergarden
             }
 
             CinderRaidRecoveryArrivalUtility.ArriveEdgeDropGroups(pawns, parms);
-            return false;
-        }
-    }
-
-    [HarmonyPatch(typeof(PawnsArrivalModeWorker_RandomDrop),
-        nameof(PawnsArrivalModeWorker_RandomDrop.Arrive))]
-    internal static class CinderRaidRecoveryRandomDropPatch
-    {
-        private static bool Prefix(List<Pawn> pawns, IncidentParms parms)
-        {
-            if (!CinderRaidRecoveryArrivalUtility.ShouldReplace(parms))
-            {
-                return true;
-            }
-
-            CinderRaidRecoveryArrivalUtility.ArriveRandomDrop(pawns, parms);
             return false;
         }
     }
