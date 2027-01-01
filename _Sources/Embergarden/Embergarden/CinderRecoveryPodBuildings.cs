@@ -32,7 +32,11 @@ namespace Embergarden
                 return;
             }
 
+#if RW_1_7
+            SoundDef sound = Cider_DefOf.Cinder_AssaultDrill_BoreLoop ?? SoundDef.Named("Interact_Drill");
+#else
             SoundDef sound = SoundDef.Named("Interact_Drill");
+#endif
             if (sound != null && sound.sustain)
             {
                 drillSustainer = sound.TrySpawnSustainer(
@@ -150,15 +154,18 @@ namespace Embergarden
                 return;
             }
 
-            if (stage == CinderPodStage.Emerging ||
-                stage == CinderPodStage.RetractNormal ||
-                stage == CinderPodStage.RetractDrill)
+            switch (stage)
             {
-                StartDrillEffect();
-            }
-            else if (stage == CinderPodStage.Dust)
-            {
-                StartDustEffect();
+                case CinderPodStage.Emerging:
+                case CinderPodStage.RetractDrill:
+                    StartDrillEffect();
+                    break;
+                case CinderPodStage.RetractNormal:
+                    StartRetractPrepEffect(playEngageSound: false);
+                    break;
+                case CinderPodStage.Dust:
+                    StartDustEffect(playSubmergeSound: false);
+                    break;
             }
         }
 
@@ -188,8 +195,16 @@ namespace Embergarden
                 Find.Selector.Deselect(this);
             }
 
-            StartDrillEffect();
+            StartRetractPrepEffect(playEngageSound: true);
         }
+
+#if RW_1_7
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            CleanupStageEffect();
+            base.DeSpawn(mode);
+        }
+#endif
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
@@ -217,6 +232,9 @@ namespace Embergarden
                     if (--stageTicks <= 0)
                     {
                         CleanupStageEffect();
+#if RW_1_7
+                        PlaySpindownSound();
+#endif
                         stage = CinderPodStage.Normal;
                     }
                     break;
@@ -225,6 +243,9 @@ namespace Embergarden
                     {
                         stage = CinderPodStage.RetractDrill;
                         stageTicks = RetractDrillTicks;
+#if RW_1_7
+                        StartDrillEffect();
+#endif
                     }
                     break;
                 case CinderPodStage.RetractDrill:
@@ -234,7 +255,7 @@ namespace Embergarden
                         stageTicks = DustTicks;
                         CleanupStageEffect();
                         CinderRecoveryUtility.SpawnPodRemains(Position, Map);
-                        StartDustEffect();
+                        StartDustEffect(playSubmergeSound: true);
                     }
                     break;
                 case CinderPodStage.Dust:
@@ -257,32 +278,54 @@ namespace Embergarden
 
         private void StartDrillEffect()
         {
-            CleanupStageEffect();
-            if (!Spawned)
-            {
-                return;
-            }
-
-            EffecterDef drillDef = EffecterDefOf.Drill;
-            if (drillDef != null)
-            {
-                stageEffecter = drillDef.Spawn(this, Map);
-            }
+#if RW_1_7
+            StartStageEffect(Cider_DefOf.Cinder_AssaultDrill_Boring ?? EffecterDefOf.Drill);
+#else
+            StartStageEffect(EffecterDefOf.Drill);
+#endif
         }
 
-        private void StartDustEffect()
+        private void StartRetractPrepEffect(bool playEngageSound)
+        {
+#if RW_1_7
+            StartStageEffect(Cider_DefOf.Cinder_AssaultDrill_RetractPrepEffecter ?? EffecterDefOf.Drill);
+            if (playEngageSound && Spawned && Map != null)
+            {
+                Cider_DefOf.Cinder_AssaultDrill_HydraulicEngage?.PlayOneShot(new TargetInfo(Position, Map));
+            }
+#else
+            StartDrillEffect();
+#endif
+        }
+
+        private void StartDustEffect(bool playSubmergeSound)
+        {
+#if RW_1_7
+            EffecterDef dustDef = playSubmergeSound
+                ? Cider_DefOf.Cinder_AssaultDrill_SubmergeDust ?? Cider_DefOf.Cinder_DeepDrillDust
+                : Cider_DefOf.Cinder_DeepDrillDust ?? DefDatabase<EffecterDef>.GetNamedSilentFail("Cinder_DeepDrillDust");
+#else
+            EffecterDef dustDef = DefDatabase<EffecterDef>.GetNamedSilentFail("Cinder_DeepDrillDust");
+#endif
+            StartStageEffect(dustDef);
+        }
+
+#if RW_1_7
+        private void PlaySpindownSound()
+        {
+            if (Spawned && Map != null)
+            {
+                Cider_DefOf.Cinder_AssaultDrill_Spindown?.PlayOneShot(new TargetInfo(Position, Map));
+            }
+        }
+#endif
+
+        private void StartStageEffect(EffecterDef effectDef)
         {
             CleanupStageEffect();
-            if (!Spawned)
+            if (Spawned)
             {
-                return;
-            }
-
-            EffecterDef dustDef =
-                DefDatabase<EffecterDef>.GetNamedSilentFail("Cinder_DeepDrillDust");
-            if (dustDef != null)
-            {
-                stageEffecter = dustDef.Spawn(this, Map);
+                stageEffecter = effectDef?.Spawn(this, Map);
             }
         }
 
@@ -655,14 +698,103 @@ namespace Embergarden
     }
     public abstract class CinderRecoveryGroundSpawnerBase : GroundSpawner
     {
+#if RW_1_7
+        private const string ApproachProgressParam = "Progress";
+        private Sustainer approachSustainer;
+        private int initialSpawnDelayTicks;
+
+        protected override SoundDef SustainerSound => null;
+#endif
+
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
             base.SpawnSetup(map, respawningAfterLoad);
+#if RW_1_7
+            if (!respawningAfterLoad || initialSpawnDelayTicks <= 0)
+            {
+                initialSpawnDelayTicks = Mathf.Max(1, TicksUntilSpawn);
+            }
+
+            LongEventHandler.ExecuteWhenFinished(StartApproachSustainer);
+#endif
             if (!respawningAfterLoad)
             {
                 CinderRecoveryUtility.SpawnPodRemains(Position, map);
             }
         }
+
+#if RW_1_7
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref initialSpawnDelayTicks, "initialSpawnDelayTicks", 0);
+        }
+
+        protected override void Tick()
+        {
+            if (Spawned)
+            {
+                initialSpawnDelayTicks = Mathf.Max(initialSpawnDelayTicks, TicksUntilSpawn);
+                UpdateApproachSustainer();
+            }
+
+            base.Tick();
+        }
+
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            EndApproachSustainer();
+            base.DeSpawn(mode);
+        }
+
+        private void StartApproachSustainer()
+        {
+            if (!Spawned || Destroyed || Map == null || approachSustainer != null)
+            {
+                return;
+            }
+
+            SoundDef sound = Cider_DefOf.Cinder_AssaultDrill_Approach ?? SoundDefOf.Tunnel;
+            SoundInfo info = SoundInfo.InMap(this, MaintenanceType.PerTick);
+            float progress = GetApproachProgress();
+            info.SetParameter(ApproachProgressParam, progress);
+            approachSustainer = sound?.TrySpawnSustainer(info);
+            if (approachSustainer != null)
+            {
+                approachSustainer.externalParams[ApproachProgressParam] = progress;
+            }
+        }
+
+        private void UpdateApproachSustainer()
+        {
+            if (approachSustainer == null || approachSustainer.Ended)
+            {
+                return;
+            }
+
+            if (secondarySpawnTick <= Find.TickManager.TicksGame)
+            {
+                approachSustainer.externalParams[ApproachProgressParam] = 1f;
+                EndApproachSustainer();
+                return;
+            }
+
+            approachSustainer.externalParams[ApproachProgressParam] = GetApproachProgress();
+            approachSustainer.Maintain();
+        }
+
+        private float GetApproachProgress() =>
+            Mathf.Clamp01(1f - (float)TicksUntilSpawn / Mathf.Max(1, initialSpawnDelayTicks));
+
+        private void EndApproachSustainer()
+        {
+            if (approachSustainer is { Ended: false })
+            {
+                approachSustainer.End();
+            }
+            approachSustainer = null;
+        }
+#endif
     }
 
     public class CinderRecoveryPodSpawner : CinderRecoveryGroundSpawnerBase

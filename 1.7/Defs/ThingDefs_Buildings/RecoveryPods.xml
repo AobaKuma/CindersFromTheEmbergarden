@@ -94,7 +94,7 @@
     <drawerType>RealtimeOnly</drawerType>
     <building>
       <groundSpawnerSustainedEffecter>Cinder_DeepDrillDust</groundSpawnerSustainedEffecter>
-      <groundSpawnerCompleteEffecter>EmergencePointComplete2X2</groundSpawnerCompleteEffecter>
+      <groundSpawnerCompleteEffecter>Cinder_AssaultDrill_EmergenceComplete</groundSpawnerCompleteEffecter>
     </building>
   </ThingDef>
   <ThingDef ParentName="EtherealThingBase">
@@ -104,7 +104,7 @@
     <drawerType>RealtimeOnly</drawerType>
     <building>
       <groundSpawnerSustainedEffecter>Cinder_DeepDrillDust</groundSpawnerSustainedEffecter>
-      <groundSpawnerCompleteEffecter>EmergencePointComplete2X2</groundSpawnerCompleteEffecter>
+      <groundSpawnerCompleteEffecter>Cinder_AssaultDrill_EmergenceComplete</groundSpawnerCompleteEffecter>
     </building>
   </ThingDef>
 
@@ -115,7 +115,7 @@
     <drawerType>RealtimeOnly</drawerType>
     <building>
       <groundSpawnerSustainedEffecter>Cinder_DeepDrillDust</groundSpawnerSustainedEffecter>
-      <groundSpawnerCompleteEffecter>EmergencePointComplete2X2</groundSpawnerCompleteEffecter>
+      <groundSpawnerCompleteEffecter>Cinder_AssaultDrill_EmergenceComplete</groundSpawnerCompleteEffecter>
     </building>
   </ThingDef>
 </Defs>

@@ -14,4 +14,115 @@
       </li>
     </children>
   </EffecterDef>
+
+  <EffecterDef>
+    <defName>Cinder_AssaultDrill_EmergenceComplete</defName>
+    <maintainTicks>300</maintainTicks>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>.1</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>100</distanceAttenuationMax>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>DustPuffThick</fleckDef>
+        <burstCount>20</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+        <positionRadius>3</positionRadius>
+        <scale>1.5~3</scale>
+        <rotation>0</rotation>
+        <rotationRate>-60~60</rotationRate>
+        <absoluteAngle>False</absoluteAngle>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>True</fleckUsesAngleForVelocity>
+        <speed>.6~.75</speed>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>ThrownDebris</fleckDef>
+        <initialDelayTicks>0</initialDelayTicks>
+        <chancePerTick>1</chancePerTick>
+        <chancePeriodTicks>3</chancePeriodTicks>
+        <burstCount>2~5</burstCount>
+        <lifespanMaxTicks>40</lifespanMaxTicks>
+        <spawnLocType>OnSource</spawnLocType>
+        <rotationRate>100~200</rotationRate>
+        <positionRadius>2</positionRadius>
+        <positionRadiusMin>2</positionRadiusMin>
+        <scale>1~1.5</scale>
+        <rotation>0~360</rotation>
+        <absoluteAngle>False</absoluteAngle>
+        <positionOffset>(-.5, 0, -.5)</positionOffset>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>True</fleckUsesAngleForVelocity>
+        <speed>.5~3</speed>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Cinder_AssaultDrill_Breach</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <EffecterDef>
+    <defName>Cinder_AssaultDrill_Boring</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_Sustainer</subEffecterClass>
+        <soundDef>Cinder_AssaultDrill_BoreLoop</soundDef>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>DustSlow</fleckDef>
+        <ticksBetweenMotes>60</ticksBetweenMotes>
+        <scale>1.6~2.0</scale>
+        <rotationRate>-5~5</rotationRate>
+        <angle>30~60</angle>
+        <speed>0.4~0.9</speed>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <EffecterDef>
+    <defName>Cinder_AssaultDrill_RetractPrepEffecter</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_Sustainer</subEffecterClass>
+        <soundDef>Cinder_AssaultDrill_RetractPrep</soundDef>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>DustSlow</fleckDef>
+        <ticksBetweenMotes>90</ticksBetweenMotes>
+        <scale>0.8~1.2</scale>
+        <rotationRate>-5~5</rotationRate>
+        <angle>30~60</angle>
+        <speed>0.2~0.5</speed>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <EffecterDef>
+    <defName>Cinder_AssaultDrill_SubmergeDust</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Cinder_AssaultDrill_Submerge</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>DustSlow</fleckDef>
+        <ticksBetweenMotes>60</ticksBetweenMotes>
+        <scale>1.6~2.0</scale>
+        <rotationRate>-5~5</rotationRate>
+        <angle>30~60</angle>
+        <speed>0.4~0.9</speed>
+      </li>
+    </children>
+  </EffecterDef>
 </Defs>

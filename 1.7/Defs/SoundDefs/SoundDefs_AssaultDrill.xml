@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>Cinder_AssaultDrill_Approach</defName>
+    <context>MapOnly</context>
+    <sustain>true</sustain>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.25</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Buildings/AssaultDrill/Approach_Loop</clipPath>
+          </li>
+        </grains>
+        <volumeRange>22~25</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <distRange>20~90</distRange>
+        <sustainAttack>0.20</sustainAttack>
+        <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+        <sustainRelease>0.25</sustainRelease>
+        <randomStartPoint>true</randomStartPoint>
+        <filters>
+          <li Class="SoundFilterLowPass">
+            <cutoffFrequency>380</cutoffFrequency>
+            <lowpassResonaceQ>1</lowpassResonaceQ>
+          </li>
+        </filters>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>Progress</inParamName>
+              <defaultValue>0</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                <li>(0, 0.28)</li>
+                <li>(0.35, 0.48)</li>
+                <li>(0.7, 0.8)</li>
+                <li>(0.92, 1.05)</li>
+                <li>(1, 1.15)</li>
+              </points>
+            </curve>
+          </li>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>Progress</inParamName>
+              <defaultValue>0</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_PropertyLowPass">
+              <filterProperty>Cutoff</filterProperty>
+            </outParam>
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                <li>(0, 380)</li>
+                <li>(0.35, 950)</li>
+                <li>(0.7, 2600)</li>
+                <li>(0.92, 4600)</li>
+                <li>(1, 5600)</li>
+              </points>
+            </curve>
+          </li>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>Progress</inParamName>
+              <defaultValue>0</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_Pitch" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                <li>(0, 0.95)</li>
+                <li>(0.55, 0.99)</li>
+                <li>(1, 1.03)</li>
+              </points>
+            </curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_AssaultDrill_Breach</defName>
+    <context>MapOnly</context>
+    <sustain>false</sustain>
+    <maxVoices>4</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNewest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Buildings/AssaultDrill/Breach</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>34~40</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+        <distRange>22~95</distRange>
+        <repeatMode>NeverTwice</repeatMode>
+        <sustainLoop>false</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_AssaultDrill_BoreLoop</defName>
+    <context>MapOnly</context>
+    <sustain>true</sustain>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.35</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Buildings/AssaultDrill/Bore_Loop</clipPath>
+          </li>
+        </grains>
+        <volumeRange>18~22</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <distRange>20~75</distRange>
+        <sustainAttack>0.40</sustainAttack>
+        <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+        <sustainRelease>0.30</sustainRelease>
+        <randomStartPoint>true</randomStartPoint>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_AssaultDrill_Spindown</defName>
+    <context>MapOnly</context>
+    <sustain>false</sustain>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNewest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Buildings/AssaultDrill/Spindown</clipPath>
+          </li>
+        </grains>
+        <volumeRange>24~28</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <distRange>18~65</distRange>
+        <sustainLoop>false</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_AssaultDrill_HydraulicEngage</defName>
+    <context>MapOnly</context>
+    <sustain>false</sustain>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNewest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Buildings/AssaultDrill/HydraulicEngage</clipPath>
+          </li>
+        </grains>
+        <volumeRange>24~28</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <distRange>18~65</distRange>
+        <sustainLoop>false</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_AssaultDrill_RetractPrep</defName>
+    <context>MapOnly</context>
+    <sustain>true</sustain>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.30</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Buildings/AssaultDrill/RetractPrep_Loop</clipPath>
+          </li>
+        </grains>
+        <volumeRange>16~20</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
+        <distRange>18~65</distRange>
+        <sustainAttack>0.25</sustainAttack>
+        <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+        <sustainRelease>0.25</sustainRelease>
+        <randomStartPoint>true</randomStartPoint>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Cinder_AssaultDrill_Submerge</defName>
+    <context>MapOnly</context>
+    <sustain>false</sustain>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNewest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Buildings/AssaultDrill/Submerge</clipPath>
+          </li>
+        </grains>
+        <volumeRange>26~32</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+        <distRange>20~80</distRange>
+        <sustainLoop>false</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
