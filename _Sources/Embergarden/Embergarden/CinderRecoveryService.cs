@@ -59,6 +59,12 @@ namespace Embergarden
 
         private void MaintainDepartureSounds()
         {
+#if RW_1_7
+            if (departureSustainers.Count == 0)
+            {
+                return;
+            }
+#endif
             for (int i = departureSustainers.Count - 1; i >= 0; i--)
             {
                 Sustainer sustainer = departureSustainers[i];
@@ -82,7 +88,11 @@ namespace Embergarden
                 return;
             }
 
+#if RW_1_7
+            SoundDef sound = Cider_DefOf.Cinder_AssaultDrill_BoreLoop ?? SoundDef.Named("Interact_Drill");
+#else
             SoundDef sound = SoundDef.Named("Interact_Drill");
+#endif
             if (sound == null || !sound.sustain)
             {
                 return;

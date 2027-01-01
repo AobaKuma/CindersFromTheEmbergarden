@@ -72,5 +72,17 @@ namespace Embergarden
         public static ThoughtDef Cinder_EquivalentDispersal_CubeEradicationThought;
 
         public static ThoughtDef Cinder_EquivalentDispersal_WearyDrugThought;
+
+#if RW_1_7
+        public static SoundDef Cinder_AssaultDrill_Approach;
+        public static SoundDef Cinder_AssaultDrill_BoreLoop;
+        public static SoundDef Cinder_AssaultDrill_Spindown;
+        public static SoundDef Cinder_AssaultDrill_HydraulicEngage;
+
+        public static EffecterDef Cinder_AssaultDrill_Boring;
+        public static EffecterDef Cinder_AssaultDrill_RetractPrepEffecter;
+        public static EffecterDef Cinder_AssaultDrill_SubmergeDust;
+        public static EffecterDef Cinder_DeepDrillDust;
+#endif
     }
 }
