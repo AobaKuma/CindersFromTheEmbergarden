@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <EffecterDef>
+    <defName>Cinder_DeepDrillDust</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>DustSlow</fleckDef>
+        <ticksBetweenMotes>60</ticksBetweenMotes>
+        <scale>1.6~2.0</scale>
+        <rotationRate>-5~5</rotationRate>
+        <angle>30~60</angle>
+        <speed>0.4~0.9</speed>
+      </li>
+    </children>
+  </EffecterDef>
+</Defs>

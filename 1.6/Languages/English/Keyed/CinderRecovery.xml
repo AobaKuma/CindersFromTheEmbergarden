@@ -1,0 +1,36 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_Recovery_EventTitle>Contact from the battlefield recovery unit</Cinder_Recovery_EventTitle>
+  <Cinder_Recovery_EventIntro>{0}'s battlefield recovery unit contacted you.</Cinder_Recovery_EventIntro>
+  <Cinder_Recovery_EventText>"This is the {0} battlefield recovery unit. We have a trade request. We have noticed some unconscious Cinders on your land. They are not ours, nor are they yours, so we hope to enter your land to recover them. If you are willing to help by putting them into recovery pods, we would be very grateful. Likewise, we are willing to recover those dead Cinders. Please rest assured that we will pay for each recovered person, in the form of your choice. Of course, if you do not wish to help, we can also recover them ourselves, and we will still pay a fee for entering your land. Thank you for your understanding, and we hope you can help."</Cinder_Recovery_EventText>
+  <Cinder_Recovery_ContactOption>Contact the battlefield recovery unit</Cinder_Recovery_ContactOption>
+  <Cinder_Recovery_DialogTitle>Battlefield recovery unit</Cinder_Recovery_DialogTitle>
+  <Cinder_Recovery_DialogText>This is the {0} battlefield recovery unit. What service do you need?</Cinder_Recovery_DialogText>
+  <Cinder_Recovery_Dispatch>Dispatch assault recovery pod</Cinder_Recovery_Dispatch>
+  <Cinder_Recovery_Recover>Recover Cinders</Cinder_Recovery_Recover>
+  <Cinder_Recovery_Cooldown>On cooldown: {0} day(s) remaining.</Cinder_Recovery_Cooldown>
+  <Cinder_Recovery_NoCinders>There are no eligible Cinders in crystallization coma.</Cinder_Recovery_NoCinders>
+  <Cinder_Recovery_AutoLoad>Auto-load</Cinder_Recovery_AutoLoad>
+  <Cinder_Recovery_AutoLoadDesc>Mark all non-player faction Cinders in crystallization coma on this map for loading. Colonists must haul them to the pod.</Cinder_Recovery_AutoLoadDesc>
+  <Cinder_Recovery_Launch>Launch</Cinder_Recovery_Launch>
+  <Cinder_Recovery_LaunchDesc>Launch the pod. The Lantern Fleet will recover its contents and contact you with payment.</Cinder_Recovery_LaunchDesc>
+  <Cinder_Recovery_LaunchEmpty>The pod is empty.</Cinder_Recovery_LaunchEmpty>
+  <Cinder_Recovery_AutoLoadStarted>Auto-load started: {0} Cinders marked for hauling.</Cinder_Recovery_AutoLoadStarted>
+  <Cinder_Recovery_AutoLoadNone>No eligible Cinders in crystallization coma can be marked for loading.</Cinder_Recovery_AutoLoadNone>
+  <Cinder_Recovery_CannotRecoverOwn>The recovery pod cannot take your own colonists.</Cinder_Recovery_CannotRecoverOwn>
+  <Cinder_Recovery_PaymentLabel>Battlefield recovery payment</Cinder_Recovery_PaymentLabel>
+  <Cinder_Recovery_PaymentTitle>Battlefield recovery payment</Cinder_Recovery_PaymentTitle>
+  <Cinder_Recovery_PaymentText>The battlefield recovery unit has assessed the recovered property. Total value: {0} silver. Choose how you would like to be paid.</Cinder_Recovery_PaymentText>
+  <Cinder_Recovery_PaymentOption>{0} ({1})</Cinder_Recovery_PaymentOption>
+  <Cinder_Recovery_PaymentRequires>Requires at least {0} silver in assessed value.</Cinder_Recovery_PaymentRequires>
+  <Cinder_Recovery_NoHomeMap>No player home map is available for the one-time recovery pod to deliver the payment.</Cinder_Recovery_NoHomeMap>
+  <Cinder_Recovery_PaymentLetterMissing>The battlefield recovery payment could not be processed.</Cinder_Recovery_PaymentLetterMissing>
+  <Cinder_Recovery_InvalidDispatchCell>The recovery pod cannot be dispatched there.</Cinder_Recovery_InvalidDispatchCell>
+  <Cinder_Recovery_DispatchStarted>The recovery pod is on its way. It will emerge at the marked location.</Cinder_Recovery_DispatchStarted>
+  <Cinder_RaidRecovery_EdgeDrop>A group of {0} from {1} have arrived nearby, drilling up from underground in assault recovery pods.</Cinder_RaidRecovery_EdgeDrop>
+  <Cinder_RaidRecovery_EdgeDropGroups>Several separate groups of {0} from {1} have arrived nearby, drilling up from underground in assault recovery pods.</Cinder_RaidRecovery_EdgeDropGroups>
+  <Cinder_RaidRecovery_RandomDrop>A group of {0} from {1} have drilled up from underground in assault recovery pods scattered across the area.</Cinder_RaidRecovery_RandomDrop>
+</LanguageData>
+
+
+

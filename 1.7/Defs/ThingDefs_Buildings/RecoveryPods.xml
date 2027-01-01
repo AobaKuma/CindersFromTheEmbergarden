@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Cinder_AssaultRecoveryPod</defName>
+    <label>assault recovery pod</label>
+    <description>A sturdy underground transport pod covered in polymer armor. It has multiple sets of hard drill bits for breaking through rock layers, and is often used for transporting personnel and supplies or conducting underground raids.</description>
+    <thingClass>Embergarden.Building_AssaultRecoveryPod</thingClass>
+    <graphicData>
+      <texPath>Things/Building/AssaultRecoveryPod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <fillPercent>0.5</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <massCapacity>1500</massCapacity>
+        <max1PerGroup>true</max1PerGroup>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+        <showMassInInspectString>true</showMassInInspectString>
+      </li></comps>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Cinder_OneTimeAssaultRecoveryPod</defName>
+    <label>assault recovery pod</label>
+    <description>A sturdy underground transport pod covered in polymer armor. It has multiple sets of hard drill bits for breaking through rock layers, and is often used for transporting personnel and supplies or conducting underground raids.</description>
+    <thingClass>Embergarden.Building_CinderOneTimeRecoveryPod</thingClass>
+    <graphicData>
+      <texPath>Things/Building/AssaultRecoveryPod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <fillPercent>0.5</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <comps></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Cinder_CinderAshRecoveryPod</defName>
+    <label>assault recovery pod</label>
+    <description>A sturdy underground transport pod covered in polymer armor. It has multiple sets of hard drill bits for breaking through rock layers, and is often used for transporting personnel and supplies or conducting underground raids.</description>
+    <thingClass>Embergarden.Building_CinderAshRecoveryPod</thingClass>
+    <graphicData>
+      <texPath>Things/Building/AssaultRecoveryPod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <fillPercent>0.5</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <comps></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>Cinder_RecoveryPodSpawner</defName>
+    <label>recovery pod emergence</label><thingClass>Embergarden.CinderRecoveryPodSpawner</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <building>
+      <groundSpawnerSustainedEffecter>Cinder_DeepDrillDust</groundSpawnerSustainedEffecter>
+      <groundSpawnerCompleteEffecter>EmergencePointComplete2X2</groundSpawnerCompleteEffecter>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>Cinder_OneTimePodSpawner</defName>
+    <label>recovery pod emergence</label><thingClass>Embergarden.CinderOneTimePodSpawner</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <building>
+      <groundSpawnerSustainedEffecter>Cinder_DeepDrillDust</groundSpawnerSustainedEffecter>
+      <groundSpawnerCompleteEffecter>EmergencePointComplete2X2</groundSpawnerCompleteEffecter>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>Cinder_AshPodSpawner</defName>
+    <label>recovery pod emergence</label><thingClass>Embergarden.CinderAshPodSpawner</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <building>
+      <groundSpawnerSustainedEffecter>Cinder_DeepDrillDust</groundSpawnerSustainedEffecter>
+      <groundSpawnerCompleteEffecter>EmergencePointComplete2X2</groundSpawnerCompleteEffecter>
+    </building>
+  </ThingDef>
+</Defs>
+
+
+
+
+
+

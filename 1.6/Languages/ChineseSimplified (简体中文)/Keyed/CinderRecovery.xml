@@ -1,0 +1,36 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Cinder_Recovery_EventTitle>战场回收部队的联系</Cinder_Recovery_EventTitle>
+  <Cinder_Recovery_EventIntro>{0}的战场回收部队联系了你。</Cinder_Recovery_EventIntro>
+  <Cinder_Recovery_EventText>“这里是{0}战场回收部队。我们有一个交易请求。我们注意到您的土地上有些昏迷的烟烬，他们不属于我们，也不是你们的人，所以，希望能进入您的土地回收他们。 如果您愿意帮忙把他们放进回收舱里，我们会非常感激。同样的，我们也愿意回收那些烟烬死者。请放心，我们会为每个被回收的人员支付报酬，形式由您选择。 当然，倘若您不愿帮忙，我们也可以自己回收，并且仍然会为了进入您的土地支付一笔报酬。 感谢您的理解，希望您能提供帮助。”</Cinder_Recovery_EventText>
+  <Cinder_Recovery_ContactOption>联系战场回收部队</Cinder_Recovery_ContactOption>
+  <Cinder_Recovery_DialogTitle>战场回收部队</Cinder_Recovery_DialogTitle>
+  <Cinder_Recovery_DialogText>这里是{0}战场回收部队。请选择您需要的服务。</Cinder_Recovery_DialogText>
+  <Cinder_Recovery_Dispatch>派遣突击回收舱</Cinder_Recovery_Dispatch>
+  <Cinder_Recovery_Recover>回收烟烬</Cinder_Recovery_Recover>
+  <Cinder_Recovery_Cooldown>冷却中：剩余 {0} 天。</Cinder_Recovery_Cooldown>
+  <Cinder_Recovery_NoCinders>没有符合条件的晶化昏迷烟烬。</Cinder_Recovery_NoCinders>
+  <Cinder_Recovery_AutoLoad>自动装载</Cinder_Recovery_AutoLoad>
+  <Cinder_Recovery_AutoLoadDesc>标记本地图所有非玩家派系、处于晶化昏迷的烟烬进行装载。需要殖民者手动搬运到回收舱。</Cinder_Recovery_AutoLoadDesc>
+  <Cinder_Recovery_Launch>发射</Cinder_Recovery_Launch>
+  <Cinder_Recovery_LaunchDesc>发射回收舱。提灯舰队会回收其中的货物并联系您支付报酬。</Cinder_Recovery_LaunchDesc>
+  <Cinder_Recovery_LaunchEmpty>回收舱是空的。</Cinder_Recovery_LaunchEmpty>
+  <Cinder_Recovery_AutoLoadStarted>自动装载已开始：已标记 {0} 名烟烬等待搬运。</Cinder_Recovery_AutoLoadStarted>
+  <Cinder_Recovery_AutoLoadNone>没有可标记装载的晶化昏迷烟烬。</Cinder_Recovery_AutoLoadNone>
+  <Cinder_Recovery_CannotRecoverOwn>回收舱不能装载您自己的殖民者。</Cinder_Recovery_CannotRecoverOwn>
+  <Cinder_Recovery_PaymentLabel>战场回收部队的报酬</Cinder_Recovery_PaymentLabel>
+  <Cinder_Recovery_PaymentTitle>战场回收部队的报酬</Cinder_Recovery_PaymentTitle>
+  <Cinder_Recovery_PaymentText>战场回收部队已清点回收的财物。总价值：{0} 银。请选择支付方式。</Cinder_Recovery_PaymentText>
+  <Cinder_Recovery_PaymentOption>{0}（{1}）</Cinder_Recovery_PaymentOption>
+  <Cinder_Recovery_PaymentRequires>需要售出总金额达到 {0} 银才能兑换。</Cinder_Recovery_PaymentRequires>
+  <Cinder_Recovery_NoHomeMap>没有可供一次性回收舱投送报酬的玩家基地地图。</Cinder_Recovery_NoHomeMap>
+  <Cinder_Recovery_PaymentLetterMissing>无法处理战场回收报酬。</Cinder_Recovery_PaymentLetterMissing>
+  <Cinder_Recovery_InvalidDispatchCell>无法在此处派遣突击回收舱。</Cinder_Recovery_InvalidDispatchCell>
+  <Cinder_Recovery_DispatchStarted>突击回收舱正在钻地前来，将在指定位置出现。</Cinder_Recovery_DispatchStarted>
+  <Cinder_RaidRecovery_EdgeDrop>一队来自{1}的{0}乘坐突击回收舱从地下钻出，抵达附近。</Cinder_RaidRecovery_EdgeDrop>
+  <Cinder_RaidRecovery_EdgeDropGroups>数队来自{1}的{0}乘坐突击回收舱从地下钻出，抵达附近。</Cinder_RaidRecovery_EdgeDropGroups>
+  <Cinder_RaidRecovery_RandomDrop>一队来自{1}的{0}乘坐突击回收舱从地下钻出，散落在区域各处。</Cinder_RaidRecovery_RandomDrop>
+</LanguageData>
+
+
+

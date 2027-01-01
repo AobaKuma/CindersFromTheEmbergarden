@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cinder_AssaultRecoveryPod.label>突擊回收艙</Cinder_AssaultRecoveryPod.label>
+  <Cinder_AssaultRecoveryPod.description>一種覆蓋有聚合物裝甲的堅固鑽地運輸倉，有堅硬的多組鑽頭用於鑽破岩層，常用於人員物資運輸，或是進行地下突襲。</Cinder_AssaultRecoveryPod.description>
+  <Cinder_OneTimeAssaultRecoveryPod.label>突擊回收艙</Cinder_OneTimeAssaultRecoveryPod.label>
+  <Cinder_OneTimeAssaultRecoveryPod.description>一種覆蓋有聚合物裝甲的堅固鑽地運輸倉，有堅硬的多組鑽頭用於鑽破岩層，常用於人員物資運輸，或是進行地下突襲。</Cinder_OneTimeAssaultRecoveryPod.description>
+  <Cinder_CinderAshRecoveryPod.label>突擊回收艙</Cinder_CinderAshRecoveryPod.label>
+  <Cinder_CinderAshRecoveryPod.description>一種覆蓋有聚合物裝甲的堅固鑽地運輸倉，有堅硬的多組鑽頭用於鑽破岩層，常用於人員物資運輸，或是進行地下突襲。</Cinder_CinderAshRecoveryPod.description>
+  <Cinder_RecoveryPodSpawner.label>回收艙出現</Cinder_RecoveryPodSpawner.label>
+  <Cinder_OneTimePodSpawner.label>回收艙出現</Cinder_OneTimePodSpawner.label>
+  <Cinder_AshPodSpawner.label>回收艙出現</Cinder_AshPodSpawner.label>
+</LanguageData>
+
+

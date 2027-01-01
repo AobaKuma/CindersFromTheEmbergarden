@@ -1,4 +1,5 @@
-﻿using RimWorld;
+using System;
+using RimWorld;
 using RimWorld.Planet;
 using System.Collections.Generic;
 using Verse;
@@ -17,13 +18,31 @@ namespace Embergarden
 
         public override void GameComponentTick()
         {
-            if (hediffs.Count > 0)
+            if (hediffs.Count == 0)
             {
-                var ro = hediffs.ToArray();
-                foreach (var resurrect in ro)
+                return;
+            }
+
+            var ro = hediffs.ToArray();
+            for (int i = 0; i < ro.Length; i++)
+            {
+                var resurrect = ro[i];
+                if (resurrect == null)
+                {
+                    hediffs.Remove(resurrect);
+                    continue;
+                }
+
+                hediffs.Remove(resurrect);
+                try
                 {
                     resurrect.Resurrect();
-                    hediffs.Remove(resurrect);
+                }
+                catch (Exception ex)
+                {
+                    Log.ErrorOnce(
+                        "[Embergarden] A queued Cinder resurrection failed and was removed " +
+                        "from the queue to prevent a repeated-error loop.\n" + ex, 0x25011B);
                 }
             }
         }

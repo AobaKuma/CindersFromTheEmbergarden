@@ -22,13 +22,22 @@ namespace Embergarden
                 return true;
             }
 
-            if ((CinderCrystalCorpseUtility.IsCrystalCorpsePawn(___pawn) ||
-                 CrystallizationComaUtility.HasComa(___pawn)) &&
+            bool crystalCorpse = CinderCrystalCorpseUtility.IsCrystalCorpsePawn(___pawn);
+            bool coma = CrystallizationComaUtility.HasComa(___pawn);
+            if ((crystalCorpse || coma) &&
                 (EquivalentDispersalUtility.IsCleansable(hediff) ||
                  CrystallizationComaUtility.IsPregnancyHediff(hediff.def) ||
                  CrystallizationComaUtility.IsMutantHediff(hediff)))
             {
-                return false;
+                // Gene extraction on a crystallization-coma pawn needs its
+                // regrowing/loss-shock hediffs to function. They are marked
+                // isBad by vanilla, but are part of the extraction process
+                // rather than hostile status effects.
+                if (!(coma && !crystalCorpse &&
+                      CrystallizationComaUtility.IsGeneExtractionHediff(hediff.def)))
+                {
+                    return false;
+                }
             }
 
             if (___pawn.Dead)

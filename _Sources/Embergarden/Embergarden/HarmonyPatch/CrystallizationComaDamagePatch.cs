@@ -292,6 +292,12 @@ namespace Embergarden
             return def?.defName == "PregnantHuman";
         }
 
+        internal static bool IsGeneExtractionHediff(HediffDef def)
+        {
+            return def == HediffDefOf.XenogermLossShock ||
+                   def == HediffDefOf.XenogermReplicating;
+        }
+
         internal static bool IsMutantHediff(Hediff hediff)
         {
             return IsMutantHediffDef(hediff?.def);
@@ -330,8 +336,9 @@ namespace Embergarden
             for (int i = hediffSet.hediffs.Count - 1; i >= 0; i--)
             {
                 Hediff hediff = hediffSet.hediffs[i];
-                if (EquivalentDispersalUtility.IsCleansable(hediff) ||
-                    IsMutantHediff(hediff))
+                if (!IsGeneExtractionHediff(hediff.def) &&
+                    (EquivalentDispersalUtility.IsCleansable(hediff) ||
+                     IsMutantHediff(hediff)))
                 {
                     pawn.health.RemoveHediff(hediff);
                 }

@@ -146,14 +146,12 @@ namespace Embergarden
         {
             private static bool Prefix(Pawn pawn, ref AcceptanceReport __result)
             {
-                if (!IsProtected(pawn))
+                if (!CinderCrystalCorpseUtility.IsCrystalCorpsePawn(pawn))
                 {
                     return true;
                 }
 
-                __result = CrystallizationComaUtility.HasComa(pawn)
-                    ? "Cinder_CrystalComa_BlockedSurgery".Translate()
-                    : "Cinder_CrystalCorpse_BlockedDissection".Translate();
+                __result = "Cinder_CrystalCorpse_BlockedDissection".Translate();
                 return false;
             }
         }

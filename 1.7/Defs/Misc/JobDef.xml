@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 	<JobDef>
 		<defName>Cinder_UseSerum</defName>
@@ -10,5 +10,10 @@
 		<defName>Cinder_SealMechanoid</defName>
 		<driverClass>Embergarden.JobDriver_SealMechanoid</driverClass>
 		<reportString>sealing.</reportString>
+	</JobDef>
+	<JobDef>
+		<defName>Cinder_RecoveryContact</defName>
+		<driverClass>Embergarden.JobDriver_CinderRecoveryContact</driverClass>
+		<reportString>contacting the battlefield recovery unit.</reportString>
 	</JobDef>
 </Defs>

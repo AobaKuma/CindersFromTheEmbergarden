@@ -215,6 +215,7 @@
 				<logMultiplier>2</logMultiplier>
 			</li>
 			<li Class="Embergarden.HediffCompProperties_ComaRegenUnlock" />
+			<li Class="Embergarden.HediffCompProperties_GeneExtractionCount" />
 		</comps>
 		<stages>
 			<li>
